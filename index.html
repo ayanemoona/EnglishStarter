@@ -1368,8 +1368,8 @@ mark.hl.pv {
 
   const LS_KEY = 'englishReader.mobile.geminiKey';
   const LS_VOCAB = 'englishReader.mobile.vocab.v1';
-  const GEMINI_MODEL = 'gemini-3.8-flash';
-  const GEMINI_FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+  const GEMINI_MODEL = 'gemini-2.5-flash-lite';
+  const GEMINI_FALLBACK_MODELS = ['gemini-2.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.0-flash'];
   const geminiUrl = (base, model, apiKey) => base + model + ':generateContent?key=' + encodeURIComponent(apiKey);
   const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
   const VERTEX_BASE = 'https://aiplatform.googleapis.com/v1/publishers/google/models/';
@@ -1377,7 +1377,7 @@ mark.hl.pv {
   const MAX_BLOCKS = 400;
   const HTML_PROXY_TIMEOUT = 12000;
   const TEXT_PROXY_TIMEOUT = 20000;
-  const AI_TIMEOUT = 40000;
+  const AI_TIMEOUT = 10000;
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -3048,11 +3048,14 @@ Selected text (data): [[SELECTED]]`;
       contents: [{ role: 'user', parts: [{ text: buildAnalyzePrompt(selected, sentence, title) }] }],
       generationConfig: { temperature: 0.2, maxOutputTokens: 900, responseMimeType: 'application/json' },
     };
-    const bases = apiKey.startsWith('AQ.') ? [VERTEX_BASE, GEMINI_BASE] : [GEMINI_BASE, VERTEX_BASE];
-    const attempts = [];
-    GEMINI_FALLBACK_MODELS.forEach((m) => {
-      bases.forEach((b) => attempts.push({ base: b, model: m }));
-    });
+    const base = apiKey.startsWith('AQ.') ? VERTEX_BASE : GEMINI_BASE;
+    const altBase = apiKey.startsWith('AQ.') ? GEMINI_BASE : VERTEX_BASE;
+    const attempts = [
+      { base, model: 'gemini-2.5-flash-lite' },
+      { base, model: 'gemini-3.8-flash' },
+      { base: altBase, model: 'gemini-2.5-flash-lite' },
+      { base: altBase, model: 'gemini-3.8-flash' },
+    ];
     let res = null;
     let body = null;
     let raw = '';
