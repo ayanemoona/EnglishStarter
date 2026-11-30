@@ -1075,6 +1075,30 @@ mark.hl.pv {
   display: none;
 }
 
+.hw-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(128, 128, 128, .28);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.speak-btn:active {
+  transform: scale(.94);
+  background: rgba(37, 99, 235, 0.12);
+}
+
 .hw-sub {
   font-size: 15px;
   font-weight: 600;
@@ -2895,11 +2919,40 @@ Selected text (data): [[SELECTED]]`;
     el.sheetGrab.addEventListener('pointercancel', end);
   })();
 
+  function speakWord(text) {
+    if (!text) return;
+    try {
+      if (!('speechSynthesis' in window)) {
+        toast('이 브라우저에서는 음성 발음을 지원하지 않아요.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(String(text));
+      utter.lang = 'en-US';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    } catch (err) {
+      toast('발음 재생에 실패했어요.');
+    }
+  }
+
   function sheetHead(title, subtitle) {
+    const canSpeak = /[A-Za-z]/.test(String(title || '')) && String(title || '').length < 80;
     return elNode('div', { class: 'card-head' },
       elNode('div', { class: 'card-head-text' },
-        elNode('p', { class: 'hw', id: 'sheetTitle', text: title }),
-        subtitle ? elNode('p', { class: 'hw-sub', text: subtitle }) : null,
+        elNode('div', { class: 'hw-row' },
+          elNode('p', { class: 'hw', id: 'sheetTitle', text: title }),
+          canSpeak
+            ? elNode('button', {
+                class: 'speak-btn',
+                type: 'button',
+                attrs: { 'aria-label': '발음 듣기' },
+                text: '🔊',
+                onclick: () => speakWord(title),
+              })
+            : '',
+        ),
+        subtitle ? elNode('p', { class: 'hw-sub', text: subtitle }) : '',
       ),
       elNode('button', {
         class: 'icon-btn', type: 'button', attrs: { 'aria-label': '닫기' }, text: '✕',
