@@ -1060,6 +1060,20 @@ mark.hl.pv {
 .w.is-tapped {
   background: rgba(37, 99, 235, 0.16);
 }
+.float-word.is-docked {
+  top: auto;
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+  z-index: 90;
+  box-shadow: 0 10px 26px rgba(15, 15, 20, .32);
+}
+.float-word.is-docked::after {
+  display: none;
+}
 
 .daily { margin-top: 2px; }
 .daily-head { margin: 26px 2px 10px; }
@@ -2627,13 +2641,18 @@ Selected text (data): [[SELECTED]]`;
     if (!sentence) { hideFloat(); return; }
 
     state.tapMode = true;
+    state.tapScrollY = window.scrollY || 0;
     state.pending = { text: word, sentence };
     clearSentActive();
     $$('.w.is-tapped', el.article).forEach((w) => w.classList.remove('is-tapped'));
     if (wordEl) wordEl.classList.add('is-tapped');
     sent.classList.add('is-active');
-    el.floatBtn.textContent = '단어 · ' + word;
-    showFloat(rect);
+    el.floatBtn.textContent = '🔍 단어 · ' + word;
+    el.floatBtn.hidden = false;
+    el.floatBtn.classList.remove('is-below');
+    el.floatBtn.classList.add('is-docked');
+    el.floatBtn.style.top = '';
+    el.floatBtn.style.left = '';
   });
 
   function updateCounts() {
@@ -2669,7 +2688,9 @@ Selected text (data): [[SELECTED]]`;
   function hideFloat() {
     state.tapMode = false;
     el.floatBtn.hidden = true;
-    el.floatBtn.classList.remove('is-below');
+    el.floatBtn.classList.remove('is-below', 'is-docked');
+    el.floatBtn.style.top = '';
+    el.floatBtn.style.left = '';
     $$('.w.is-tapped', el.article).forEach((w) => w.classList.remove('is-tapped'));
     clearSentActive();
   }
@@ -2751,10 +2772,14 @@ Selected text (data): [[SELECTED]]`;
 
   document.addEventListener('pointerdown', (event) => {
     if (event.target === el.floatBtn || el.floatBtn.contains(event.target)) return;
+    if (event.target.closest && event.target.closest('span.w')) return;
     hideFloat();
   });
 
-  window.addEventListener('scroll', () => hideFloat(), { passive: true });
+  window.addEventListener('scroll', () => {
+    if (state.tapMode && Math.abs((window.scrollY || 0) - (state.tapScrollY || 0)) < 140) return;
+    hideFloat();
+  }, { passive: true });
 
   function activatePending() {
     if (!state.pending || !state.page) return;
