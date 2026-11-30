@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-30",
+  "title": "오늘의 추천 아티클 5선",
+  "items": [
+    {
+      "title_ko": "AI가 테스트 코드를 다 짜준다는데, 진짜 QA가 안 망할까?",
+      "hook_ko": "Playwright에 새로 나온 AI 에이전트를 직접 굴려 본 시니어 QA의 솔직 후기. AI가 80%는 짜주는데 왜 결국 사람이 필요한지 딱 짚어 줍니다.",
+      "tag": "QA·AI",
+      "url": "https://www.tjmaher.com/2026/02/investigating-ai-playwright-test.html"
+    },
+    {
+      "title_ko": "개발자가 '이 QA 일 잘하네' 감탄하는 버그 리포트의 조건",
+      "hook_ko": "개발자가 질문 없이 5분 만에 고치게 만드는 제목·재현 스텝·증거 공식 10가지. 내일 당장 Jira 쓸 때 써먹기 좋아요.",
+      "tag": "QA실무",
+      "url": "https://midge.dev/docs/guides/how-to-write-a-bug-report"
+    },
+    {
+      "title_ko": "내 모니터 밝기 불편해서 만든 앱 하나로 월 1,000만 원 번 1인 개발자",
+      "hook_ko": "광고도 구독도 없이 평생 소장권 23달러짜리 맥북 앱 하나로 월 7천 달러 버는 루마니아 개발자 인터뷰. 작은 불편에서 부업 시작하는 법!",
+      "tag": "1인부업",
+      "url": "https://www.indiehustle.co/p/no-ads-no-funnels-no-black-friday"
+    },
+    {
+      "title_ko": "해외 풀재택 엔지니어들은 하루를 어떻게 쪼개서 일할까?",
+      "hook_ko": "시차가 다른 팀이랑 일하면서도 지치지 않고 집중력 지키는 원격 근무 루틴. 나중에 해외 노마드·풀재택 꿈 이룰 때 미리 보는 가이드예요.",
+      "tag": "원격근무",
+      "url": "https://locu.app/blog/best-daily-schedule-remote-software-engineers"
+    },
+    {
+      "title_ko": "주말 이틀이면 뚝딱! 내 손으로 만드는 미니 기계 아이디어 11선",
+      "hook_ko": "레트로 게임기부터 얼굴 따라다니는 카메라까지, 코딩 초보도 주말에 완성할 수 있는 귀여운 하드웨어 프로젝트 모음이에요.",
+      "tag": "만들기",
+      "url": "https://raspberrytips.com/fun-weekend-pi-projects/"
+    }
+  ]
+}
