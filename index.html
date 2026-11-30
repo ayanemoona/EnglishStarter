@@ -2536,12 +2536,58 @@ Selected text (data): [[SELECTED]]`;
     });
   }
 
+  function wordAtPoint(clientX, clientY) {
+    let node = null;
+    let offset = 0;
+    if (document.caretRangeFromPoint) {
+      const r = document.caretRangeFromPoint(clientX, clientY);
+      if (r) { node = r.startContainer; offset = r.startOffset; }
+    } else if (document.caretPositionFromPoint) {
+      const pos = document.caretPositionFromPoint(clientX, clientY);
+      if (pos) { node = pos.offsetNode; offset = pos.offset; }
+    }
+    if (!node || node.nodeType !== 3) return null;
+    const text = node.textContent || '';
+    if (!text) return null;
+    const isWordChar = (ch) => /[A-Za-z'\u2019-]/.test(ch);
+    let idx = Math.min(Math.max(offset, 0), text.length - 1);
+    if (!isWordChar(text[idx]) && idx > 0 && isWordChar(text[idx - 1])) idx -= 1;
+    if (!isWordChar(text[idx])) return null;
+    let start = idx;
+    let end = idx + 1;
+    while (start > 0 && isWordChar(text[start - 1])) start -= 1;
+    while (end < text.length && isWordChar(text[end])) end += 1;
+    const raw = text.slice(start, end).replace(/^['\u2019-]+|['\u2019-]+$/g, '');
+    if (!raw || raw.length < 2 || !/[A-Za-z]/.test(raw)) return null;
+    const r = document.createRange();
+    r.setStart(node, start);
+    r.setEnd(node, end);
+    return { word: raw, range: r };
+  }
+
   el.article.addEventListener('click', (event) => {
     const mark = event.target.closest ? event.target.closest('mark.hl') : null;
-    if (!mark) return;
-    const id = Number(mark.dataset.vid);
-    const item = state.all.filter((v) => v.id === id)[0];
-    if (item) openSavedCard(item);
+    if (mark) {
+      const id = Number(mark.dataset.vid);
+      const item = state.all.filter((v) => v.id === id)[0];
+      if (item) openSavedCard(item);
+      return;
+    }
+    const sel = window.getSelection ? window.getSelection() : null;
+    if (sel && !sel.isCollapsed && cleanSelection(sel.toString())) return;
+    const hit = wordAtPoint(event.clientX, event.clientY);
+    if (!hit) { hideFloat(); return; }
+    const sent = closestSent(hit.range.startContainer);
+    if (!sent) { hideFloat(); return; }
+    const sentence = sent.dataset.text || sent.textContent || '';
+    if (!sentence) { hideFloat(); return; }
+    state.pending = { text: hit.word, sentence };
+    clearSentActive();
+    sent.classList.add('is-active');
+    const rect = typeof hit.range.getBoundingClientRect === 'function' ? hit.range.getBoundingClientRect() : null;
+    if (!rect || (rect.width === 0 && rect.height === 0)) { hideFloat(); return; }
+    el.floatBtn.textContent = '단어 · ' + hit.word;
+    showFloat(rect);
   });
 
   function updateCounts() {
@@ -2619,6 +2665,7 @@ Selected text (data): [[SELECTED]]`;
 
     const rect = typeof range.getBoundingClientRect === 'function' ? range.getBoundingClientRect() : null;
     if (!rect || (rect.width === 0 && rect.height === 0)) { hideFloat(); return; }
+    el.floatBtn.textContent = '단어';
     showFloat(rect);
   }
 
