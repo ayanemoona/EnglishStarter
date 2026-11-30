@@ -1208,12 +1208,6 @@ mark.hl.pv {
         </form>
       </div>
 
-      <div class="section-head">
-        <h2>샘플로 바로 시작</h2>
-        <span class="section-note">구동사 5개 이상 포함</span>
-      </div>
-      <div class="sample-list" id="sampleList"></div>
-
       <div class="mode-strip" id="modeStrip">
         <span class="dot"></span>
         <span id="modeText">데모 모드 · 설정에서 API 키를 넣으면 AI 분석</span>
@@ -1353,6 +1347,8 @@ mark.hl.pv {
   const LS_VOCAB = 'englishReader.mobile.vocab.v1';
   const GEMINI_MODEL = 'gemini-2.5-flash';
   const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/'
+    + GEMINI_MODEL + ':generateContent';
+  const VERTEX_ENDPOINT = 'https://aiplatform.googleapis.com/v1/publishers/google/models/'
     + GEMINI_MODEL + ':generateContent';
   const DEMO_NOTICE = '데모 모드 · 설정에서 Gemini API 키를 넣으면 모든 문장을 AI가 분석해요';
   const MAX_BLOCKS = 400;
@@ -1880,6 +1876,7 @@ Selected text (data): [[SELECTED]]`;
   }
 
   function renderSamples() {
+    if (!el.sampleList) return;
     el.sampleList.innerHTML = '';
     SAMPLE_ARTICLES.forEach((sample, index) => {
       const card = elNode('button', {
@@ -2930,23 +2927,36 @@ Selected text (data): [[SELECTED]]`;
       contents: [{ role: 'user', parts: [{ text: buildAnalyzePrompt(selected, sentence, title) }] }],
       generationConfig: { temperature: 0.2, maxOutputTokens: 900, responseMimeType: 'application/json' },
     };
-    const res = await fetchWithTimeout(
-      GEMINI_ENDPOINT + '?key=' + encodeURIComponent(apiKey),
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      },
-      AI_TIMEOUT,
-    ).catch(() => {
-      throw new Error('Gemini에 연결하지 못했어요. 인터넷 연결과 키를 확인해 주세요.');
-    });
+    const endpoints = apiKey.startsWith('AQ.')
+      ? [VERTEX_ENDPOINT, GEMINI_ENDPOINT]
+      : [GEMINI_ENDPOINT, VERTEX_ENDPOINT];
+    let res = null;
     let body = null;
-    const raw = await res.text();
-    try {
-      body = JSON.parse(raw);
-    } catch (err) {
+    let raw = '';
+    for (let i = 0; i < endpoints.length; i++) {
+      res = await fetchWithTimeout(
+        endpoints[i] + '?key=' + encodeURIComponent(apiKey),
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        },
+        AI_TIMEOUT,
+      ).catch(() => {
+        throw new Error('Gemini에 연결하지 못했어요. 인터넷 연결과 키를 확인해 주세요.');
+      });
       body = null;
+      raw = await res.text();
+      try {
+        body = JSON.parse(raw);
+      } catch (err) {
+        body = null;
+      }
+      if (res.ok) break;
+      if (i === 0 && (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404)) {
+        continue;
+      }
+      break;
     }
     if (!res.ok) {
       const detail = body && body.error && body.error.message ? String(body.error.message).slice(0, 200) : '';
@@ -3374,9 +3384,11 @@ Selected text (data): [[SELECTED]]`;
     try {
       const result = await analyzeSelection('looking', 'I was looking for my keys all morning.', '', value);
       if (result.mode === 'ai') {
+        setKey(value);
+        refreshMode();
         el.keyStatus.className = 'key-status ok';
         el.keyStatus.textContent = '연결 확인됨 · ' + GEMINI_MODEL + '가 “look for”를 구동사로 분석했습니다.';
-        toast('AI 연결이 확인됐어요.');
+        toast('AI 연결이 확인되고 키가 저장됐어요.');
       } else {
         el.keyStatus.className = 'key-status demo';
         el.keyStatus.textContent = result.notice || '데모 결과가 돌아왔어요. 키를 다시 확인해 주세요.';
