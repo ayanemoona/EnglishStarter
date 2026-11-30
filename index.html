@@ -1368,7 +1368,7 @@ mark.hl.pv {
 
   const LS_KEY = 'englishReader.mobile.geminiKey';
   const LS_VOCAB = 'englishReader.mobile.vocab.v1';
-  const GEMINI_MODEL = 'gemini-2.5-flash';
+  const GEMINI_MODEL = 'gemini-3.8-flash';
   const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/'
     + GEMINI_MODEL + ':generateContent';
   const VERTEX_ENDPOINT = 'https://aiplatform.googleapis.com/v1/publishers/google/models/'
@@ -3190,8 +3190,8 @@ Selected text (data): [[SELECTED]]`;
         sentenceQuote(pending.sentence, pending.text),
         noteBlock('문맥 속 뜻', result.meaning_in_context),
         noteBlock('문법 포인트', result.grammar_note, 'grammar'),
-        noteBlock('한 줄 팁', result.example_note, 'tip'),
-        result.notice ? elNode('div', { class: 'notice-box', text: result.notice }) : null,
+        result.example_note ? noteBlock('한 줄 팁', result.example_note, 'tip') : '',
+        result.notice ? elNode('div', { class: 'notice-box', text: result.notice }) : '',
         elNode('div', { class: 'card-actions' },
           elNode('button', {
             class: 'btn ' + (savedItem ? 'btn-saved' : 'btn-primary'),
