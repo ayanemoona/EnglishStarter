@@ -1,34 +1,35 @@
 {
   "date": "2026-12-01",
-  "articles": [
+  "title": "오늘의 추천 아티클 5선",
+  "items": [
     {
       "title_ko": "Playwright 테스트가 됐다 안 됐다 할 때: Flaky 테스트 잡는 4가지 패턴",
-      "hook_ko": "자동화 면접에서 단골로 나오는 '간헐적 실패(Flaky)' 원인과 `waitForTimeout()`을 왜 쓰면 안 되는지 깔끔하게 정리했어요.",
-      "tag": "QA · Playwright",
+      "hook_ko": "자동화 면접에서 단골로 나오는 '간헐적 실패(Flaky)' 원인과 waitForTimeout()을 왜 쓰면 안 되는지 깔끔하게 정리했어요.",
+      "tag": "QA·Playwright",
       "url": "https://montelli.dev/en/blog/verificare/testing/07-flaky-debugging/"
     },
     {
       "title_ko": "\"개발자 마인드가 부족한가?\" 흔들리던 수동 QA가 자동화 엔지니어가 되기까지",
       "hook_ko": "수동 테스트만 하다가 막막했던 저자가 어떻게 두려움을 깨고 자동화로 넘어갔는지 솔직한 성장기를 들려줍니다.",
-      "tag": "QA 커리어",
+      "tag": "QA커리어",
       "url": "https://dev.to/cypress/automating-qa-a-manual-testers-journey-33nb"
     },
     {
       "title_ko": "2주 만에 만든 작은 툴로 2년 뒤 월 6,000만 원 번 1인 개발자 이야기",
       "hook_ko": "거창한 서비스 대신 개발자들이 매일 쓰는 불편함 하나를 2주 만에 앱으로 만들어 첫 매출을 낸 과정을 따라가 보세요.",
-      "tag": "1인 개발 · 수익화",
+      "tag": "1인부업",
       "url": "https://news.tonydinh.com/p/my-solopreneur-story-zero-to-45kmo"
     },
     {
       "title_ko": "영어가 모국어가 아닌 개발자·QA가 해외 리모트 팀에서 살아남는 실전 기술",
       "hook_ko": "말하기가 두려워도 비동기 글쓰기와 회의 전 2줄 메모만으로 해외 팀의 신뢰를 얻는 현실적인 방법이에요.",
-      "tag": "원격근무 · 영어",
+      "tag": "원격근무",
       "url": "https://akume.ai/blog/remote-work-english/"
     },
     {
       "title_ko": "머리 쓰다듬으면 웃고 1분 뒤 조는 책상 위 미니 OLED 로봇 만들기",
       "hook_ko": "인스타에서 보셨던 그 감성! 작은 OLED 화면과 터치 센서 하나로 표정이 바뀌는 아두이노/ESP32 로봇 제작기예요.",
-      "tag": "아두이노 · 하드웨어",
+      "tag": "만들기",
       "url": "https://www.oledanimationmaker.com/blog/esp32-desk-robot-oled-eyes-touch.html"
     }
   ]
