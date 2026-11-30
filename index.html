@@ -1369,10 +1369,10 @@ mark.hl.pv {
   const LS_KEY = 'englishReader.mobile.geminiKey';
   const LS_VOCAB = 'englishReader.mobile.vocab.v1';
   const GEMINI_MODEL = 'gemini-3.8-flash';
-  const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/'
-    + GEMINI_MODEL + ':generateContent';
-  const VERTEX_ENDPOINT = 'https://aiplatform.googleapis.com/v1/publishers/google/models/'
-    + GEMINI_MODEL + ':generateContent';
+  const GEMINI_FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+  const geminiUrl = (base, model, apiKey) => base + model + ':generateContent?key=' + encodeURIComponent(apiKey);
+  const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+  const VERTEX_BASE = 'https://aiplatform.googleapis.com/v1/publishers/google/models/';
   const DEMO_NOTICE = '데모 모드 · 설정에서 Gemini API 키를 넣으면 모든 문장을 AI가 분석해요';
   const MAX_BLOCKS = 400;
   const HTML_PROXY_TIMEOUT = 12000;
@@ -3048,15 +3048,20 @@ Selected text (data): [[SELECTED]]`;
       contents: [{ role: 'user', parts: [{ text: buildAnalyzePrompt(selected, sentence, title) }] }],
       generationConfig: { temperature: 0.2, maxOutputTokens: 900, responseMimeType: 'application/json' },
     };
-    const endpoints = apiKey.startsWith('AQ.')
-      ? [VERTEX_ENDPOINT, GEMINI_ENDPOINT]
-      : [GEMINI_ENDPOINT, VERTEX_ENDPOINT];
+    const bases = apiKey.startsWith('AQ.') ? [VERTEX_BASE, GEMINI_BASE] : [GEMINI_BASE, VERTEX_BASE];
+    const attempts = [];
+    GEMINI_FALLBACK_MODELS.forEach((m) => {
+      bases.forEach((b) => attempts.push({ base: b, model: m }));
+    });
     let res = null;
     let body = null;
     let raw = '';
-    for (let i = 0; i < endpoints.length; i++) {
+    let usedModel = GEMINI_MODEL;
+    for (let i = 0; i < attempts.length; i++) {
+      const att = attempts[i];
+      usedModel = att.model;
       res = await fetchWithTimeout(
-        endpoints[i] + '?key=' + encodeURIComponent(apiKey),
+        geminiUrl(att.base, att.model, apiKey),
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -3074,7 +3079,7 @@ Selected text (data): [[SELECTED]]`;
         body = null;
       }
       if (res.ok) break;
-      if (i === 0 && (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404)) {
+      if (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404 || res.status === 429 || res.status === 503) {
         continue;
       }
       break;
@@ -3098,7 +3103,7 @@ Selected text (data): [[SELECTED]]`;
     return {
       ok: true,
       mode: 'ai',
-      model: GEMINI_MODEL,
+      model: usedModel,
       headword,
       is_phrasal_verb: !!data.is_phrasal_verb,
       part_of_speech: String(data.part_of_speech || '').trim().slice(0, 30),
