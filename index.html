@@ -1368,11 +1368,11 @@ mark.hl.pv {
 
   const LS_KEY = 'englishReader.mobile.geminiKey';
   const LS_VOCAB = 'englishReader.mobile.vocab.v1';
-  const GEMINI_MODEL = 'gemini-2.5-flash-lite';
-  const GEMINI_FALLBACK_MODELS = ['gemini-2.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.0-flash'];
+  const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+  const GEMINI_FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.7-flash', 'gemini-3.8-flash'];
   const geminiUrl = (base, model, apiKey) => base + model + ':generateContent?key=' + encodeURIComponent(apiKey);
   const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
-  const VERTEX_BASE = 'https://aiplatform.googleapis.com/v1/publishers/google/models/';
+  const VERTEX_BASE = 'https://aiplatform.googleapis.com/v1beta1/publishers/google/models/';
   const DEMO_NOTICE = '데모 모드 · 설정에서 Gemini API 키를 넣으면 모든 문장을 AI가 분석해요';
   const MAX_BLOCKS = 400;
   const HTML_PROXY_TIMEOUT = 12000;
@@ -3043,55 +3043,54 @@ Selected text (data): [[SELECTED]]`;
     }
   }
 
+  async function callSingleGemini(base, model, payload, apiKey) {
+    const res = await fetchWithTimeout(
+      geminiUrl(base, model, apiKey),
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      },
+      AI_TIMEOUT,
+    );
+    const raw = await res.text();
+    let body = null;
+    try { body = JSON.parse(raw); } catch (err) { body = null; }
+    if (!res.ok) {
+      const detail = body && body.error && body.error.message ? String(body.error.message).slice(0, 200) : '';
+      const error = new Error(geminiErrorMessage(res.status, detail));
+      error.status = res.status;
+      throw error;
+    }
+    if (!body) throw new Error('Gemini 응답을 해석하지 못했어요.');
+    return { body, model };
+  }
+
   async function analyzeWithGemini(selected, sentence, title, apiKey) {
     const payload = {
       contents: [{ role: 'user', parts: [{ text: buildAnalyzePrompt(selected, sentence, title) }] }],
       generationConfig: { temperature: 0.2, maxOutputTokens: 900, responseMimeType: 'application/json' },
     };
-    const base = apiKey.startsWith('AQ.') ? VERTEX_BASE : GEMINI_BASE;
-    const altBase = apiKey.startsWith('AQ.') ? GEMINI_BASE : VERTEX_BASE;
-    const attempts = [
-      { base, model: 'gemini-2.5-flash-lite' },
-      { base, model: 'gemini-3.8-flash' },
-      { base: altBase, model: 'gemini-2.5-flash-lite' },
-      { base: altBase, model: 'gemini-3.8-flash' },
-    ];
-    let res = null;
-    let body = null;
-    let raw = '';
-    let usedModel = GEMINI_MODEL;
-    for (let i = 0; i < attempts.length; i++) {
-      const att = attempts[i];
-      usedModel = att.model;
-      res = await fetchWithTimeout(
-        geminiUrl(att.base, att.model, apiKey),
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        },
-        AI_TIMEOUT,
-      ).catch(() => {
-        throw new Error('Gemini에 연결하지 못했어요. 인터넷 연결과 키를 확인해 주세요.');
-      });
-      body = null;
-      raw = await res.text();
+    let winner = null;
+    let lastError = null;
+    for (let i = 0; i < GEMINI_FALLBACK_MODELS.length; i++) {
+      const model = GEMINI_FALLBACK_MODELS[i];
       try {
-        body = JSON.parse(raw);
-      } catch (err) {
-        body = null;
+        winner = await Promise.any([
+          callSingleGemini(GEMINI_BASE, model, payload, apiKey),
+          callSingleGemini(VERTEX_BASE, model, payload, apiKey),
+        ]);
+        break;
+      } catch (aggErr) {
+        const errs = (aggErr && aggErr.errors) ? aggErr.errors : [aggErr];
+        lastError = errs.find((e) => e && e.status !== 403 && e.status !== 404) || errs[0];
       }
-      if (res.ok) break;
-      if (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404 || res.status === 429 || res.status === 503) {
-        continue;
-      }
-      break;
     }
-    if (!res.ok) {
-      const detail = body && body.error && body.error.message ? String(body.error.message).slice(0, 200) : '';
-      throw new Error(geminiErrorMessage(res.status, detail));
+    if (!winner) {
+      throw lastError || new Error('Gemini에 연결하지 못했어요. 인터넷 연결과 키를 확인해 주세요.');
     }
-    if (!body) throw new Error('Gemini 응답을 해석하지 못했어요.');
+    const body = winner.body;
+    const usedModel = winner.model;
     let text = '';
     try {
       text = body.candidates[0].content.parts[0].text;
