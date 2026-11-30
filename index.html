@@ -3357,7 +3357,7 @@ Selected text (data): [[SELECTED]]`;
 
   el.saveKeyBtn.addEventListener('click', () => {
     const value = el.apiKeyInput.value.trim();
-    if (value && !/^[A-Za-z0-9_\-]{20,}$/.test(value)) {
+    if (value && !/^[A-Za-z0-9_.\-]{20,}$/.test(value)) {
       toast('API 키 형식이 아닌 것 같아요. Google AI Studio에서 복사한 키를 붙여넣어 주세요.', 3400);
       return;
     }
