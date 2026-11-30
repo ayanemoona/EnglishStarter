@@ -1052,6 +1052,15 @@ mark.hl.pv {
 }
 
 /* ── 홈: 오늘의 추천 아티클 5선 ─────────────── */
+.w {
+  cursor: pointer;
+  border-radius: 4px;
+  -webkit-tap-highlight-color: rgba(37, 99, 235, 0.18);
+}
+.w.is-tapped {
+  background: rgba(37, 99, 235, 0.16);
+}
+
 .daily { margin-top: 2px; }
 .daily-head { margin: 26px 2px 10px; }
 .daily-list { display: grid; gap: 10px; }
@@ -2483,8 +2492,26 @@ Selected text (data): [[SELECTED]]`;
       : null;
   }
 
+  function appendWordSpans(parent, text) {
+    const re = /[A-Za-z][A-Za-z'\u2019-]*/g;
+    let last = 0;
+    let m = re.exec(text);
+    while (m !== null) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      const clean = m[0].replace(/^['\u2019-]+|['\u2019-]+$/g, '');
+      if (clean.length >= 2) {
+        parent.appendChild(elNode('span', { class: 'w', text: m[0] }));
+      } else {
+        parent.appendChild(document.createTextNode(m[0]));
+      }
+      last = m.index + m[0].length;
+      m = re.exec(text);
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+
   function paintText(node, text, re, map) {
-    if (!re) { node.textContent = text; return; }
+    if (!re) { appendWordSpans(node, text); return; }
     re.lastIndex = 0;
     let last = 0;
     let match = re.exec(text);
@@ -2495,7 +2522,7 @@ Selected text (data): [[SELECTED]]`;
         match = re.exec(text);
         continue;
       }
-      if (match.index > last) node.appendChild(document.createTextNode(text.slice(last, match.index)));
+      if (match.index > last) appendWordSpans(node, text.slice(last, match.index));
       node.appendChild(elNode('mark', {
         class: 'hl' + (hit.pv ? ' pv' : ''),
         dataset: { vid: String(hit.id) },
@@ -2505,7 +2532,7 @@ Selected text (data): [[SELECTED]]`;
       if (re.lastIndex === match.index) re.lastIndex += 1;
       match = re.exec(text);
     }
-    if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
+    if (last < text.length) appendWordSpans(node, text.slice(last));
   }
 
   function renderArticle() {
@@ -2575,18 +2602,37 @@ Selected text (data): [[SELECTED]]`;
     }
     const sel = window.getSelection ? window.getSelection() : null;
     if (sel && !sel.isCollapsed && cleanSelection(sel.toString())) return;
-    const hit = wordAtPoint(event.clientX, event.clientY);
-    if (!hit) { hideFloat(); return; }
-    const sent = closestSent(hit.range.startContainer);
-    if (!sent) { hideFloat(); return; }
+
+    const wordEl = event.target.closest ? event.target.closest('span.w') : null;
+    let word = '';
+    let sent = null;
+    let rect = null;
+    if (wordEl) {
+      word = wordEl.textContent.replace(/^['\u2019-]+|['\u2019-]+$/g, '').trim();
+      sent = closestSent(wordEl);
+      rect = wordEl.getBoundingClientRect();
+    } else {
+      const hit = wordAtPoint(event.clientX, event.clientY);
+      if (hit) {
+        word = hit.word;
+        sent = closestSent(hit.range.startContainer);
+        rect = hit.range.getBoundingClientRect();
+      }
+    }
+    if (!word || !sent || !rect || (rect.width === 0 && rect.height === 0)) {
+      hideFloat();
+      return;
+    }
     const sentence = sent.dataset.text || sent.textContent || '';
     if (!sentence) { hideFloat(); return; }
-    state.pending = { text: hit.word, sentence };
+
+    state.tapMode = true;
+    state.pending = { text: word, sentence };
     clearSentActive();
+    $$('.w.is-tapped', el.article).forEach((w) => w.classList.remove('is-tapped'));
+    if (wordEl) wordEl.classList.add('is-tapped');
     sent.classList.add('is-active');
-    const rect = typeof hit.range.getBoundingClientRect === 'function' ? hit.range.getBoundingClientRect() : null;
-    if (!rect || (rect.width === 0 && rect.height === 0)) { hideFloat(); return; }
-    el.floatBtn.textContent = '단어 · ' + hit.word;
+    el.floatBtn.textContent = '단어 · ' + word;
     showFloat(rect);
   });
 
@@ -2621,8 +2667,10 @@ Selected text (data): [[SELECTED]]`;
   }
 
   function hideFloat() {
+    state.tapMode = false;
     el.floatBtn.hidden = true;
     el.floatBtn.classList.remove('is-below');
+    $$('.w.is-tapped', el.article).forEach((w) => w.classList.remove('is-tapped'));
     clearSentActive();
   }
 
@@ -2630,9 +2678,10 @@ Selected text (data): [[SELECTED]]`;
     if (state.view !== 'reader' || !state.page) return;
     const selection = window.getSelection ? window.getSelection() : null;
     if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
-      hideFloat();
+      if (!state.tapMode) hideFloat();
       return;
     }
+    state.tapMode = false;
     const text = cleanSelection(selection.toString());
     if (!text || text.length > 90 || !/[A-Za-z]/.test(text)) {
       hideFloat();
