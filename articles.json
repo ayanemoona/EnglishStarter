@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "테스트 코드가 지저분해지지 않게: Playwright Page Object Model 실전 정석",
-      "hook_ko": "주말에 Playwright 실습할 때 바로 써먹을 수 있는 코드 구조! Locator와 waitForResponse를 왜 그렇게 쓰는지 딱 감이 잡혀요.",
-      "tag": "QA·Playwright",
-      "url": "https://dev.to/goldishqa/playwright-page-object-model-in-typescript-the-right-way-2b2p"
-    },
-    {
-      "title_ko": "기획서에서 도대체 뭘 봐야 할까? 테스트 전에 빈틈을 캐내는 5가지 질문",
-      "hook_ko": "어제 고민하셨던 '스펙 문서 읽기'의 정답지 같은 글이에요. 기획서를 그냥 읽는 대신 5가지 질문만 던지면 예외 케이스가 저절로 보입니다.",
+      "title_ko": "실무에서 바로 써먹는 엣지 케이스 20가지 체크리스트",
+      "hook_ko": "어제 맡으셨던 엣지 테스트! 빈 값·중복 클릭·네트워크 끊김·권한 만료까지 실무에서 터지는 20가지 예외 패턴을 한눈에 정리한 글이에요.",
       "tag": "QA실무",
-      "url": "https://kunalashar.in/articles/exploring-requirements-before-testing"
+      "url": "https://figr.design/blog/edge-case-examples-software"
     },
     {
-      "title_ko": "내 불편함 해결하려고 만든 크롬 확장프로그램이 1만 명 쓰고 월 50만 원 벌기까지",
-      "hook_ko": "거창한 SaaS 말고 브라우저 콘솔 스크립트 하나로 시작해 크롬 웹스토어 4.9점과 후원 수익을 만든 소박하지만 현실적인 부업기예요.",
+      "title_ko": "상태전이 표에서 TC 뽑아내고 Playwright 코드로 옮기는 법",
+      "hook_ko": "어제 궁금해하신 '상태전이 표에서 TC를 어떻게 뽑지?'에 대한 실전 해설! 유효·무효 전이를 표로 쪼갠 뒤 Playwright 테스트까지 이어집니다.",
+      "tag": "QA·Playwright",
+      "url": "https://qa-auto-lab.com/en/2026/05/16/state-transition-testing-en/"
+    },
+    {
+      "title_ko": "기존 툴의 작은 불편함 하나 파고들어 월 1,300만 원 SaaS로 키운 1인 개발기",
+      "hook_ko": "남이 이미 만든 서비스(API 커넥터)의 빈틈을 Airtable 확장으로 파고들어 첫 유료 결제부터 월 $10K까지 키운 현실적인 부트스트래핑 기록이에요.",
       "tag": "1인부업",
-      "url": "https://www.stuartashworth.com/blog/how-i-built-a-chrome-extension-loved-by-9000-parents/"
+      "url": "https://datafetcher.com/blog/bootstrapping-saas-10k-mrr"
     },
     {
-      "title_ko": "영어 회의에서 첫 마디가 안 나올 때: 스몰토크·PREP·60초 스탠드업 공식",
-      "hook_ko": "영어가 완벽하지 않아도 회의 시작 5분과 스탠드업 60초만 미리 패턴화해 두면 프로답게 들리는 실전 문장들을 모아 뒀어요.",
+      "title_ko": "영어 회의에서 단어 막힐 때 당황하지 않고 시간 버는 실전 문장들",
+      "hook_ko": "원어민처럼 완벽한 문장 대신 '잠깐 생각할 시간 벌기', '쉽게 풀어서 말하기', '확인 질문하기'로 대면 회화 두려움을 줄이는 팁이에요.",
       "tag": "영어회화",
-      "url": "https://www.fluentintechcoaching.com/guides/meetings/"
+      "url": "https://www.fluentsphere.com/guides/english-for-meetings"
     },
     {
-      "title_ko": "폰 타이머 켜면 릴스만 보게 돼서 직접 만든 아두이노 컵케이크 뽀모도로 타이머",
-      "hook_ko": "아두이노 우노, 작은 LCD, 버튼 4개로 25분 집중 타이머를 만든 가벼운 제작기! delay() 없이 상태 머신으로 짜는 팁도 재밌어요.",
+      "title_ko": "ESP32랑 스피커 하나로 뚝딱 만든 구름 모양 백색소음 머신",
+      "hook_ko": "ESP32-C3 보드, 작은 스피커, 볼륨 노브 하나 달아서 파도 소리·백색소음 나오는 아기자기한 하드웨어를 만든 주말 제작기예요.",
       "tag": "만들기",
-      "url": "https://matthewtang.dev/article-desk-robot.html"
+      "url": "https://ard.ninja/blog/2026-10-06-building-a-cloud-shaped-esp32-noise-machine/"
     }
   ]
 }
