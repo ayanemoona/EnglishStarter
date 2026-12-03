@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "실무에서 바로 써먹는 엣지 케이스 20가지 체크리스트",
-      "hook_ko": "어제 맡으셨던 엣지 테스트! 빈 값·중복 클릭·네트워크 끊김·권한 만료까지 실무에서 터지는 20가지 예외 패턴을 한눈에 정리한 글이에요.",
-      "tag": "QA실무",
-      "url": "https://figr.design/blog/edge-case-examples-software"
-    },
-    {
-      "title_ko": "상태전이 표에서 TC 뽑아내고 Playwright 코드로 옮기는 법",
-      "hook_ko": "어제 궁금해하신 '상태전이 표에서 TC를 어떻게 뽑지?'에 대한 실전 해설! 유효·무효 전이를 표로 쪼갠 뒤 Playwright 테스트까지 이어집니다.",
+      "title_ko": "Playwright Codegen 완벽 가이드: 녹화 코드에서 실전 코드로 다듬는 법",
+      "hook_ko": "어젯밤 보신 Playwright 녹화 기능! 자동 생성된 코드에서 왜 sleep을 빼야 하는지, 로케이터를 어떻게 다듬어 쓰는지 정리한 글이에요.",
       "tag": "QA·Playwright",
-      "url": "https://qa-auto-lab.com/en/2026/05/16/state-transition-testing-en/"
+      "url": "https://www.anton.qa/blog/posts/playwright-codegen-complete-guide"
     },
     {
-      "title_ko": "기존 툴의 작은 불편함 하나 파고들어 월 1,300만 원 SaaS로 키운 1인 개발기",
-      "hook_ko": "남이 이미 만든 서비스(API 커넥터)의 빈틈을 Airtable 확장으로 파고들어 첫 유료 결제부터 월 $10K까지 키운 현실적인 부트스트래핑 기록이에요.",
+      "title_ko": "같은 '수동 테스터'라도 물경력과 인하우스 실력자를 가르는 결정적 차이",
+      "hook_ko": "어제 걱정하신 '수동 테스트 물경력'! 단순 클릭 반복과 탐색적 판단·예외 설계가 어떻게 다른지, 이력서에 뭘 채워야 하는지 짚어주는 글이에요.",
+      "tag": "QA실무",
+      "url": "https://katalon.com/resources-center/blog/manual-tester-why-one-job-title-means-two-jobs"
+    },
+    {
+      "title_ko": "평범한 개발자가 가이드 툴 만들어 월 550만 원 부수입(MRR $4K) 만든 과정",
+      "hook_ko": "초기 실패 두 번 겪고 세 번째 아이디어로 AppSumo 론칭부터 구독형 월 $4K까지 키운 1인 개발자의 현실적인 마케팅·가격 실험기예요.",
       "tag": "1인부업",
-      "url": "https://datafetcher.com/blog/bootstrapping-saas-10k-mrr"
+      "url": "https://www.fakemayo.com/p/how-shri-vatz-grew-his-side-hustle-guidejar-into-a-4k-mrr-success"
     },
     {
-      "title_ko": "영어 회의에서 단어 막힐 때 당황하지 않고 시간 버는 실전 문장들",
-      "hook_ko": "원어민처럼 완벽한 문장 대신 '잠깐 생각할 시간 벌기', '쉽게 풀어서 말하기', '확인 질문하기'로 대면 회화 두려움을 줄이는 팁이에요.",
+      "title_ko": "영어 스탠드업 피하던 개발자가 6개월 만에 회의를 진행하게 된 비결",
+      "hook_ko": "유튜브나 듀오링고 대신 내 업무에서 매일 쓰는 10단어·문장 패턴만 입에 붙여서 대면 회화 공포증을 깬 실전 후기예요.",
       "tag": "영어회화",
-      "url": "https://www.fluentsphere.com/guides/english-for-meetings"
+      "url": "https://wordrop.studio/blog/from-avoiding-english-standups-to-leading-them"
     },
     {
-      "title_ko": "ESP32랑 스피커 하나로 뚝딱 만든 구름 모양 백색소음 머신",
-      "hook_ko": "ESP32-C3 보드, 작은 스피커, 볼륨 노브 하나 달아서 파도 소리·백색소음 나오는 아기자기한 하드웨어를 만든 주말 제작기예요.",
+      "title_ko": "보드 안 사고 브라우저에서 바로 돌려보는 ESP32 미니 프로젝트 9선",
+      "hook_ko": "무료 시뮬레이터(Wokwi)로 초음파 레이더·자동 급식기·스마트 화분까지 부품 없이 코드만 만져보며 바로 실행할 수 있어요.",
       "tag": "만들기",
-      "url": "https://ard.ninja/blog/2026-10-06-building-a-cloud-shaped-esp32-noise-machine/"
+      "url": "https://dev.to/maitham/learn-esp32-without-buying-hardware-9-projects-you-can-run-in-your-browser-6lk"
     }
   ]
 }
