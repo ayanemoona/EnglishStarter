@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright Codegen 완벽 가이드: 녹화 코드에서 실전 코드로 다듬는 법",
-      "hook_ko": "어젯밤 보신 Playwright 녹화 기능! 자동 생성된 코드에서 왜 sleep을 빼야 하는지, 로케이터를 어떻게 다듬어 쓰는지 정리한 글이에요.",
-      "tag": "QA·Playwright",
-      "url": "https://www.anton.qa/blog/posts/playwright-codegen-complete-guide"
-    },
-    {
-      "title_ko": "같은 '수동 테스터'라도 물경력과 인하우스 실력자를 가르는 결정적 차이",
-      "hook_ko": "어제 걱정하신 '수동 테스트 물경력'! 단순 클릭 반복과 탐색적 판단·예외 설계가 어떻게 다른지, 이력서에 뭘 채워야 하는지 짚어주는 글이에요.",
+      "title_ko": "탐색적 테스팅 입문 가이드: 대본 없는 테스트를 구조적으로 하는 법",
+      "hook_ko": "어제 직접 탐색적 테스트로 결함을 잡으셨죠! '그냥 막 눌러보는 것'과 목표(차터)·시간 제한(타임박스)을 두고 결함을 캐는 탐색적 테스트의 차이를 정리한 글이에요.",
       "tag": "QA실무",
-      "url": "https://katalon.com/resources-center/blog/manual-tester-why-one-job-title-means-two-jobs"
+      "url": "https://www.qase.io/blog/exploratory-testing/"
     },
     {
-      "title_ko": "평범한 개발자가 가이드 툴 만들어 월 550만 원 부수입(MRR $4K) 만든 과정",
-      "hook_ko": "초기 실패 두 번 겪고 세 번째 아이디어로 AppSumo 론칭부터 구독형 월 $4K까지 키운 1인 개발자의 현실적인 마케팅·가격 실험기예요.",
+      "title_ko": "QA 엔지니어가 AI(Playwright MCP + Copilot)로 E2E 자동화 속도를 2배 높인 실전 후기",
+      "hook_ko": "어제 들으신 'AI 활용 개선' 팁과 딱 맞는 사례! Playwright 기초만 알던 QA가 AI와 함께 라이브 프로젝트 테스트를 짜고 빈틈을 찾은 경험담이에요.",
+      "tag": "QA·AI자동화",
+      "url": "https://www.boldare.com/blog/ai-accelerated-end-to-end-test-automation-qa-engineer-perspective/"
+    },
+    {
+      "title_ko": "Gmail 받은편지함을 가려주는 크롬 확장 하나로 월 550만 원 부수입 만든 이야기",
+      "hook_ko": "몇 시간 만에 짠 단순 확장 프로그램이 5,000명 구독으로 이어진 비결 — 거창한 아이디어보다 내 불편함 하나를 먼저 해결한 1인 개발 사례예요.",
       "tag": "1인부업",
-      "url": "https://www.fakemayo.com/p/how-shri-vatz-grew-his-side-hustle-guidejar-into-a-4k-mrr-success"
+      "url": "https://www.indiehustle.co/p/making-4000-monthly-helping-people"
     },
     {
-      "title_ko": "영어 스탠드업 피하던 개발자가 6개월 만에 회의를 진행하게 된 비결",
-      "hook_ko": "유튜브나 듀오링고 대신 내 업무에서 매일 쓰는 10단어·문장 패턴만 입에 붙여서 대면 회화 공포증을 깬 실전 후기예요.",
+      "title_ko": "개발자·QA를 위한 실전 영어 말하기: 억양보다 '2문장 패턴'이 먼저다",
+      "hook_ko": "원어민처럼 발음하려다 말문이 막히는 이유와, 스탠드업·리뷰·의견 충돌 3가지 상황만 20번씩 입에 붙여서 실전 감각을 뚫는 현실적인 연습법이에요.",
       "tag": "영어회화",
-      "url": "https://wordrop.studio/blog/from-avoiding-english-standups-to-leading-them"
+      "url": "https://talksmartapp.com/en/for/software-developers/"
     },
     {
-      "title_ko": "보드 안 사고 브라우저에서 바로 돌려보는 ESP32 미니 프로젝트 9선",
-      "hook_ko": "무료 시뮬레이터(Wokwi)로 초음파 레이더·자동 급식기·스마트 화분까지 부품 없이 코드만 만져보며 바로 실행할 수 있어요.",
+      "title_ko": "ESP32 + 온습도 센서 + 미니 OLED로 내 책상 위 기상 스테이션 만들기",
+      "hook_ko": "작은 0.96인치 OLED 화면에 실시간 방 온도·습도를 띄우는 하드웨어 입문 프로젝트! 회로 연결부터 Arduino IDE 코드까지 한 번에 따라 할 수 있어요.",
       "tag": "만들기",
-      "url": "https://dev.to/maitham/learn-esp32-without-buying-hardware-9-projects-you-can-run-in-your-browser-6lk"
+      "url": "https://randomnerdtutorials.com/esp32-esp8266-dht-temperature-and-humidity-oled-display/"
     }
   ]
 }
