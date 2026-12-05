@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "탐색적 테스팅 입문 가이드: 대본 없는 테스트를 구조적으로 하는 법",
-      "hook_ko": "어제 직접 탐색적 테스트로 결함을 잡으셨죠! '그냥 막 눌러보는 것'과 목표(차터)·시간 제한(타임박스)을 두고 결함을 캐는 탐색적 테스트의 차이를 정리한 글이에요.",
+      "title_ko": "Playwright에서 로그인 한 번으로 상태(storageState) 계속 재사용하는 법",
+      "hook_ko": "티스토리 자동화에서 만든 auth.json이 바로 이 원리예요! 매번 로그인을 반복하지 않고 쿠키·세션을 파일로 저장해 테스트 속도를 확 줄이는 공식 패턴을 정리했어요.",
+      "tag": "Playwright",
+      "url": "https://www.checklyhq.com/docs/learn/playwright/authentication/"
+    },
+    {
+      "title_ko": "개발자가 바로 고쳐주고 싶어지는 버그 리포트 작성법 7단계",
+      "hook_ko": "핑퐁 없이 한 번에 통과되는 이슈 티켓의 비밀 — 재현 데이터와 '기대 vs 실제' 제목 패턴, 비즈니스 영향력 한 줄을 어떻게 쓰는지 3분 만에 읽을 수 있어요.",
       "tag": "QA실무",
-      "url": "https://www.qase.io/blog/exploratory-testing/"
+      "url": "https://garygatchalian.com/blog/how-i-write-bug-reports-developers-love/"
     },
     {
-      "title_ko": "QA 엔지니어가 AI(Playwright MCP + Copilot)로 E2E 자동화 속도를 2배 높인 실전 후기",
-      "hook_ko": "어제 들으신 'AI 활용 개선' 팁과 딱 맞는 사례! Playwright 기초만 알던 QA가 AI와 함께 라이브 프로젝트 테스트를 짜고 빈틈을 찾은 경험담이에요.",
-      "tag": "QA·AI자동화",
-      "url": "https://www.boldare.com/blog/ai-accelerated-end-to-end-test-automation-qa-engineer-perspective/"
-    },
-    {
-      "title_ko": "Gmail 받은편지함을 가려주는 크롬 확장 하나로 월 550만 원 부수입 만든 이야기",
-      "hook_ko": "몇 시간 만에 짠 단순 확장 프로그램이 5,000명 구독으로 이어진 비결 — 거창한 아이디어보다 내 불편함 하나를 먼저 해결한 1인 개발 사례예요.",
+      "title_ko": "회원가입도 구독도 없앤 '1회 5달러 팩스' 주말 프로젝트가 월 550만 원이 된 이야기",
+      "hook_ko": "거창한 스타트업 대신 '가끔 팩스 보낼 사람'의 귀찮음 하나만 팠어요. 9개 블로그 글(SEO/GEO)만으로 꾸준히 팔리는 초단순 1인 부업 사례예요.",
       "tag": "1인부업",
-      "url": "https://www.indiehustle.co/p/making-4000-monthly-helping-people"
+      "url": "https://indie.md/journeys/mircea-singlefax/"
     },
     {
-      "title_ko": "개발자·QA를 위한 실전 영어 말하기: 억양보다 '2문장 패턴'이 먼저다",
-      "hook_ko": "원어민처럼 발음하려다 말문이 막히는 이유와, 스탠드업·리뷰·의견 충돌 3가지 상황만 20번씩 입에 붙여서 실전 감각을 뚫는 현실적인 연습법이에요.",
+      "title_ko": "일할 때 영어 말하기 두려움을 없애는 가장 현실적인 방법: '평가'가 아니라 '전달'",
+      "hook_ko": "문법 틀릴까 봐 입이 안 떨어질 때 꼭 읽어볼 글! 남들은 내 영어를 채점하지 않는다는 사실과, 혼잣말→텍스트→1:1로 불안 단계를 낮추는 법을 다뤄요.",
       "tag": "영어회화",
-      "url": "https://talksmartapp.com/en/for/software-developers/"
+      "url": "https://locuslearn.com/insights/fear-speaking-english-work"
     },
     {
-      "title_ko": "ESP32 + 온습도 센서 + 미니 OLED로 내 책상 위 기상 스테이션 만들기",
-      "hook_ko": "작은 0.96인치 OLED 화면에 실시간 방 온도·습도를 띄우는 하드웨어 입문 프로젝트! 회로 연결부터 Arduino IDE 코드까지 한 번에 따라 할 수 있어요.",
+      "title_ko": "ESP32 + OLED + 딥슬립으로 만드는 내 책상 위 초저전력 뽀모도로 타이머",
+      "hook_ko": "25분 집중·5분 휴식 후엔 스스로 잠드는(Deep Sleep) 미니 타이머 만들기! OLED 화면, 버튼 하나, 멜로디 부저까지 주말에 뚝딱 따라 하기 좋은 하드웨어 글이에요.",
       "tag": "만들기",
-      "url": "https://randomnerdtutorials.com/esp32-esp8266-dht-temperature-and-humidity-oled-display/"
+      "url": "https://dev.to/rogiervandenberg/building-a-battery-powered-pomodoro-timer-with-deep-sleep-1h64"
     }
   ]
 }
