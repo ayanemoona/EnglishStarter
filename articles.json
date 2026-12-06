@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright에서 로그인 한 번으로 상태(storageState) 계속 재사용하는 법",
-      "hook_ko": "티스토리 자동화에서 만든 auth.json이 바로 이 원리예요! 매번 로그인을 반복하지 않고 쿠키·세션을 파일로 저장해 테스트 속도를 확 줄이는 공식 패턴을 정리했어요.",
+      "title_ko": "Playwright 시각 회귀 테스트가 CI에서 깨질 때 4단계로 고치는 법",
+      "hook_ko": "내 노트북에선 통과하는 스크린샷 테스트가 서버에서만 빨갛게 뜨는 이유 — 환경 통일부터 마스킹, 여유값은 맨 마지막에 조절하는 순서를 현장 감각으로 정리했어요.",
       "tag": "Playwright",
-      "url": "https://www.checklyhq.com/docs/learn/playwright/authentication/"
+      "url": "https://testland.io/blog/playwright-visual-regression-ci"
     },
     {
-      "title_ko": "개발자가 바로 고쳐주고 싶어지는 버그 리포트 작성법 7단계",
-      "hook_ko": "핑퐁 없이 한 번에 통과되는 이슈 티켓의 비밀 — 재현 데이터와 '기대 vs 실제' 제목 패턴, 비즈니스 영향력 한 줄을 어떻게 쓰는지 3분 만에 읽을 수 있어요.",
-      "tag": "QA실무",
-      "url": "https://garygatchalian.com/blog/how-i-write-bug-reports-developers-love/"
+      "title_ko": "'버그 사냥꾼'을 넘어 테스터로 성장하는 7가지",
+      "hook_ko": "회사가 가르쳐 주기를 기다리지 않고 자동화 코드를 혼자 뜯어본 사람만 다음 기회를 잡는다는 이야기 — 1년 차에게 제일 현실적인 성장 루트예요.",
+      "tag": "QA커리어",
+      "url": "https://tahanima.github.io/how-to-get-better-at-testing-lessons-from-my-journey/"
     },
     {
-      "title_ko": "회원가입도 구독도 없앤 '1회 5달러 팩스' 주말 프로젝트가 월 550만 원이 된 이야기",
-      "hook_ko": "거창한 스타트업 대신 '가끔 팩스 보낼 사람'의 귀찮음 하나만 팠어요. 9개 블로그 글(SEO/GEO)만으로 꾸준히 팔리는 초단순 1인 부업 사례예요.",
-      "tag": "1인부업",
-      "url": "https://indie.md/journeys/mircea-singlefax/"
+      "title_ko": "혼자 만든 오픈소스가 월 2만 달러 구독이 되기까지",
+      "hook_ko": "직원 없이 1인 체제로 제품·영업·지원까지 다 돌리는 사람의 8년 기록. 요즘은 AI가 절반을 해 준다고 솔직하게 말해요.",
+      "tag": "1인개발",
+      "url": "https://blog.emailengine.app/the-very-long-road-to-20k-mrr/"
     },
     {
-      "title_ko": "일할 때 영어 말하기 두려움을 없애는 가장 현실적인 방법: '평가'가 아니라 '전달'",
-      "hook_ko": "문법 틀릴까 봐 입이 안 떨어질 때 꼭 읽어볼 글! 남들은 내 영어를 채점하지 않는다는 사실과, 혼잣말→텍스트→1:1로 불안 단계를 낮추는 법을 다뤄요.",
-      "tag": "영어회화",
-      "url": "https://locuslearn.com/insights/fear-speaking-english-work"
+      "title_ko": "시차 넘는 팀에서 영어로 일하는 7가지 규칙 (템플릿 포함)",
+      "hook_ko": "'잠깐 봐줄 수 있어?'가 위험한 이유 — 결론을 첫 줄에 쓰고, 상태·블로커·필요한 답을 템플릿 5칸으로 맞추면 말이 짧아도 통합니다.",
+      "tag": "영어/원격",
+      "url": "https://www.talaera.com/emails-and-writing/async-communication-best-practices/"
     },
     {
-      "title_ko": "ESP32 + OLED + 딥슬립으로 만드는 내 책상 위 초저전력 뽀모도로 타이머",
-      "hook_ko": "25분 집중·5분 휴식 후엔 스스로 잠드는(Deep Sleep) 미니 타이머 만들기! OLED 화면, 버튼 하나, 멜로디 부저까지 주말에 뚝딱 따라 하기 좋은 하드웨어 글이에요.",
-      "tag": "만들기",
-      "url": "https://dev.to/rogiervandenberg/building-a-battery-powered-pomodoro-timer-with-deep-sleep-1h64"
+      "title_ko": "ESP32 홈오토메이션, 단계별로 완성한 학생 프로젝트",
+      "hook_ko": "한 번에 다 만들지 않고 '지금도 돌아가는 상태'를 계속 쌓아 올린 방식 — 매일 1스텝씩 쌓는 습관에 딱 맞는 구조예요.",
+      "tag": "ESP32",
+      "url": "https://facundoruiz.dev/en/blog/esp-home-domotica-esp32"
     }
   ]
 }
