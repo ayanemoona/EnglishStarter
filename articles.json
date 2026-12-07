@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright 시각 회귀 테스트가 CI에서 깨질 때 4단계로 고치는 법",
-      "hook_ko": "내 노트북에선 통과하는 스크린샷 테스트가 서버에서만 빨갛게 뜨는 이유 — 환경 통일부터 마스킹, 여유값은 맨 마지막에 조절하는 순서를 현장 감각으로 정리했어요.",
+      "title_ko": "Playwright API 테스트, 실무에서 안 깨지는 패턴",
+      "hook_ko": "request fixture, page.request, newContext 세 가지를 언제 써야 하는지 — CI에서 병렬로 돌릴 때 앞 테스트의 로그인 쿠키가 옆 테스트로 새는 문제부터 짚어요.",
       "tag": "Playwright",
-      "url": "https://testland.io/blog/playwright-visual-regression-ci"
+      "url": "https://currents.dev/posts/playwright-api-testing"
     },
     {
-      "title_ko": "'버그 사냥꾼'을 넘어 테스터로 성장하는 7가지",
-      "hook_ko": "회사가 가르쳐 주기를 기다리지 않고 자동화 코드를 혼자 뜯어본 사람만 다음 기회를 잡는다는 이야기 — 1년 차에게 제일 현실적인 성장 루트예요.",
+      "title_ko": "첫 QA 일을 시작하기 전에 알았으면 했던 것들",
+      "hook_ko": "티켓은 증거의 하나일 뿐이고, 문서와 디자인이 어긋나면 편한 쪽을 고르지 말고 결정권자에게 보여주라는 조언 — 1년 차가 바로 써먹을 이야기예요.",
       "tag": "QA커리어",
-      "url": "https://tahanima.github.io/how-to-get-better-at-testing-lessons-from-my-journey/"
+      "url": "https://qa.cafe/blog/before-our-first-qa-jobs"
     },
     {
-      "title_ko": "혼자 만든 오픈소스가 월 2만 달러 구독이 되기까지",
-      "hook_ko": "직원 없이 1인 체제로 제품·영업·지원까지 다 돌리는 사람의 8년 기록. 요즘은 AI가 절반을 해 준다고 솔직하게 말해요.",
+      "title_ko": "인디 해킹 14개월, 7개 만들고 남은 것",
+      "hook_ko": "총 MRR 45달러. 대부분 재정적으로 실패했지만 '제품을 만드는 건 절반이고 마케팅도 코딩과 같은 스킬'이라는 걸 배웠다는 솔직한 기록이에요.",
       "tag": "1인개발",
-      "url": "https://blog.emailengine.app/the-very-long-road-to-20k-mrr/"
+      "url": "https://david.coffee/one-year-of-indie-hacking/"
     },
     {
-      "title_ko": "시차 넘는 팀에서 영어로 일하는 7가지 규칙 (템플릿 포함)",
-      "hook_ko": "'잠깐 봐줄 수 있어?'가 위험한 이유 — 결론을 첫 줄에 쓰고, 상태·블로커·필요한 답을 템플릿 5칸으로 맞추면 말이 짧아도 통합니다.",
-      "tag": "영어/원격",
-      "url": "https://www.talaera.com/emails-and-writing/async-communication-best-practices/"
+      "title_ko": "왜 워케이션은 183일을 넘으면 안 되나",
+      "hook_ko": "회사가 워케이션 규정을 만들 때 세금·사회보장·데이터 이전까지 따져야 하는 이유와, 실제 정책에 들어가는 항목 체크리스트를 정리했어요.",
+      "tag": "원격근무",
+      "url": "https://smartkeys.org/workation-policy/"
     },
     {
-      "title_ko": "ESP32 홈오토메이션, 단계별로 완성한 학생 프로젝트",
-      "hook_ko": "한 번에 다 만들지 않고 '지금도 돌아가는 상태'를 계속 쌓아 올린 방식 — 매일 1스텝씩 쌓는 습관에 딱 맞는 구조예요.",
-      "tag": "ESP32",
-      "url": "https://facundoruiz.dev/en/blog/esp-home-domotica-esp32"
+      "title_ko": "ESP32로 만든 공기질 신호등",
+      "hook_ko": "4달러짜리 ESP32-C3에 LED 링을 달아 집 안 공기질을 색으로 보여주는 장치. 와이파이 안테나가 약해서 선을 납땜해 해결한 부분이 재밌어요.",
+      "tag": "메이커",
+      "url": "https://cruftbox.com/2026/07/27/ashlight-air-quality-monitor-gadget/"
     }
   ]
 }
