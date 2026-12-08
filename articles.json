@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright API 테스트, 실무에서 안 깨지는 패턴",
-      "hook_ko": "request fixture, page.request, newContext 세 가지를 언제 써야 하는지 — CI에서 병렬로 돌릴 때 앞 테스트의 로그인 쿠키가 옆 테스트로 새는 문제부터 짚어요.",
+      "title_ko": "UI가 바뀌어도 안 깨지는 Playwright 로케이터 원칙",
+      "hook_ko": "getByText 대신 getByRole과 accessible name을 먼저 써야 하는 이유와, 버튼 여러 개가 겹칠 때 index 대신 구역으로 좁히는 방법을 예제로 보여줘요.",
       "tag": "Playwright",
-      "url": "https://currents.dev/posts/playwright-api-testing"
+      "url": "https://blendra.app/blog/playwright-locators"
     },
     {
-      "title_ko": "첫 QA 일을 시작하기 전에 알았으면 했던 것들",
-      "hook_ko": "티켓은 증거의 하나일 뿐이고, 문서와 디자인이 어긋나면 편한 쪽을 고르지 말고 결정권자에게 보여주라는 조언 — 1년 차가 바로 써먹을 이야기예요.",
-      "tag": "QA커리어",
-      "url": "https://qa.cafe/blog/before-our-first-qa-jobs"
+      "title_ko": "경계값 분석(BVA), 실무에서 버그 잘 잡는 기준",
+      "hook_ko": "2값 vs 3값 경계값의 차이와 함께, 화면 입력창(maxlength)은 막아 놓고 API는 65자를 그대로 통과시키는 실전 버그 포인트를 정리했어요.",
+      "tag": "QA실무",
+      "url": "https://katalon.com/resources-center/blog/boundary-value-analysis-guide"
     },
     {
-      "title_ko": "인디 해킹 14개월, 7개 만들고 남은 것",
-      "hook_ko": "총 MRR 45달러. 대부분 재정적으로 실패했지만 '제품을 만드는 건 절반이고 마케팅도 코딩과 같은 스킬'이라는 걸 배웠다는 솔직한 기록이에요.",
+      "title_ko": "퇴근 후 6주 만에 월 1,000달러 SaaS 만든 기록",
+      "hook_ko": "넷플릭스 보던 저녁과 주말 등산을 줄여 틈틈이 만든 SEO 도구가 첫 월 1,000달러에 닿기까지 — 처음엔 워드프레스 플러그인으로 헤매다 갈아탄 이야기예요.",
       "tag": "1인개발",
-      "url": "https://david.coffee/one-year-of-indie-hacking/"
+      "url": "https://vadimkravcenko.com/shorts/building-1k-saas-in-6-weeks/"
     },
     {
-      "title_ko": "왜 워케이션은 183일을 넘으면 안 되나",
-      "hook_ko": "회사가 워케이션 규정을 만들 때 세금·사회보장·데이터 이전까지 따져야 하는 이유와, 실제 정책에 들어가는 항목 체크리스트를 정리했어요.",
-      "tag": "원격근무",
-      "url": "https://smartkeys.org/workation-policy/"
+      "title_ko": "IT 스탠드업·영어 회의에서 바로 꺼내 쓰는 문장들",
+      "hook_ko": "어제 한 일·오늘 할 일·막힌 점을 60초 안에 말하는 틀과, 회의 중 말을 못 알아들었을 때 당황하지 않고 다시 묻는 실전 표현을 모았어요.",
+      "tag": "영어회화",
+      "url": "https://www.derstina.com/blog/english-for-stand-ups-and-it-meetings"
     },
     {
-      "title_ko": "ESP32로 만든 공기질 신호등",
-      "hook_ko": "4달러짜리 ESP32-C3에 LED 링을 달아 집 안 공기질을 색으로 보여주는 장치. 와이파이 안테나가 약해서 선을 납땜해 해결한 부분이 재밌어요.",
+      "title_ko": "ESP32와 전자잉크로 만든 주방 냉장고 대시보드",
+      "hook_ko": "4.2인치 e-paper에 오늘 날씨, 일정, 사이트 다운 알림을 띄우고 바뀐 게 없으면 304 응답으로 화면을 다시 그리지 않아 배터리를 아끼는 아이디어가 돋보여요.",
       "tag": "메이커",
-      "url": "https://cruftbox.com/2026/07/27/ashlight-air-quality-monitor-gadget/"
+      "url": "https://blog.josemoreira.pt/posts/an-e-paper-dashboard-for-the-kitchen/"
     }
   ]
 }
