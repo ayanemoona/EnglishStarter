@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "UI가 바뀌어도 안 깨지는 Playwright 로케이터 원칙",
-      "hook_ko": "getByText 대신 getByRole과 accessible name을 먼저 써야 하는 이유와, 버튼 여러 개가 겹칠 때 index 대신 구역으로 좁히는 방법을 예제로 보여줘요.",
+      "title_ko": "Playwright 자가치유 테스트, 버그를 숨기지 않게 쓰는 법",
+      "hook_ko": "AI 에이전트가 깨진 테스트를 고치려다 가격 오류나 성능 저하까지 '정상'으로 덮어버리는 3가지 함정과, QA가 리뷰로 지켜야 할 기준을 짚어줘요.",
       "tag": "Playwright",
-      "url": "https://blendra.app/blog/playwright-locators"
+      "url": "https://checkops.com/blog/playwright-test-agents-self-healing-tests"
     },
     {
-      "title_ko": "경계값 분석(BVA), 실무에서 버그 잘 잡는 기준",
-      "hook_ko": "2값 vs 3값 경계값의 차이와 함께, 화면 입력창(maxlength)은 막아 놓고 API는 65자를 그대로 통과시키는 실전 버그 포인트를 정리했어요.",
+      "title_ko": "다른 사람이 봐도 바로 실행되는 QA 테스트 케이스 작성법",
+      "hook_ko": "UI 문구 대신 동작 중심으로 쓰고, 사전 조건(Preconditions)과 테스트 데이터를 분리해 헷갈리지 않는 TC를 만드는 실무 가이드예요.",
       "tag": "QA실무",
-      "url": "https://katalon.com/resources-center/blog/boundary-value-analysis-guide"
+      "url": "https://www.qaworkflow.net/blog/how-to-write-qa-test-cases"
     },
     {
-      "title_ko": "퇴근 후 6주 만에 월 1,000달러 SaaS 만든 기록",
-      "hook_ko": "넷플릭스 보던 저녁과 주말 등산을 줄여 틈틈이 만든 SEO 도구가 첫 월 1,000달러에 닿기까지 — 처음엔 워드프레스 플러그인으로 헤매다 갈아탄 이야기예요.",
+      "title_ko": "노션 캘린더 동기화 스크립트 하나로 월 500유로 버는 1인 개발기",
+      "hook_ko": "내가 쓰려고 만든 작은 iCal 변환 스크립트를 레딧에 공유했더니 일일 사용자 6천 명, 월 70만 원 넘는 구독 수익으로 자라난 이야기예요.",
       "tag": "1인개발",
-      "url": "https://vadimkravcenko.com/shorts/building-1k-saas-in-6-weeks/"
+      "url": "https://bram.dingelstad.works/blog/500-eur-mrr-because-tech-is-bullshit/"
     },
     {
-      "title_ko": "IT 스탠드업·영어 회의에서 바로 꺼내 쓰는 문장들",
-      "hook_ko": "어제 한 일·오늘 할 일·막힌 점을 60초 안에 말하는 틀과, 회의 중 말을 못 알아들었을 때 당황하지 않고 다시 묻는 실전 표현을 모았어요.",
+      "title_ko": "IT 직군 비원어민의 영어 불안, 실력 문제와 분리해서 보기",
+      "hook_ko": "영어 말문이 막힐 때 기술적 무능감까지 겹쳐 느끼는 심리를 풀고, 상황별 문장 뱅크와 혼자 소리 내어 연습하는 3단계 루프를 소개해요.",
       "tag": "영어회화",
-      "url": "https://www.derstina.com/blog/english-for-stand-ups-and-it-meetings"
+      "url": "https://practiceme.app/for/english-for-tech-workers"
     },
     {
-      "title_ko": "ESP32와 전자잉크로 만든 주방 냉장고 대시보드",
-      "hook_ko": "4.2인치 e-paper에 오늘 날씨, 일정, 사이트 다운 알림을 띄우고 바뀐 게 없으면 304 응답으로 화면을 다시 그리지 않아 배터리를 아끼는 아이디어가 돋보여요.",
+      "title_ko": "아두이노와 적외선 센서로 만드는 크리스마스 산타 감지기",
+      "hook_ko": "밤에 트리 앞에서 움직임이 잡히면 MP3 모듈이 '호호호' 소리를 내고 LED를 깜빡이며 도착 시각까지 기록하는 12월 맞춤 메이커 프로젝트예요.",
       "tag": "메이커",
-      "url": "https://blog.josemoreira.pt/posts/an-e-paper-dashboard-for-the-kitchen/"
+      "url": "https://bluegrays.com/en/blog/santa-detector-arduino"
     }
   ]
 }
