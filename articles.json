@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright 자가치유 테스트, 버그를 숨기지 않게 쓰는 법",
-      "hook_ko": "AI 에이전트가 깨진 테스트를 고치려다 가격 오류나 성능 저하까지 '정상'으로 덮어버리는 3가지 함정과, QA가 리뷰로 지켜야 할 기준을 짚어줘요.",
+      "title_ko": "Playwright page.route()로 API 응답과 에러 마음대로 테스트하기",
+      "hook_ko": "서버를 일부러 고장 내지 않고도 빈 화면·500 에러·가격 변동 UI를 정확히 검증하는 네트워크 모킹 실전 패턴을 정리해 줘요.",
       "tag": "Playwright",
-      "url": "https://checkops.com/blog/playwright-test-agents-self-healing-tests"
+      "url": "https://montelli.dev/en/blog/verificare/testing/04-network-mocking/"
     },
     {
-      "title_ko": "다른 사람이 봐도 바로 실행되는 QA 테스트 케이스 작성법",
-      "hook_ko": "UI 문구 대신 동작 중심으로 쓰고, 사전 조건(Preconditions)과 테스트 데이터를 분리해 헷갈리지 않는 TC를 만드는 실무 가이드예요.",
+      "title_ko": "오래된 테스트 케이스 1,600개를 600개로 줄여 살려낸 방법",
+      "hook_ko": "화면과 기능이 바뀐 뒤 방치된 옛날 TC가 왜 가짜 버그 리포트와 시간 낭비를 부르는지, 어떻게 쳐내고 현행화해야 하는지 짚어 줘요.",
       "tag": "QA실무",
-      "url": "https://www.qaworkflow.net/blog/how-to-write-qa-test-cases"
+      "url": "https://www.applause.com/blog/now-is-the-time-for-test-suite-maintenance/"
     },
     {
-      "title_ko": "노션 캘린더 동기화 스크립트 하나로 월 500유로 버는 1인 개발기",
-      "hook_ko": "내가 쓰려고 만든 작은 iCal 변환 스크립트를 레딧에 공유했더니 일일 사용자 6천 명, 월 70만 원 넘는 구독 수익으로 자라난 이야기예요.",
+      "title_ko": "공유 이미지 만들기 귀찮아서 3일 만에 MVP 내고 첫 결제까지 31일",
+      "hook_ko": "블로그 썸네일 노가다가 싫어 작게 만든 자동화 툴로, 거창한 기능 대신 사용자 피드백만 따라가며 첫 수익을 만든 기록이에요.",
       "tag": "1인개발",
-      "url": "https://bram.dingelstad.works/blog/500-eur-mrr-because-tech-is-bullshit/"
+      "url": "https://masilotti.com/idea-to-paying-customer/"
     },
     {
-      "title_ko": "IT 직군 비원어민의 영어 불안, 실력 문제와 분리해서 보기",
-      "hook_ko": "영어 말문이 막힐 때 기술적 무능감까지 겹쳐 느끼는 심리를 풀고, 상황별 문장 뱅크와 혼자 소리 내어 연습하는 3단계 루프를 소개해요.",
+      "title_ko": "게으른 일본인 엔지니어가 1년 만에 영어로 일하게 된 방법",
+      "hook_ko": "퇴근 후 공부는 금방 지쳐 그만두고, 대신 짧은 영어 발표와 실전 타수를 늘려 회의 울렁증을 깬 현실적인 경험담이에요.",
       "tag": "영어회화",
-      "url": "https://practiceme.app/for/english-for-tech-workers"
+      "url": "https://yagikota.github.io/blog/posts/1-year-english-learning/"
     },
     {
-      "title_ko": "아두이노와 적외선 센서로 만드는 크리스마스 산타 감지기",
-      "hook_ko": "밤에 트리 앞에서 움직임이 잡히면 MP3 모듈이 '호호호' 소리를 내고 LED를 깜빡이며 도착 시각까지 기록하는 12월 맞춤 메이커 프로젝트예요.",
+      "title_ko": "납땜 없이 브레드보드로 만드는 첫 아두이노 자동 야간등",
+      "hook_ko": "아두이노 우노·LED·빛 센서 몇 개만 꽂아서 어두워지면 불이 켜지는 회로를 30분 만에 완성해 보는 진짜 입문 가이드예요.",
       "tag": "메이커",
-      "url": "https://bluegrays.com/en/blog/santa-detector-arduino"
+      "url": "https://learnicode.net/en/blog/what-is-arduino"
     }
   ]
 }
