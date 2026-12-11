@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright page.route()로 API 응답과 에러 마음대로 테스트하기",
-      "hook_ko": "서버를 일부러 고장 내지 않고도 빈 화면·500 에러·가격 변동 UI를 정확히 검증하는 네트워크 모킹 실전 패턴을 정리해 줘요.",
+      "title_ko": "Playwright 모바일 에뮬레이션이 놓치는 진짜 터치 버그들",
+      "hook_ko": "브라우저 화면 크기만 줄여서는 못 잡고 실기기에서만 터지는 모바일 버그와 CSS 브레이크포인트 테스트 기준을 짚어 줘요.",
       "tag": "Playwright",
-      "url": "https://montelli.dev/en/blog/verificare/testing/04-network-mocking/"
+      "url": "https://testvibe.com/blog/responsive-viewport-testing/"
     },
     {
-      "title_ko": "오래된 테스트 케이스 1,600개를 600개로 줄여 살려낸 방법",
-      "hook_ko": "화면과 기능이 바뀐 뒤 방치된 옛날 TC가 왜 가짜 버그 리포트와 시간 낭비를 부르는지, 어떻게 쳐내고 현행화해야 하는지 짚어 줘요.",
+      "title_ko": "체크리스트 vs 상세 TC, 회귀 테스트는 언제 무엇을 쓸까?",
+      "hook_ko": "빠른 배포에선 한눈에 보는 체크리스트를, 복잡하고 중요한 흐름에선 상세 TC를 골라 쓰는 실무 기준을 정리해 줘요.",
       "tag": "QA실무",
-      "url": "https://www.applause.com/blog/now-is-the-time-for-test-suite-maintenance/"
+      "url": "https://titanapps.io/blog/regression-testing-template"
     },
     {
-      "title_ko": "공유 이미지 만들기 귀찮아서 3일 만에 MVP 내고 첫 결제까지 31일",
-      "hook_ko": "블로그 썸네일 노가다가 싫어 작게 만든 자동화 툴로, 거창한 기능 대신 사용자 피드백만 따라가며 첫 수익을 만든 기록이에요.",
+      "title_ko": "주말에 만든 심플한 스티커 메모 앱, 7일 만에 1,000명이 쓴 이유",
+      "hook_ko": "로그인도 가입도 없애고 커뮤니티 댓글 피드백만 따라가며 입소문을 만든 주말 1인 개발 이야기예요.",
       "tag": "1인개발",
-      "url": "https://masilotti.com/idea-to-paying-customer/"
+      "url": "https://sumitpal.in/blogs/i-built-sticky-notes-app-over-weekend-got-1000-users-7-days"
     },
     {
-      "title_ko": "게으른 일본인 엔지니어가 1년 만에 영어로 일하게 된 방법",
-      "hook_ko": "퇴근 후 공부는 금방 지쳐 그만두고, 대신 짧은 영어 발표와 실전 타수를 늘려 회의 울렁증을 깬 현실적인 경험담이에요.",
+      "title_ko": "영어 말하기 울렁증을 깨는 4단계 노출 훈련",
+      "hook_ko": "혼잣말 → AI 파트너 대화 → 짧은 실전 순서로 부담을 낮추면서 입을 트이게 하는 4주 루틴을 알려 줘요.",
       "tag": "영어회화",
-      "url": "https://yagikota.github.io/blog/posts/1-year-english-learning/"
+      "url": "https://www.talkdrill.com/blog/fear-of-speaking-english/"
     },
     {
-      "title_ko": "납땜 없이 브레드보드로 만드는 첫 아두이노 자동 야간등",
-      "hook_ko": "아두이노 우노·LED·빛 센서 몇 개만 꽂아서 어두워지면 불이 켜지는 회로를 30분 만에 완성해 보는 진짜 입문 가이드예요.",
-      "tag": "메이커",
-      "url": "https://learnicode.net/en/blog/what-is-arduino"
+      "title_ko": "납땜 없이 20분! 브레드보드로 만드는 아두이노 버튼 LED",
+      "hook_ko": "점퍼선 몇 개와 저항 하나로 버튼을 누를 때마다 불이 켜지는 첫 아두이노 회로를 20분 만에 완성하는 입문 가이드예요.",
+      "tag": "아두이노",
+      "url": "https://www.mysafaristores.com/projects/arduino-push-button-led-controller"
     }
   ]
 }
