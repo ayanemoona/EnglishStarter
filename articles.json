@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright Trace Viewer로 CI 실패 원인 한눈에 잡기",
-      "hook_ko": "타임아웃이 떴을 때 무작정 대기 시간을 늘리는 대신, 액션 로그와 네트워크 탭으로 진짜 원인을 짚어내는 순서를 알려 줘요.",
+      "title_ko": "Playwright 모바일 테스트: 에뮬레이션 vs 실기기",
+      "hook_ko": "디바이스 에뮬레이션으로 90%를 빠르게 잡고, iOS 사파리·성능·네이티브 제스처처럼 실기기에서만 잡히는 10%를 나누는 기준을 알려 줘요.",
       "tag": "Playwright",
-      "url": "https://currents.dev/posts/playwright-trace-viewer-debug-ci-failures-step-by-step"
+      "url": "https://www.test-lab.ai/blog/playwright-mobile-testing"
     },
     {
-      "title_ko": "실제 결함을 잡아내는 탐색적 테스팅 5가지 기법",
-      "hook_ko": "경계값·예상 밖 입력 순서·중복 클릭처럼 정해진 TC가 놓치기 쉬운 버그를 파고드는 실전 탐색 요령을 정리해 줘요.",
+      "title_ko": "AI가 짜 준 테스트 케이스, 그대로 믿어도 될까?",
+      "hook_ko": "만료된 코드나 헛통과(false pass), 약한 검증 조건처럼 AI가 놓치기 쉬운 5가지 빈틈과 실무 리뷰 체크리스트를 정리했어요.",
       "tag": "QA실무",
-      "url": "https://www.testrail.com/blog/perform-exploratory-testing/"
+      "url": "https://inaodeng.com/en/blog/ai-testing/ai-testing-getting-started/ai-testing-review-generated-test-cases/"
     },
     {
-      "title_ko": "크롬북 하나로 주말 만에 개발자 툴 만들어 출시한 1인 개발기",
-      "hook_ko": "완벽한 장비나 복잡한 기능은 다 빼고, 한 가지 불편함을 해결하는 단순한 툴을 주말 이틀 만에 세상에 내놓은 도전기예요.",
+      "title_ko": "코드 한 줄 없이 주말 12시간 만에 유료 고객 11명 모은 1인 개발기",
+      "hook_ko": "리뷰 답글이라는 작은 불편함 하나만 콕 집어 노코드·AI로 주말 만에 결제까지 연결한 현실적인 시행착오를 담았어요.",
       "tag": "1인개발",
-      "url": "https://dev.to/informyed/how-i-built-and-launched-a-developer-tool-in-one-weekend-from-a-chromebook-3om3"
+      "url": "https://kunfupay.com/en/blog/micro-saas-weekend-no-code"
     },
     {
-      "title_ko": "낯가리는 사람이 영어 말하기 자신감을 키우는 낮은 압박 연습법",
-      "hook_ko": "갑자기 프리토킹에 뛰어들어 얼어붙지 않도록, 혼자 5분 섀도잉부터 시간 버는 28개 표현까지 계단식 연습법을 안내해요.",
-      "tag": "영어회화",
-      "url": "https://oxfordenglishglobal.com/blog/speak-english-confidently-when-shy/"
+      "title_ko": "여행하며 일할 때(워케이션) 미리 알아야 할 현실 교훈 5가지",
+      "hook_ko": "초반 온보딩은 집에서 끝내고, 평일은 일·주말은 여행으로 딱 가르는 워케이션 리듬과 와이파이 백업 팁을 공유해요.",
+      "tag": "워케이션",
+      "url": "https://www.jessecontreras.dev/blog/working-while-traveling"
     },
     {
-      "title_ko": "납땜 없이 브레드보드로 만드는 아두이노 초음파 거리 경보기",
-      "hook_ko": "손이 50cm 안으로 다가오면 부저가 울리는 간단한 거리 감지 회로를 점퍼선과 기본 코드 몇 줄로 바로 구현해 봐요.",
+      "title_ko": "트랜지스터·저항 없이 점퍼선 3개로 움직이는 아두이노 서보모터",
+      "hook_ko": "선 3개만 꽂아 0도에서 180도까지 모터를 부드럽게 회전시키는 기본 회로와 기어 손상을 막는 안전 각도 팁을 배워 봐요.",
       "tag": "아두이노",
-      "url": "https://arduinogetstarted.com/tutorials/arduino-ultrasonic-sensor-piezo-buzzer"
+      "url": "https://makeabilitylab.github.io/physcomp/advancedio/servo.html"
     }
   ]
 }
