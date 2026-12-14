@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright 모바일 테스트: 에뮬레이션 vs 실기기",
-      "hook_ko": "디바이스 에뮬레이션으로 90%를 빠르게 잡고, iOS 사파리·성능·네이티브 제스처처럼 실기기에서만 잡히는 10%를 나누는 기준을 알려 줘요.",
+      "title_ko": "Playwright에서 sleep() 없이 테스트 깨짐(Flakiness) 잡는 법",
+      "hook_ko": "무작정 2~3초 기다리는 코드 대신 Playwright의 자동 대기와 웹 우선 단언(expect)으로 느려짐·오탐을 줄이는 원리를 정리했어요.",
       "tag": "Playwright",
-      "url": "https://www.test-lab.ai/blog/playwright-mobile-testing"
+      "url": "https://abygeorgea.com/blog/2024/03/13/eliminating-flakiness-playwright-auto-waiting-and-web-first-assertions/"
     },
     {
-      "title_ko": "AI가 짜 준 테스트 케이스, 그대로 믿어도 될까?",
-      "hook_ko": "만료된 코드나 헛통과(false pass), 약한 검증 조건처럼 AI가 놓치기 쉬운 5가지 빈틈과 실무 리뷰 체크리스트를 정리했어요.",
+      "title_ko": "모호한 기획서·요구사항, 테스트 전에 미리 짚어내는 법",
+      "hook_ko": "누가·언제·예외 상황에 어떻게 동작해야 하는지 10가지 체크 질문으로 모호함과 문서 간 충돌을 미리 걸러내는 실무 기준이에요.",
       "tag": "QA실무",
-      "url": "https://inaodeng.com/en/blog/ai-testing/ai-testing-getting-started/ai-testing-review-generated-test-cases/"
+      "url": "https://qahub.pro/en/archive/how-to-test-requirements"
     },
     {
-      "title_ko": "코드 한 줄 없이 주말 12시간 만에 유료 고객 11명 모은 1인 개발기",
-      "hook_ko": "리뷰 답글이라는 작은 불편함 하나만 콕 집어 노코드·AI로 주말 만에 결제까지 연결한 현실적인 시행착오를 담았어요.",
-      "tag": "1인개발",
-      "url": "https://kunfupay.com/en/blog/micro-saas-weekend-no-code"
+      "title_ko": "조언 글은 반응 0, 내 시행착오 기록으로 첫 팔로워 70명 모은 1주 차 후기",
+      "hook_ko": "가르치는 글 대신 '내가 겪은 실수와 진행 과정'을 1인칭으로 올렸을 때 반응이 터지기 시작한 첫 주 경험을 솔직하게 나눴어요.",
+      "tag": "1인콘텐츠",
+      "url": "https://wilsonwilson.dev/articles/building-in-public-week-one"
     },
     {
-      "title_ko": "여행하며 일할 때(워케이션) 미리 알아야 할 현실 교훈 5가지",
-      "hook_ko": "초반 온보딩은 집에서 끝내고, 평일은 일·주말은 여행으로 딱 가르는 워케이션 리듬과 와이파이 백업 팁을 공유해요.",
-      "tag": "워케이션",
-      "url": "https://www.jessecontreras.dev/blog/working-while-traveling"
+      "title_ko": "할 말이 안 나올 때, 매일 2분씩 영어 입 트이게 만드는 연습법",
+      "hook_ko": "지금 하는 일을 영어로 중얼거리는 셀프 토크와 질문 1개에 2분 답변하기처럼 혼자서 부담 없이 말문을 여는 루틴을 알려 줘요.",
+      "tag": "영어회화",
+      "url": "https://nomto.app/english/articles/english-speaking-practice"
     },
     {
-      "title_ko": "트랜지스터·저항 없이 점퍼선 3개로 움직이는 아두이노 서보모터",
-      "hook_ko": "선 3개만 꽂아 0도에서 180도까지 모터를 부드럽게 회전시키는 기본 회로와 기어 손상을 막는 안전 각도 팁을 배워 봐요.",
+      "title_ko": "브레드보드와 온도 센서로 만드는 납땜 없는 LED 매트릭스 온도계",
+      "hook_ko": "저항이 내장된 어댑터형 센서와 8x8 LED 매트릭스를 점퍼선으로 연결해 실시간 온도를 띄우는 간단한 입문 프로젝트예요.",
       "tag": "아두이노",
-      "url": "https://makeabilitylab.github.io/physcomp/advancedio/servo.html"
+      "url": "https://arduinogetstarted.com/tutorials/arduino-temperature-sensor-led-matrix"
     }
   ]
 }
