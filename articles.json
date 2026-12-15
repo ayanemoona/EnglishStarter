@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright에서 sleep() 없이 테스트 깨짐(Flakiness) 잡는 법",
-      "hook_ko": "무작정 2~3초 기다리는 코드 대신 Playwright의 자동 대기와 웹 우선 단언(expect)으로 느려짐·오탐을 줄이는 원리를 정리했어요.",
+      "title_ko": "Playwright로 API 응답을 가로채(Mock) 에러·예외 상황 테스트하는 법",
+      "hook_ko": "실제 서버에서 재현하기 힘든 500 에러나 느린 로딩을 page.route()로 가짜 응답을 만들어 재현하고, Mock이 실제 API와 어긋나지 않게 관리하는 법을 정리했어요.",
       "tag": "Playwright",
-      "url": "https://abygeorgea.com/blog/2024/03/13/eliminating-flakiness-playwright-auto-waiting-and-web-first-assertions/"
+      "url": "https://app.thetestingacademy.com/blog/playwright-network-interception"
     },
     {
-      "title_ko": "모호한 기획서·요구사항, 테스트 전에 미리 짚어내는 법",
-      "hook_ko": "누가·언제·예외 상황에 어떻게 동작해야 하는지 10가지 체크 질문으로 모호함과 문서 간 충돌을 미리 걸러내는 실무 기준이에요.",
+      "title_ko": "오래된 테스트 케이스, 무조건 지우지 않고 5가지 기준으로 정리하는 법",
+      "hook_ko": "유지·수정·격리·교체·삭제 5단계 기준과 실패 원인 분류법(제품 결함 vs 환경·타이밍 vs 기획 변경)으로 테스트 묶음을 깔끔하게 관리하는 실무 글이에요.",
       "tag": "QA실무",
-      "url": "https://qahub.pro/en/archive/how-to-test-requirements"
+      "url": "https://ones.com/blog/how-to-maintain-an-automated-test-suite/"
     },
     {
-      "title_ko": "조언 글은 반응 0, 내 시행착오 기록으로 첫 팔로워 70명 모은 1주 차 후기",
-      "hook_ko": "가르치는 글 대신 '내가 겪은 실수와 진행 과정'을 1인칭으로 올렸을 때 반응이 터지기 시작한 첫 주 경험을 솔직하게 나눴어요.",
-      "tag": "1인콘텐츠",
-      "url": "https://wilsonwilson.dev/articles/building-in-public-week-one"
+      "title_ko": "거창한 아이디어 대신 평범한 이미지 도구로 첫 결제 $2.35를 만든 1인 개발기",
+      "hook_ko": "완벽한 기능을 더 만들며 숨기보다, 사람들이 매일 겪는 사소한 불편을 푸는 작은 웹 도구를 먼저 내놓고 첫 결제를 경험한 솔직한 회고예요.",
+      "tag": "1인부업",
+      "url": "https://dev.to/some1uknow/how-i-finally-made-my-first-dollar-after-an-year-of-struggle-1hh8"
     },
     {
-      "title_ko": "할 말이 안 나올 때, 매일 2분씩 영어 입 트이게 만드는 연습법",
-      "hook_ko": "지금 하는 일을 영어로 중얼거리는 셀프 토크와 질문 1개에 2분 답변하기처럼 혼자서 부담 없이 말문을 여는 루틴을 알려 줘요.",
+      "title_ko": "단답으로 끝나지 않고 영어 대화를 자연스럽게 이어가는 4가지 말하기 습관",
+      "hook_ko": "'Yes' 뒤에 사실 1줄을 덧붙이기, 생각할 시간 버는 짧은 표현 쓰기, 열린 질문 던지기처럼 할 말 없을 때 막힘을 풀어 주는 실전 요령이에요.",
       "tag": "영어회화",
-      "url": "https://nomto.app/english/articles/english-speaking-practice"
+      "url": "https://kensingtonenglish.co.uk/blog-keep-conversation-going"
     },
     {
-      "title_ko": "브레드보드와 온도 센서로 만드는 납땜 없는 LED 매트릭스 온도계",
-      "hook_ko": "저항이 내장된 어댑터형 센서와 8x8 LED 매트릭스를 점퍼선으로 연결해 실시간 온도를 띄우는 간단한 입문 프로젝트예요.",
+      "title_ko": "ESP32와 전자잉크(E-Paper)로 만드는 저전력 탁상 날씨 디스플레이",
+      "hook_ko": "Wi-Fi로 OpenWeatherMap 예보를 받아 전자잉크 화면에 띄우고, 딥슬립 모드로 전력을 아끼며 1시간마다 깨어나는 미니 기기 제작기예요.",
       "tag": "아두이노",
-      "url": "https://arduinogetstarted.com/tutorials/arduino-temperature-sensor-led-matrix"
+      "url": "https://www.elecrow.com/blog/how-to-make-an-esp32-weather-e-paper.html"
     }
   ]
 }
