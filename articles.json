@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright 네트워크 모킹: 에러·지연·재시도까지 한 번에 테스트하는 실전 패턴",
-      "hook_ko": "page.route()로 서버 오류(500)·네트워크 끊김·2초 지연 응답을 직접 흉내 내어 로딩 화면과 재시도 버튼까지 검증하는 방법을 정리했어요.",
-      "tag": "Playwright",
-      "url": "https://playwright-playground.com/guides/playwright-network-mocking"
+      "title_ko": "QA가 크롬 개발자 도구 Network 탭으로 API·응답 코드 까보는 법",
+      "hook_ko": "DevTools를 먼저 켜 두지 않으면 로그가 안 남는 함정부터, Fetch/XHR 필터로 요청 URL·상태 코드·응답 JSON을 읽어 테스트 케이스로 바꾸는 실전 요령이에요.",
+      "tag": "DevTools",
+      "url": "https://qa-auto-lab.com/en/2026/07/29/devtools-for-qa-en/"
     },
     {
-      "title_ko": "자동화·TC가 전부 통과했는데도 실제 서비스에서 버그가 터지는 이유",
-      "hook_ko": "스크립트 테스트가 '정상 데이터'만 통과하는 동안, 사람 눈으로 직접 만져보는 탐색적 테스트로 숨은 UI 겹침과 상태 꼬임 결함을 찾아낸 사례예요.",
-      "tag": "QA실무",
-      "url": "https://developsense.com/blog/2021/11/lessons-learned-in-finding-bugs"
+      "title_ko": "AI 에이전트 테스트: 왜 일반 QA 방식이 통하지 않을까?",
+      "hook_ko": "같은 질문에도 답이 달라지는 LLM 에이전트를 위해 골든 데이터셋, Eval 점수표, 도구 호출 트레이스까지 함께 검증하는 QA 플레이북이에요.",
+      "tag": "AI QA",
+      "url": "https://qtrl.ai/blog/how-to-test-ai-agents-qa-playbook"
     },
     {
-      "title_ko": "단순한 URL 단축 사이트를 사이드 프로젝트로 키워 월 1,000달러를 벌기까지",
-      "hook_ko": "24살 개발자가 공부 삼아 PHP로 만든 단순 링크 단축기에 SEO와 링크 만료 같은 실용 기능을 붙여 유료 구독 수익을 만든 이야기예요.",
+      "title_ko": "퇴근 후 텔레그램 리마인더 봇을 만들어 7일 만에 첫 결제를 받기까지",
+      "hook_ko": "완벽한 앱 대신 작은 봇 하나를 먼저 내놓고, 대기자와 직접 대화하며 첫 47달러 MRR을 만든 1인 개발자의 솔직한 기록이에요.",
       "tag": "1인부업",
-      "url": "https://indiehustle.beehiiv.com/p/a-basic-url-shortener-making-1-000-mrr"
+      "url": "https://dev.to/stickynotepickles/i-built-a-reminder-bot-my-hands-were-shaking-when-i-got-the-first-payment-23kp"
     },
     {
-      "title_ko": "영어로 내 의견 말하고 정중하게 반대하는 4단계 대화 공식",
-      "hook_ko": "상대 말을 먼저 인정하고('I see your point, but…') 이유와 대안을 덧붙여, 눈치 보지 않고도 부드럽게 내 기준을 전하는 실전 표현들이에요.",
+      "title_ko": "완벽한 문법 대신 두려움을 없애는 영어 말하기 6가지 습관",
+      "hook_ko": "긴 문장 욕심을 버리고 짧은 문장과 자주 쓰는 말뭉치('The thing is…')로 60초 말하기를 훈련해 유창함을 끌어올리는 현실적인 방법이에요.",
       "tag": "영어회화",
-      "url": "https://getfluently.app/blog/agree-and-disagree-in-english"
+      "url": "https://tryarticulate.app/blog/how-to-speak-english-confidently"
     },
     {
-      "title_ko": "ESP32와 PN532 모듈로 만드는 초간단 NFC 태그 리더기",
-      "hook_ko": "I2C 선 몇 개와 초록·빨강 LED만 연결해 내 카드나 NFC 태그를 찍으면 바로 인식하는 주말 7단계 하드웨어 프로젝트예요.",
+      "title_ko": "ESP32와 128×64 OLED로 만드는 초미니 슈팅 게임기",
+      "hook_ko": "화면 격자(16×8)와 버튼 2개 디바운싱, millis() 타이머만으로 총알이 날아가는 작은 아케이드 게임을 직접 구현해 보는 프로젝트예요.",
       "tag": "아두이노",
-      "url": "https://www.schematik.io/projects/rfid-tag-reader-gnju"
+      "url": "https://learn.circuit.rocks/esp32-based-game"
     }
   ]
 }
