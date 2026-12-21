@@ -1,0 +1,4003 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ee">
+<meta name="description" content="매일 1분, 짧은 영어 글 읽기·1:1 스몰톡·추리 퀴즈를 한 화면에서. 단어를 탭하면 뜻이 바로 뜨고, 보내기 전 문장 점검과 복습 노트가 쌓이는 영어 톡 앱">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="1분 영어 톡">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>1분 영어 톡 · 데일리 영어 스몰토크</title>
+<style>
+/* ─────────────────────────────────────────────
+   1분 영어 톡 — daily-english-talk
+   mobile-first single-file app (GitHub Pages ready)
+   ───────────────────────────────────────────── */
+
+:root {
+  --paper: #f6f4ee;
+  --paper-2: #efece3;
+  --surface: #fffdf8;
+  --surface-2: #faf8f2;
+  --ink: #16181d;
+  --ink-2: #3b4048;
+  --muted: #737a86;
+  --line: #e3dfd4;
+  --line-strong: #d3cec0;
+  --accent: #4b46c8;
+  --accent-soft: #eceafe;
+  --accent-ink: #322d9c;
+  --teal: #0c7f78;
+  --teal-soft: #dcf3f0;
+  --hl: #ffe9a3;
+  --hl-ink: #4a3b00;
+  --danger: #b4332b;
+  --shadow-sm: 0 1px 2px rgba(24, 22, 16, .06), 0 2px 8px rgba(24, 22, 16, .05);
+  --shadow-md: 0 8px 24px rgba(24, 22, 16, .10), 0 2px 6px rgba(24, 22, 16, .06);
+  --shadow-lg: 0 24px 60px rgba(20, 18, 12, .22), 0 8px 20px rgba(20, 18, 12, .10);
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --topbar-h: 58px;
+  --tabbar-h: 60px;
+  --composer-h: 74px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+          "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+body { min-height: 100dvh; overscroll-behavior-y: none; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 340px;
+  background:
+    radial-gradient(120% 90% at 12% -20%, rgba(75, 70, 200, .10), transparent 62%),
+    radial-gradient(80% 80% at 92% -10%, rgba(12, 127, 120, .09), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+button, textarea, input { font-family: inherit; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+[hidden] { display: none !important; }
+
+/* ── 레이아웃 ───────────────────────────────── */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding: calc(var(--topbar-h) + 10px) 16px calc(var(--tabbar-h) + var(--safe-b) + var(--composer-h) + 28px);
+}
+body[data-tab="vault"] .main {
+  padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 30px);
+}
+
+.view { animation: viewIn .22s ease both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ── 상단 바 ────────────────────────────────── */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  width: 100%;
+  max-width: 720px;
+  height: var(--topbar-h);
+  padding: 0 12px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(246, 244, 238, .84);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(227, 223, 212, .7);
+}
+.topbar-text { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.brand { font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; }
+.brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub:empty { display: none; }
+
+.icon-btn {
+  width: 42px; height: 42px; flex: 0 0 auto;
+  display: inline-grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink-2);
+  font-size: 18px; cursor: pointer; transition: background .15s;
+}
+.icon-btn:hover { background: rgba(0, 0, 0, .05); }
+.icon-btn:active { background: rgba(0, 0, 0, .09); }
+.icon-btn svg { width: 21px; height: 21px; }
+
+/* ── 홈: 히어로 ─────────────────────────────── */
+.hero { padding: 12px 2px 12px; }
+.hero-eyebrow { margin: 0 0 7px; font-size: 10px; font-weight: 800; letter-spacing: .16em; color: var(--accent); }
+.hero-title { margin: 0 0 8px; font-size: 22.5px; line-height: 1.32; letter-spacing: -.022em; font-weight: 800; }
+.hero-title em {
+  font-style: normal;
+  background: linear-gradient(transparent 62%, var(--hl) 62%, var(--hl) 92%, transparent 92%);
+  padding: 0 2px;
+}
+.hero-desc { margin: 0; font-size: 12.8px; line-height: 1.62; color: var(--muted); }
+
+/* ── 요일 스트립 ────────────────────────────── */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin: 2px 0 10px;
+}
+.day-chip {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 5px 2px 6px;
+  border-radius: 10px;
+  background: rgba(255, 253, 248, .62);
+  border: 1px solid var(--line);
+  font-size: 9.5px; color: var(--muted); line-height: 1.3; white-space: nowrap;
+}
+.day-chip strong { font-size: 11px; font-weight: 800; color: var(--ink-2); }
+.day-chip.is-today { background: var(--ink); border-color: var(--ink); color: rgba(255, 253, 248, .82); }
+.day-chip.is-today strong { color: #fffdf8; }
+
+/* ── 모드 스트립 ────────────────────────────── */
+.mode-strip {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 4px; padding: 9px 13px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, .7);
+  border: 1px dashed var(--line-strong);
+  font-size: 11.5px; color: var(--ink-2); line-height: 1.4;
+}
+.mode-strip .dot { width: 7px; height: 7px; border-radius: 50%; background: #d9a406; flex: 0 0 auto; box-shadow: 0 0 0 3px rgba(217, 164, 6, .15); }
+.mode-strip.is-ai .dot { background: #129c6b; box-shadow: 0 0 0 3px rgba(18, 156, 107, .16); }
+.mode-strip #modeText { flex: 1; min-width: 0; }
+.link-btn {
+  border: 0; background: none; padding: 2px 0;
+  font-size: 12px; font-weight: 700; color: var(--accent);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 16px 2px 9px; }
+.section-head h2 { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
+.section-note { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* ── 오늘의 파트너 (Leo / Chloe) ────────────── */
+.partner-card {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  --pcol: #5b3fa8; --psoft: #efe9fb; --pline: #d8ccf3;
+}
+.partner-card[data-persona="leo"] { --pcol: #b9581c; --psoft: #fdeede; --pline: #f3d4b8; }
+.partner-card[data-persona="chloe"] { --pcol: #5b3fa8; --psoft: #efe9fb; --pline: #d8ccf3; }
+.partner-avatar {
+  flex: 0 0 auto; width: 36px; height: 36px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--pcol); color: #fff;
+  font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1;
+}
+.partner-info { min-width: 0; flex: 1; }
+.partner-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; line-height: 1.3; }
+.partner-role { font-size: 10px; font-weight: 800; letter-spacing: .04em; color: var(--pcol); background: var(--psoft); padding: 2px 6px; border-radius: 999px; }
+.partner-name { font-size: 14px; font-weight: 800; color: var(--ink); }
+.partner-meta { font-size: 11px; font-weight: 600; color: var(--muted); }
+.partner-bio { margin: 3px 0 0; font-size: 11.8px; line-height: 1.5; color: var(--ink-2); }
+
+/* ── 미션 카드 ──────────────────────────────── */
+.mission-card {
+  --tcol: var(--accent-ink); --tsoft: var(--accent-soft); --tline: #cfcbf8;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 16px 16px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.mission-card[data-type="reddit"] { --tcol: #b84a22; --tsoft: #fdece3; --tline: #f4d2c0; }
+.mission-card[data-type="smalltalk"] { --tcol: #0c7f78; --tsoft: #dcf3f0; --tline: #b9e4df; }
+.mission-card[data-type="mystery"] { --tcol: #4b46c8; --tsoft: #eceafe; --tline: #cfcbf8; }
+
+.mission-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 9px; }
+.type-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--tsoft); color: var(--tcol);
+  font-size: 11px; font-weight: 800; letter-spacing: .01em;
+}
+.mission-theme { font-size: 11px; color: var(--muted); font-weight: 600; }
+.mission-ai-tag { font-size: 10px; font-weight: 800; color: var(--teal); background: var(--teal-soft); padding: 3px 7px; border-radius: 999px; }
+.mission-meta .mission-read { margin-left: auto; }
+
+.mission-source { margin: 0 0 4px; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .01em; }
+.mission-title {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 20px; line-height: 1.32; letter-spacing: -.01em; font-weight: 600; color: var(--ink);
+}
+.mission-body {
+  font-family: var(--serif);
+  font-size: 17px; line-height: 1.72; color: #1d2027; letter-spacing: .002em;
+  margin: 0 0 12px;
+}
+.m-line { margin: 0 0 .5em; }
+.m-line:last-child { margin-bottom: 0; }
+.m-speaker { font-family: var(--sans); font-size: 12.5px; font-weight: 800; color: var(--tcol); margin-right: 2px; }
+
+.mission-task {
+  display: flex; gap: 7px; align-items: flex-start;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px; line-height: 1.55; color: var(--ink-2); font-weight: 600;
+}
+.mission-task .task-arrow { flex: 0 0 auto; }
+
+.hint-box {
+  margin-top: 9px;
+  border-radius: 11px;
+  background: var(--tsoft);
+  color: var(--tcol);
+  overflow: hidden;
+}
+.hint-box summary {
+  list-style: none; cursor: pointer;
+  padding: 8px 12px;
+  font-size: 12.5px; font-weight: 800;
+  display: flex; align-items: center; gap: 5px;
+}
+.hint-box summary::-webkit-details-marker { display: none; }
+.hint-box summary::after { content: "▾"; margin-left: auto; font-size: 11px; transition: transform .15s; }
+.hint-box[open] summary::after { transform: rotate(180deg); }
+.hint-box p { margin: 0; padding: 0 12px 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+
+.review-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff6d8;
+  border: 1px solid #f0dda0;
+  color: #5b4a08;
+}
+.review-label { font-size: 10.5px; font-weight: 800; letter-spacing: .01em; margin-bottom: 3px; color: #8a6d05; }
+.review-en { font-family: var(--serif); font-size: 15.5px; font-weight: 600; line-height: 1.45; color: #3f3304; }
+.review-ko { font-size: 12px; line-height: 1.5; color: #6e5a10; margin-top: 2px; }
+
+.tap-note { margin: 10px 0 0; font-size: 11px; color: var(--muted); }
+
+/* 미션 로딩 스켈레톤 */
+.mission-card.is-loading { padding: 18px 16px; }
+.sk-line {
+  height: 12px; border-radius: 8px; margin-bottom: 9px;
+  background: linear-gradient(100deg, var(--paper-2) 30%, #f8f6f0 50%, var(--paper-2) 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.2s infinite linear;
+}
+.sk-line.w30 { width: 30%; } .sk-line.w60 { width: 60%; } .sk-line.w70 { width: 70%; }
+.sk-line.w85 { width: 85%; } .sk-line.w95 { width: 95%; }
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.sk-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+/* ── 새 미션 뽑기 버튼 ──────────────────────── */
+.draw-btn {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px dashed var(--line-strong);
+  background: rgba(255, 253, 248, .66);
+  color: var(--ink-2);
+  text-align: left; cursor: pointer;
+  transition: background .15s, border-color .15s, transform .12s;
+}
+.draw-btn:hover { background: var(--surface); border-color: var(--accent); }
+.draw-btn:active { transform: scale(.99); }
+.draw-btn[disabled] { opacity: .5; pointer-events: none; }
+.draw-emoji { font-size: 21px; flex: 0 0 auto; }
+.draw-text { display: flex; flex-direction: column; min-width: 0; }
+.draw-text strong { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.draw-text small { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+/* ── 단어 탭 ────────────────────────────────── */
+.w {
+  cursor: pointer;
+  border-radius: 4px;
+  border-bottom: 1px dotted rgba(75, 70, 200, .30);
+  -webkit-tap-highlight-color: transparent;
+  transition: background .12s;
+}
+.w:active { background: var(--accent-soft); }
+.w.is-tapped { background: rgba(75, 70, 200, .18); }
+
+/* ── 대화 스레드 ────────────────────────────── */
+.thread { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+.thread > * { scroll-margin-bottom: calc(var(--tabbar-h) + var(--safe-b) + var(--composer-h) + 20px); }
+.thread-empty { margin: 0; padding: 4px 2px; font-size: 12px; color: var(--muted); }
+
+.msg.user { align-self: flex-end; max-width: 86%; }
+.bubble.user-bubble {
+  background: var(--ink); color: #fffdf8;
+  border-radius: 18px 18px 6px 18px;
+  padding: 10px 14px;
+  font-size: 14.5px; line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word;
+  box-shadow: var(--shadow-sm);
+}
+
+.msg.ai { display: flex; gap: 9px; align-items: flex-start; }
+.msg.ai[data-type="reddit"] { --tsoft: #fdece3; --tcol: #b84a22; }
+.msg.ai[data-type="smalltalk"] { --tsoft: #dcf3f0; --tcol: #0c7f78; }
+.msg.ai[data-type="mystery"] { --tsoft: #eceafe; --tcol: #4b46c8; }
+.ai-avatar {
+  flex: 0 0 auto; width: 32px; height: 32px; margin-top: 16px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--pcol, #5b3fa8); color: #fff;
+  font-family: var(--serif); font-size: 15px; font-weight: 700; line-height: 1;
+}
+.msg.ai[data-persona="leo"] { --pcol: #b9581c; }
+.msg.ai[data-persona="chloe"] { --pcol: #5b3fa8; }
+.ai-col { min-width: 0; flex: 1; max-width: calc(100% - 41px); }
+.ai-name { font-size: 11px; font-weight: 700; color: var(--muted); margin: 1px 2px 5px; }
+.bubble.ai-bubble {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px 18px 18px 18px;
+  padding: 11px 14px;
+  font-size: 15px; line-height: 1.62; color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  word-break: break-word;
+}
+.ai-tools { display: flex; align-items: center; gap: 4px; margin-top: 3px; }
+.mini-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 0; background: transparent;
+  padding: 5px 7px; border-radius: 8px;
+  font-size: 11.5px; font-weight: 600; color: var(--muted);
+  cursor: pointer;
+}
+.mini-btn:hover { background: rgba(0, 0, 0, .05); color: var(--ink-2); }
+.mini-btn.tts { width: 30px; height: 30px; padding: 0; display: inline-grid; place-items: center; border-radius: 50%; background: var(--paper-2); font-size: 13px; }
+.mission-read {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 0; border-radius: 999px;
+  padding: 4px 9px;
+  background: var(--surface-2); color: var(--ink-2);
+  font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.mission-read:hover { background: var(--paper-2); }
+.msg-tag { font-size: 10px; font-weight: 700; color: var(--teal); text-align: right; margin: 0 4px 3px 0; }
+
+.demo-note {
+  margin-top: 6px; padding: 8px 10px;
+  border-radius: 10px; background: #fdf6e4; border: 1px solid #f0e0b4;
+  font-size: 11.5px; line-height: 1.55; color: #7a5a00;
+}
+
+.thinking { display: inline-flex; gap: 4px; align-items: center; padding: 13px 15px; }
+.thinking .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: bounce 1s infinite ease-in-out; }
+.thinking .dot:nth-child(2) { animation-delay: .15s; }
+.thinking .dot:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .45; } 40% { transform: translateY(-4px); opacity: 1; } }
+
+/* ── 입력 바 (하단 고정) ────────────────────── */
+.composer {
+  position: fixed;
+  z-index: 44;
+  left: 50%; bottom: calc(var(--tabbar-h) + var(--safe-b));
+  transform: translateX(-50%);
+  width: 100%; max-width: 720px;
+  padding: 8px 12px 9px;
+  background: rgba(246, 244, 238, .93);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-top: 1px solid rgba(227, 223, 212, .8);
+}
+body[data-tab="vault"] .composer { display: none; }
+.composer-inner { display: flex; align-items: flex-end; gap: 8px; }
+#replyInput {
+  flex: 1; min-width: 0;
+  min-height: 44px; max-height: 118px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px; /* iOS auto-zoom 방지 */
+  line-height: 1.45;
+  resize: none; outline: none;
+  transition: border-color .15s, box-shadow .15s, opacity .15s;
+}
+#replyInput::placeholder { color: #9aa1ad; }
+#replyInput:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(75, 70, 200, .10); }
+#replyInput[disabled] { opacity: .6; }
+.check-btn {
+  flex: 0 0 auto; height: 44px; padding: 0 15px;
+  border: 0; border-radius: 22px;
+  background: var(--ink); color: #fffdf8;
+  font-size: 13px; font-weight: 800; white-space: nowrap;
+  cursor: pointer; transition: transform .12s, opacity .15s;
+}
+.check-btn:active { transform: scale(.96); }
+.check-btn[disabled] { opacity: .45; pointer-events: none; }
+
+/* ── 문장 점검 카드 (보내기 전 2단계) ─────────── */
+.check-card {
+  margin-bottom: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  animation: checkIn .2s ease both;
+  display: flex; flex-direction: column;
+  max-height: 50dvh;
+}
+@keyframes checkIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.check-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  font-size: 12px; font-weight: 800; color: var(--ink-2);
+}
+.check-tag { font-size: 10px; font-weight: 800; color: var(--teal); background: var(--teal-soft); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.check-tag.demo { color: #7a5a00; background: #fdf6e4; }
+.check-body { padding: 2px 12px 4px; overflow-y: auto; }
+.check-row { padding: 8px 0; border-top: 1px solid var(--line); }
+.check-row:first-child { border-top: 0; }
+.check-label { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+.check-en { font-family: var(--serif); font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+.check-ko { font-size: 12px; line-height: 1.45; color: var(--muted); margin-top: 2px; }
+.check-tip { font-size: 13px; line-height: 1.55; color: var(--ink); }
+.check-chunk-en { color: var(--accent-ink); }
+.check-ex { font-size: 12px; line-height: 1.5; color: var(--ink-2); margin-top: 5px; padding: 6px 9px; background: var(--surface-2); border-radius: 8px; }
+.check-row.convo { margin: 0 -12px; padding: 8px 12px; background: #eef8f6; border-top: 1px solid #cfeae5; }
+.check-row.convo .check-label { color: var(--teal); }
+.check-row.convo .check-tip { color: #0e4f4a; }
+.check-actions { display: flex; gap: 8px; padding: 9px 12px 6px; border-top: 1px solid var(--line); background: var(--surface-2); }
+.check-actions .btn { flex: 1; height: 42px; font-size: 13px; padding: 0 10px; }
+.check-actions .btn-primary { flex: 1.25; }
+.check-foot { padding: 0 12px 9px; background: var(--surface-2); }
+.check-rerun { border: 0; background: none; padding: 3px 0; font-size: 11.5px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.check-skel { padding: 12px; }
+.check-skel .sk-line { margin-bottom: 8px; }
+.check-skel .sk-note { margin: 2px 0 0; }
+
+/* ── 하단 탭 ────────────────────────────────── */
+.tabbar {
+  position: fixed;
+  z-index: 45;
+  left: 0; right: 0; bottom: 0;
+  height: calc(var(--tabbar-h) + var(--safe-b));
+  padding-bottom: var(--safe-b);
+  display: flex;
+  max-width: 720px; margin: 0 auto;
+  background: rgba(250, 248, 242, .94);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-top: 1px solid var(--line);
+}
+.tab {
+  position: relative; flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border: 0; background: none;
+  color: var(--muted); font-size: 10.5px; font-weight: 700;
+  cursor: pointer; padding: 0;
+}
+.tab svg { width: 22px; height: 22px; }
+.tab.is-active { color: var(--ink); }
+.tab.is-active svg { stroke-width: 2; }
+.tab-badge {
+  position: absolute; top: 8px; left: 50%; margin-left: 6px;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent); color: #fff;
+  font-size: 9.5px; font-weight: 800;
+  display: grid; place-items: center;
+}
+
+/* ── 교정 노트 ──────────────────────────────── */
+.vault-head { display: flex; align-items: center; gap: 10px; margin: 8px 2px 8px; }
+.view-title { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: -.02em; }
+.count-pill {
+  display: inline-grid; place-items: center;
+  min-width: 24px; height: 24px; padding: 0 7px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink);
+  font-size: 11.5px; font-weight: 800;
+}
+.vault-note { margin: 0 2px 16px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.vault-list { display: grid; gap: 10px; }
+.vault-empty {
+  padding: 26px 18px; text-align: center;
+  border: 1px dashed var(--line-strong); border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 12.5px; line-height: 1.65; color: var(--muted);
+}
+.vault-empty strong { display: block; margin-bottom: 5px; font-size: 14px; color: var(--ink-2); }
+.vault-empty p { margin: 0; }
+.chunk-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 13px 15px 11px;
+  box-shadow: var(--shadow-sm);
+}
+.chunk-en { font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.chunk-ko { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); margin-top: 4px; }
+.chunk-ex {
+  font-size: 12.5px; line-height: 1.5; color: var(--muted);
+  margin-top: 7px; padding: 7px 10px; background: var(--surface-2); border-radius: 8px;
+  font-family: var(--serif);
+}
+.chunk-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; font-size: 11px; color: var(--muted); }
+.chunk-del {
+  border: 0; background: transparent;
+  padding: 4px 6px; border-radius: 8px;
+  font-size: 11.5px; font-weight: 700; color: var(--danger);
+  cursor: pointer;
+}
+.chunk-del:hover { background: #fbeceb; }
+
+/* ── 바텀 시트 (단어/뽑기 공용) ─────────────── */
+.backdrop {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(24, 22, 18, .38);
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+  opacity: 0; transition: opacity .22s;
+}
+.backdrop.is-open { opacity: 1; }
+
+.sheet {
+  position: fixed; z-index: 80;
+  left: 50%; bottom: 0;
+  transform: translate(-50%, 100%);
+  width: 100%; max-width: 640px; max-height: 88dvh;
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  box-shadow: var(--shadow-lg);
+  transition: transform .28s cubic-bezier(.22, .9, .3, 1);
+  padding-bottom: var(--safe-b);
+  overflow: hidden;
+}
+.sheet.is-open { transform: translate(-50%, 0); }
+.sheet-grab { padding: 9px 0 3px; display: flex; justify-content: center; flex: 0 0 auto; }
+.sheet-grab span { width: 38px; height: 4px; border-radius: 999px; background: var(--line-strong); }
+.sheet-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 26px; flex: 1 1 auto; min-height: 0; }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.sheet-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.sheet-sub { margin: 5px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+
+/* 단어 시트 */
+.word-top { display: flex; align-items: flex-start; gap: 6px; }
+.word-top-text { flex: 1; min-width: 0; }
+.word-title { margin: 0; font-family: var(--serif); font-size: 28px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; word-break: break-word; }
+.word-pron { margin: 5px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.speak-btn {
+  flex: 0 0 auto; height: 38px; padding: 0 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  border: 0; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-ink);
+  font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.speak-btn:active { background: #ddd9fb; }
+.word-ko { margin: 14px 0 0; font-size: 18px; font-weight: 800; line-height: 1.45; color: var(--ink); }
+.word-ctx { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.word-example { margin-top: 14px; padding: 11px 13px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.we-en { font-family: var(--serif); font-size: 15px; line-height: 1.5; color: var(--ink); }
+.we-ko { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin-top: 3px; }
+.word-base { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); }
+.word-missing, .word-error {
+  margin-top: 14px; padding: 13px 14px;
+  border-radius: 12px; border: 1px dashed var(--line-strong);
+  background: var(--surface-2);
+  font-size: 13px; line-height: 1.6; color: var(--ink-2);
+}
+.word-missing p, .word-error p { margin: 0 0 6px; }
+.word-missing p:last-of-type, .word-error p:last-of-type { margin-bottom: 10px; }
+.word-skel { margin-top: 14px; }
+
+/* 뽑기 시트 */
+.draw-options { display: grid; gap: 8px; }
+.draw-option {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--surface); color: var(--ink);
+  text-align: left; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, transform .12s;
+}
+.draw-option:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.draw-option:active { transform: scale(.99); }
+.draw-option .opt-emoji { flex: 0 0 auto; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--paper-2); font-size: 19px; }
+.draw-option .opt-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.draw-option strong { font-size: 14px; font-weight: 800; }
+.draw-option small { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.draw-option .opt-arrow { margin-left: auto; color: var(--muted); font-size: 16px; flex: 0 0 auto; }
+.draw-foot-note { margin: 12px 2px 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+
+/* ── 설정 모달 ──────────────────────────────── */
+.modal-wrap { position: fixed; inset: 0; z-index: 90; display: grid; place-items: end center; }
+.modal-wrap .backdrop { z-index: 1; }
+.modal {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 560px; max-height: 92dvh;
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  box-shadow: var(--shadow-lg);
+  animation: sheetUp .26s cubic-bezier(.22, .9, .3, 1) both;
+  padding-bottom: var(--safe-b);
+}
+@keyframes sheetUp { from { transform: translateY(30px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (min-width: 640px) {
+  .modal-wrap { place-items: center; }
+  .modal { border-radius: var(--r-xl); max-height: 86dvh; }
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 8px; }
+.modal-head h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+.modal-body { padding: 6px 20px 24px; overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+.field-block { margin-bottom: 12px; }
+.field-label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 8px; letter-spacing: .01em; }
+.text-input {
+  width: 100%; height: 46px; padding: 0 14px;
+  font-size: 16px; color: var(--ink);
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  outline: none; transition: border-color .15s, background .15s;
+}
+.text-input::placeholder { color: #a8aeb8; }
+.text-input:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 4px rgba(75, 70, 200, .10); }
+.field-hint { margin: 9px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.key-status { font-size: 12px; padding: 9px 12px; border-radius: var(--r-sm); background: var(--paper-2); color: var(--ink-2); line-height: 1.5; }
+.key-status.ok { background: #e4f6ec; color: #106b48; }
+.key-status.demo { background: #fdf6e4; color: #7a5a00; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1.5px solid transparent; border-radius: var(--r-sm);
+  font-size: 14px; font-weight: 700; height: 44px; padding: 0 16px;
+  cursor: pointer; white-space: nowrap;
+  transition: transform .12s, background .15s, border-color .15s, opacity .15s;
+}
+.btn:active { transform: scale(.975); }
+.btn[disabled] { opacity: .55; pointer-events: none; }
+.btn-primary { background: var(--ink); color: #fffdf8; }
+.btn-primary:hover { background: #262a33; }
+.btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--ink-2); font-weight: 600; height: 40px; font-size: 13px; padding: 0 13px; }
+.btn-ghost:hover { background: var(--paper-2); }
+.btn-soft { background: var(--accent-soft); color: var(--accent-ink); }
+.modal-actions { display: flex; gap: 8px; margin: 14px 0 6px; }
+.modal-actions .btn { flex: 1; height: 44px; }
+.es-import { margin-top: 10px; width: 100%; }
+.danger-link { color: var(--danger); font-size: 12px; text-decoration: none; margin-top: 10px; display: inline-block; }
+.danger-link:hover { text-decoration: underline; }
+.rule { border: 0; border-top: 1px solid var(--line); margin: 18px 0 14px; }
+.about h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.about ul { margin: 0; padding-left: 18px; }
+.about li { font-size: 12.2px; line-height: 1.65; color: var(--ink-2); margin-bottom: 4px; }
+.tool-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ── 토스트 ─────────────────────────────────── */
+.toast {
+  position: fixed; z-index: 120;
+  left: 50%; bottom: calc(var(--tabbar-h) + var(--safe-b) + var(--composer-h) + 14px);
+  transform: translateX(-50%) translateY(8px);
+  max-width: calc(100vw - 36px);
+  padding: 11px 16px; border-radius: 999px;
+  background: #1e2028; color: #fff;
+  font-size: 12.5px; font-weight: 600; line-height: 1.4;
+  box-shadow: var(--shadow-md);
+  opacity: 0; transition: opacity .2s, transform .2s;
+  pointer-events: none; text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+body[data-tab="vault"] .toast { bottom: calc(var(--tabbar-h) + var(--safe-b) + 18px); }
+
+/* ── 넓은 화면 ──────────────────────────────── */
+@media (min-width: 720px) {
+  .main { padding-left: 24px; padding-right: 24px; }
+  .hero-title { font-size: 26px; }
+  .mission-body { font-size: 18px; }
+}
+</style>
+</head>
+<body data-tab="home">
+
+<div class="app">
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-text">
+      <span class="brand">1분 영어 톡</span>
+      <span class="brand-sub" id="topSub"></span>
+    </div>
+    <button class="icon-btn" id="settingsBtn" type="button" aria-label="설정">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M4.7 7.8l1.9 1.1M17.4 15.1l1.9 1.1M4.7 16.2l1.9-1.1M17.4 8.9l1.9-1.1"/></svg>
+    </button>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- ── 오늘의 톡 ─────────────────────────────── -->
+    <section class="view" id="view-home">
+      <div class="hero">
+        <p class="hero-eyebrow">READ · TAP · REPLY</p>
+        <h1 class="hero-title">1분이면 충분해요.<br>읽고, 한 줄 쓰고, <em>바로 교정</em></h1>
+        <p class="hero-desc">레딧 글 읽기 · 1:1 스몰톡 · 추리 퀴즈를 한 화면에서. 단어를 탭하면 뜻이 바로 뜨고, 답장을 보내기 전에 문장을 한 번 점검해 줘요. 받아 주는 친구는 Leo와 Chloe예요.</p>
+      </div>
+
+      <div class="week-strip" id="weekStrip" aria-label="요일별 미션"></div>
+
+      <div class="mode-strip" id="modeStrip">
+        <span class="dot"></span>
+        <span id="modeText">데모 모드 · 설정에서 Gemini 키를 넣으면 AI 답장·교정·새 미션</span>
+        <button class="link-btn" id="modeSettingsBtn" type="button">설정</button>
+      </div>
+
+      <div class="section-head">
+        <h2>오늘의 1분 미션</h2>
+        <span class="section-note" id="todayLabel"></span>
+      </div>
+
+      <div id="missionSlot" aria-live="polite"></div>
+
+      <button class="draw-btn" id="drawBtn" type="button">
+        <span class="draw-emoji" aria-hidden="true">🎲</span>
+        <span class="draw-text">
+          <strong>새 미션 뽑기</strong>
+          <small>추리 · 레딧 · 스몰톡</small>
+        </span>
+      </button>
+
+      <div class="section-head" id="threadHead" hidden>
+        <h2>주고받은 톡</h2>
+        <span class="section-note" id="threadCount"></span>
+      </div>
+      <div class="thread" id="thread" aria-live="polite"></div>
+    </section>
+
+    <!-- ── 교정 노트 ─────────────────────────────── -->
+    <section class="view" id="view-vault" hidden>
+      <div class="vault-head">
+        <h1 class="view-title">내 교정 표현 노트</h1>
+        <span class="count-pill" id="vaultCountTop">0</span>
+      </div>
+      <p class="vault-note">답장에서 다듬어 준 표현과 Chunk가 여기 자동으로 쌓여요. 새 미션을 뽑을 때 이 표현 하나가 자연스럽게 다시 등장해요.</p>
+      <div class="vault-list" id="vaultList"></div>
+    </section>
+
+  </main>
+
+  <!-- ── 답장 입력 바 ─────────────────────────── -->
+  <div class="composer" id="composer">
+    <div id="checkSlot" aria-live="polite"></div>
+    <div class="composer-inner">
+      <textarea id="replyInput" rows="1" spellcheck="false" autocapitalize="sentences"
+      placeholder="영어로 1~2줄만 답장…" enterkeyhint="send" aria-label="영어 답장 입력"></textarea>
+      <button class="check-btn" id="checkBtn" type="button">문장 점검</button>
+    </div>
+  </div>
+
+  <!-- ── 하단 탭 ──────────────────────────────── -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab is-active" data-tab="home" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8.5h8M8 11.5h5"/></svg>
+      <span>오늘의 톡</span>
+    </button>
+    <button class="tab" data-tab="vault" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v13H7a2 2 0 0 1-2-2z"/><path d="M8 8h5M8 12h5"/></svg>
+      <span>교정 노트</span>
+      <span class="tab-badge" id="tabBadge" hidden>0</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- ── 단어 뜻 시트 ───────────────────────────── -->
+<div class="backdrop" id="sheetBackdrop" hidden></div>
+<section class="sheet" id="wordSheet" role="dialog" aria-modal="true" aria-labelledby="wordTitle" hidden>
+  <div class="sheet-grab"><span></span></div>
+  <div class="sheet-scroll">
+    <div class="word-top">
+      <div class="word-top-text">
+        <h3 class="word-title" id="wordTitle">word</h3>
+        <p class="word-pron" id="wordPron"></p>
+      </div>
+      <button class="speak-btn" id="wordSpeakBtn" type="button" aria-label="발음 듣기">🔊 <span id="wordSpeakLabel">발음 듣기</span></button>
+      <button class="icon-btn" id="wordCloseBtn" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div id="wordBody"></div>
+  </div>
+</section>
+
+<!-- ── 새 미션 뽑기 시트 ──────────────────────── -->
+<div class="backdrop" id="drawBackdrop" hidden></div>
+<section class="sheet" id="drawSheet" role="dialog" aria-modal="true" aria-labelledby="drawTitle" hidden>
+  <div class="sheet-grab"><span></span></div>
+  <div class="sheet-scroll">
+    <header class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="drawTitle">새 미션 뽑기</h2>
+        <p class="sheet-sub" id="drawSub"></p>
+      </div>
+      <button class="icon-btn" id="drawCloseBtn" type="button" aria-label="닫기">✕</button>
+    </header>
+    <div class="draw-options" id="drawOptions"></div>
+    <p class="draw-foot-note">지금 하던 대화는 새 미션으로 바뀌면서 비워져. 교정 노트에 저장한 표현은 그대로 남아.</p>
+  </div>
+</section>
+
+<!-- ── 설정 모달 ─────────────────────────────── -->
+<div class="modal-wrap" id="settingsWrap" hidden>
+  <div class="backdrop is-open" id="settingsBackdrop"></div>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <header class="modal-head">
+      <h2 id="settingsTitle">설정</h2>
+      <button class="icon-btn" id="settingsClose" type="button" aria-label="닫기">✕</button>
+    </header>
+    <div class="modal-body">
+      <div class="field-block">
+        <label class="field-label" for="apiKeyInput">Gemini API 키</label>
+        <input class="text-input" id="apiKeyInput" type="password" autocomplete="off"
+               spellcheck="false" autocapitalize="off" placeholder="AIza... 또는 AQ...">
+        <p class="field-hint">키는 이 폰의 브라우저에만 저장돼요. 단어 뜻, 답장 교정, 새 미션을 만들 때 필요한 내용만 Gemini로 보내요. 비워 두면 데모 모드로 동작해요.</p>
+        <p class="field-hint" id="esKeyNote" hidden></p>
+        <button class="btn btn-soft es-import" id="esImportBtn" type="button" hidden>EnglishStarter에 저장된 키 가져오기</button>
+      </div>
+      <div class="key-status" id="keyStatus">확인 중…</div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="saveKeyBtn" type="button">저장</button>
+        <button class="btn btn-ghost" id="testKeyBtn" type="button">연결 테스트</button>
+      </div>
+      <button class="link-btn danger-link" id="clearKeyBtn" type="button">이 앱에 저장한 키 삭제</button>
+      <hr class="rule">
+      <div class="about">
+        <h3>교정 노트 데이터</h3>
+        <div class="tool-row">
+          <button class="btn btn-ghost" id="exportBtn" type="button">JSON 내보내기</button>
+          <button class="btn btn-ghost" id="importBtn" type="button">JSON 가져오기</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+        <p class="field-hint" id="storageNote"></p>
+      </div>
+      <hr class="rule">
+      <div class="about">
+        <h3>사용 정보</h3>
+        <ul>
+          <li>같은 주소(ayanemoona.github.io)에 EnglishStarter가 저장한 Gemini 키가 있으면 함께 써요.</li>
+          <li>단어를 탭하면 기본 사전에서 바로 뜻이 뜨고, 사전에 없으면 Gemini가 뜻·예문을 가져와 이 기기에 캐시해요.</li>
+          <li>답장을 보내기 전에 문장 점검 카드가 뜨고(수정된 문장·문법·친화력/Chunk 팁), 전송하면 Chunk가 교정 노트에 자동 저장돼요. 새 미션에는 노트의 표현 1개가 다시 들어가요.</li>
+          <li>무료 키 발급: Google AI Studio → Get API key</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript>
+  <p style="padding:24px;font-family:sans-serif">이 앱은 자바스크립트가 필요합니다.</p>
+</noscript>
+
+<script>
+/* ─────────────────────────────────────────────
+   1분 영어 톡 — daily-english-talk
+   서버 없이 이 HTML 파일 하나로 동작합니다.
+   외부 라이브러리 없음 (표준 브라우저 API만 사용)
+   ───────────────────────────────────────────── */
+(() => {
+  'use strict';
+
+  /* ══ 1. 상수 ═══════════════════════════════════ */
+  const LS = {
+    key: 'dailyEnglishTalk.geminiKey',
+    esKey: 'englishReader.mobile.geminiKey',
+    vault: 'dailyEnglishTalk.vault.v1',
+    session: 'dailyEnglishTalk.session.v1',
+    dict: 'dailyEnglishTalk.dictCache.v1',
+    recent: 'dailyEnglishTalk.recentSeeds.v1',
+  };
+
+  const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+  const GEMINI_FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.7-flash', 'gemini-3.8-flash'];
+  const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+  const VERTEX_BASE = 'https://aiplatform.googleapis.com/v1beta1/publishers/google/models/';
+  const AI_TIMEOUT = 12000;
+  const MAX_VAULT = 200;
+  const MAX_DICT_CACHE = 400;
+
+  const TYPE_META = {
+    reddit: {
+      label: '레딧 읽기 + 댓글',
+      short: '레딧',
+      emoji: '💬',
+      avatar: '🦊',
+      name: 'Chloe',
+      placeholder: '레딧 댓글처럼 1~2줄로…',
+    },
+    smalltalk: {
+      label: '1:1 스몰톡',
+      short: '스몰톡',
+      emoji: '👋',
+      avatar: '🙂',
+      name: 'Leo',
+      placeholder: '리액션 + 질문 1줄로 답장…',
+    },
+    mystery: {
+      label: '5줄 추리 퀴즈',
+      short: '추리',
+      emoji: '🕵️',
+      avatar: '🕵️',
+      name: 'Chloe',
+      placeholder: '누가 거짓말? 이유와 함께…',
+    },
+  };
+  const TYPE_ORDER = ['reddit', 'smalltalk', 'mystery'];
+
+  /* 오늘의 톡 친구 페르소나: 스몰톡 = Leo, 레딧·추리 = Chloe */
+  const PERSONAS = {
+    leo: {
+      id: 'leo', name: 'Leo', initial: 'L',
+      meta: '24 · Toronto, Canada',
+      short: 'Leo · Toronto',
+      lang: 'en-US',
+      bio: '따뜻하고 친근한 동갑내기 친구. 짧게 한 줄만 답해도 반갑게 받아 주고, 대화가 이어지도록 쉬운 질문을 건네요.',
+      voice: 'Leo, 24, from Toronto, Canada — a warm, friendly same-age friend. Voice: casual, upbeat text messages, simple everyday English with contractions, never formal. He reacts warmly even to a very short 1-line reply, shares a tiny bit about himself (Toronto life, his Japan trip, everyday stories), and always keeps the conversation going with one easy follow-up question. If the learner gives a short answer with no question, he still responds with interest and invites more.',
+    },
+    chloe: {
+      id: 'chloe', name: 'Chloe', initial: 'C',
+      meta: '25 · London, UK',
+      short: 'Chloe · London',
+      lang: 'en-GB',
+      bio: '차분하고 재치 있는 친구. 추리 퀴즈와 재밌는 레딧 글을 좋아하고, 레딧 댓글에는 센스 있게 반응하고 알리바이는 같이 따져요.',
+      voice: 'Chloe, 25, from London, UK — a calm, witty friend who loves mysteries and interesting Reddit threads. Voice: relaxed British texting, dry humour, short clever lines, simple English with light contractions, never formal. For Reddit posts she reacts to the learner\'s comment like a witty friend and asks what they think; for mysteries she playfully weighs the alibis, says whether the learner is right, and reveals the answer with a light joke.',
+    },
+  };
+
+  function personaFor(mission) {
+    return (mission && mission.type === 'smalltalk') ? PERSONAS.leo : PERSONAS.chloe;
+  }
+
+  const WEEK_CHIPS = [
+    { day: 1, label: '월', short: '레딧' },
+    { day: 2, label: '화', short: '스몰톡' },
+    { day: 3, label: '수', short: '레딧' },
+    { day: 4, label: '목', short: '스몰톡' },
+    { day: 5, label: '금', short: '추리' },
+    { day: -1, label: '주말', short: '자유' },
+  ];
+
+  const DRAW_OPTIONS = [
+    { choice: 'random', emoji: '🎲', title: '전체 랜덤', desc: '추리 · 레딧 · 스몰톡 중 아무거나' },
+    { choice: 'reddit', emoji: '💬', title: '레딧 읽기 + 댓글', desc: '일상 썰 · 궁금한 질문 · 일본 여행 팁 글에 댓글 달기' },
+    { choice: 'smalltalk', emoji: '👋', title: '1:1 스몰톡', desc: '가벼운 일상 대화 · 일본 여행 상황극' },
+    { choice: 'mystery', emoji: '🕵️', title: '5줄 추리', desc: '거짓말하는 사람 찾기 · 알리바이 추리' },
+  ];
+
+  /* ══ 2. 미리 준비한 미션 (키 없이도 바로 시작) ═══ */
+  const SEEDS = [
+    {
+      id: 'seed-reddit-shower',
+      type: 'reddit',
+      theme: '일상 · 샤워 생각',
+      title: 'Why do I only get good ideas in the shower?',
+      source: 'r/AskReddit · 3h',
+      body: [
+        'Does this happen to anyone else?',
+        'I forget good ideas all day long.',
+        'But the second I get in the shower, my brain comes up with a great idea.',
+        "Then by the time I dry off, it's gone again.",
+        'Why does my brain work best when I have no pen?',
+      ].join('\n'),
+      prompt: '공감 한 줄 + 나는 언제 좋은 생각이 잘 나는지 한 줄로 써 봐.',
+      hint: "공감: This happens to me all the time! · 내 경험: My best ideas come when I'm [doing something].",
+      sampleAnswer: "This happens to me all the time! My best ideas come when I'm walking home or about to fall asleep.",
+      chunk: 'This happens to me all the time!',
+      chunk_ko: '나도 맨날 그래!',
+      chunk_example: 'This happens to me all the time when I study at night.',
+      demoReply: 'Haha, yes! I always keep a note app open right after my shower. What do you usually do to remember your ideas?',
+      answer: '',
+      glossary: {
+        shower: { ko: '샤워', ipa: '/ˈʃaʊər/', example: 'I get good ideas in the shower.', example_ko: '샤워할 때 좋은 생각이 나.' },
+        brain: { ko: '뇌, 머리', ipa: '/breɪn/', example: 'My brain works best at night.', example_ko: '내 머리는 밤에 제일 잘 돌아가.' },
+        idea: { ko: '생각, 아이디어', ipa: '/aɪˈdiːə/', example: 'That is a good idea.', example_ko: '그거 좋은 생각이야.' },
+        forget: { ko: '잊다', ipa: '/fərˈɡet/', example: 'I always forget names.', example_ko: '나는 이름을 항상 잊어버려.' },
+        happen: { ko: '일어나다, 생기다', ipa: '/ˈhæpən/', example: 'Does this happen to you?', example_ko: '너에게도 이런 일이 생겨?' },
+        anyone: { ko: '누구든, 아무나', ipa: '/ˈeniwʌn/', example: 'Does anyone know?', example_ko: '아무도 몰라?' },
+        else: { ko: '다른 (anyone else = 다른 누구)', ipa: '/els/', example: 'Did anyone else see it?', example_ko: '다른 누구도 그거 봤어?' },
+        dry: { ko: '마르다 (dry off = 물기를 말리다)', ipa: '/draɪ/', example: 'Wait for your hair to dry.', example_ko: '머리가 마를 때까지 기다려.' },
+        gone: { ko: '사라진 (go의 과거분사)', ipa: '/ɡɔːn/', example: 'My pen is gone.', example_ko: '내 펜이 없어졌어.' },
+        pen: { ko: '펜', ipa: '/pen/', example: 'Can I borrow a pen?', example_ko: '펜 좀 빌릴 수 있어?' },
+        second: { ko: '순간, 초', ipa: '/ˈsekənd/', example: 'The second I sat down, the phone rang.', example_ko: '앉는 순간 전화가 울렸어.' },
+        comes: { ko: "'come up with'의 일부 — 생각해 내다", ipa: '/kʌmz/', example: 'She comes up with funny ideas.', example_ko: '그녀는 재밌는 생각을 잘 떠올려.' },
+        ideaS: { ko: '여러 생각 (idea의 복수)', ipa: '/aɪˈdiːəz/', example: 'I have many ideas.', example_ko: '나 생각이 많아.' },
+        long: { ko: '긴, 오래 동안', ipa: '/lɔːŋ/', example: 'It was a long day.', example_ko: '긴 하루였어.' },
+      },
+    },
+    {
+      id: 'seed-reddit-japan',
+      type: 'reddit',
+      theme: '일본 여행 · 오사카',
+      title: 'First trip to Osaka with four friends — any tips?',
+      source: 'r/JapanTravel · 5h',
+      body: [
+        "I'm going to Osaka with four friends next month for the first time!",
+        'We want to eat good ramen and visit a few temples, but we only have three days.',
+        'Is the Osaka Amazing Pass worth it for a short trip?',
+        'What is one thing you wish you knew before your first trip to Japan?',
+      ].join('\n'),
+      prompt: '리액션 1줄 + 나의 팁이나 생각 1줄을 레딧 댓글처럼 달아 봐.',
+      hint: "리액션: Sounds like a fun trip! · 팁: One thing I'd recommend is ~ / The pass is worth it if ~",
+      sampleAnswer: "That sounds like a fun trip! One thing I'd recommend is visiting Osaka Castle early in the morning before it gets crowded.",
+      chunk: "One thing I'd recommend is [tip].",
+      chunk_ko: '하나 추천하자면 ~야.',
+      chunk_example: "One thing I'd recommend is buying the pass at the airport.",
+      demoReply: 'Three days in Osaka is tight, but you can still eat a lot of great food! What kind of ramen do you want to try?',
+      answer: '',
+      glossary: {
+        osaka: { ko: '오사카', ipa: '/oʊˈsɑːkə/', example: 'Osaka is famous for street food.', example_ko: '오사카는 길거리 음식으로 유명해.' },
+        japantravel: { ko: '일본 여행 정보를 나누는 레딧 게시판', ipa: '', example: 'I asked for tips on r/JapanTravel.', example_ko: 'r/JapanTravel에 팁을 물어봤어.' },
+        trip: { ko: '여행', ipa: '/trɪp/', example: 'Our trip was only three days.', example_ko: '우리 여행은 겨우 3일이었어.' },
+        next: { ko: '다음의', ipa: '/nekst/', example: 'See you next week.', example_ko: '다음 주에 봐.' },
+        month: { ko: '달, 월', ipa: '/mʌnθ/', example: 'I started my job last month.', example_ko: '지난달에 일을 시작했어.' },
+        ramen: { ko: '라멘', ipa: '/ˈrɑːmən/', example: 'This ramen is amazing.', example_ko: '이 라멘 정말 맛있어.' },
+        visit: { ko: '방문하다', ipa: '/ˈvɪzɪt/', example: 'We want to visit a few temples.', example_ko: '우리는 절 몇 군데를 가 보고 싶어.' },
+        temples: { ko: '사원, 절 (temple의 복수)', ipa: '/ˈtempəlz/', example: 'The temple is very quiet in the morning.', example_ko: '그 절은 아침에 아주 조용해.' },
+        pass: { ko: '패스, 이용권', ipa: '/pæs/', example: 'Is the train pass worth it?', example_ko: '그 기차 패스 값어치가 있어?' },
+        worth: { ko: '~할 가치가 있는 (be worth it = 값어치가 있다)', ipa: '/wɜːrθ/', example: 'The long line is worth it.', example_ko: '긴 줄을 설 만한 가치가 있어.' },
+        wish: { ko: '바라다 (I wish I knew = 미리 알았더라면)', ipa: '/wɪʃ/', example: 'I wish I knew that earlier.', example_ko: '그걸 좀 더 일찍 알았더라면.' },
+        knew: { ko: '알았다 (know의 과거)', ipa: '/nuː/', example: 'I knew it would rain.', example_ko: '비가 올 줄 알았어.' },
+        before: { ko: '~전에', ipa: '/bɪˈfɔːr/', example: 'Wash your hands before you eat.', example_ko: '먹기 전에 손을 씻어.' },
+        amazing: { ko: '놀라운, 멋진', ipa: '/əˈmeɪzɪŋ/', example: 'The view is amazing.', example_ko: '경치가 정말 멋져.' },
+        recommend: { ko: '추천하다', ipa: '/ˌrekəˈmend/', example: 'What restaurant do you recommend?', example_ko: '어떤 식당을 추천해?' },
+        crowded: { ko: '붐비는', ipa: '/ˈkraʊdɪd/', example: 'The station is crowded at night.', example_ko: '밤에는 역이 붐벼.' },
+        castle: { ko: '성', ipa: '/ˈkæsəl/', example: 'We visited an old castle.', example_ko: '우리는 오래된 성을 구경했어.' },
+        airport: { ko: '공항', ipa: '/ˈerpɔːrt/', example: 'The bus goes to the airport.', example_ko: '그 버스는 공항에 가.' },
+        tight: { ko: '빠듯한, 촉박한', ipa: '/taɪt/', example: 'Three days is tight for Osaka.', example_ko: '오사카는 3일이면 빠듯해.' },
+        'i\'m': { ko: '나는 ~야 (I am)', ipa: '', example: "I'm going to Osaka.", example_ko: '오사카에 갈 거야.' },
+      },
+    },
+    {
+      id: 'seed-reddit-smallhappy',
+      type: 'reddit',
+      theme: '일상 · 작은 행복',
+      title: "What's one small thing that always makes your day better?",
+      source: 'r/CasualConversation · 1h',
+      body: [
+        "I had a really long week, so I'm collecting small happy things today.",
+        "For me, it's the first sip of coffee in the morning and a clean desk.",
+        'What is one small thing that always makes your day better?',
+      ].join('\n'),
+      prompt: '공감이나 리액션 1줄 + 나에게는 어떤 작은 행복이 있는지 1줄로 달아 봐.',
+      hint: "For me, it's ~ · I love ~ when ~",
+      sampleAnswer: "For me, it's listening to my favorite song on the bus home. It makes a long day feel much shorter.",
+      chunk: "For me, it's [thing].",
+      chunk_ko: '나는 ~야.',
+      chunk_example: "For me, it's a quick walk after dinner.",
+      demoReply: 'A clean desk really does feel good! Mine always starts clean and ends up with three cups on it. Does a rainy day make your day better too?',
+      answer: '',
+      glossary: {
+        really: { ko: '정말, 진짜', ipa: '/ˈriːəli/', example: 'That was really fun.', example_ko: '정말 재밌었어.' },
+        week: { ko: '주, 일주일', ipa: '/wiːk/', example: 'I had a long week.', example_ko: '긴 한 주를 보냈어.' },
+        collecting: { ko: '모으는 중 (collect)', ipa: '/kəˈlektɪŋ/', example: "I'm collecting happy things today.", example_ko: '오늘은 행복한 것들을 모으는 중이야.' },
+        happy: { ko: '행복한, 기쁜', ipa: '/ˈhæpi/', example: 'That makes me happy.', example_ko: '그거 기쁜데.' },
+        sip: { ko: '한 모금', ipa: '/sɪp/', example: 'Take a sip of water.', example_ko: '물 한 모금 마셔.' },
+        coffee: { ko: '커피', ipa: '/ˈkɔːfi/', example: 'I drink coffee every morning.', example_ko: '나는 매일 아침 커피를 마셔.' },
+        morning: { ko: '아침', ipa: '/ˈmɔːrnɪŋ/', example: 'Good morning!', example_ko: '좋은 아침!' },
+        clean: { ko: '깨끗한, 청소하다', ipa: '/kliːn/', example: 'My desk is clean today.', example_ko: '오늘 내 책상은 깨끗해.' },
+        desk: { ko: '책상', ipa: '/desk/', example: 'Put it on my desk.', example_ko: '내 책상에 놔.' },
+        better: { ko: '더 나은, 더 좋아진', ipa: '/ˈbetər/', example: 'I feel better now.', example_ko: '이제 좀 나아졌어.' },
+        favorite: { ko: '가장 좋아하는', ipa: '/ˈfeɪvərɪt/', example: 'This is my favorite song.', example_ko: '이게 내가 제일 좋아하는 노래야.' },
+        song: { ko: '노래', ipa: '/sɔːŋ/', example: 'That song is so good.', example_ko: '그 노래 진짜 좋아.' },
+        bus: { ko: '버스', ipa: '/bʌs/', example: 'I take the bus to work.', example_ko: '나는 버스 타고 출근해.' },
+        home: { ko: '집, 집으로', ipa: '/hoʊm/', example: "I'm going home now.", example_ko: '나 이제 집에 가.' },
+        feel: { ko: '느끼다', ipa: '/fiːl/', example: "It makes a long day feel short.", example_ko: '긴 하루가 짧게 느껴져.' },
+        shorter: { ko: '더 짧은 (short의 비교급)', ipa: '/ˈʃɔːrtər/', example: 'This way is shorter.', example_ko: '이 길이 더 짧아.' },
+        rainy: { ko: '비 오는', ipa: '/ˈreɪni/', example: 'It was a rainy day.', example_ko: '비 오는 날이었어.' },
+        ends: { ko: "'end up'의 일부 — 결국 ~하게 되다", ipa: '/endz/', example: 'It ends up with cups on it.', example_ko: '결국 그 위에 컵들이 쌓이게 돼.' },
+        starts: { ko: '시작한다 (start)', ipa: '/stɑːrts/', example: 'The day starts early.', example_ko: '하루가 일찍 시작돼.' },
+        cups: { ko: '컵들 (cup의 복수)', ipa: '/kʌps/', example: 'There are three cups on the desk.', example_ko: '책상 위에 컵이 세 개 있어.' },
+      },
+    },
+    {
+      id: 'seed-mystery-blackout',
+      type: 'mystery',
+      theme: '추리 · 한밤중의 정전',
+      title: '사건 #1: 한밤중의 정전 (The Blackout)',
+      source: "Chloe's Mystery File #1",
+      body: [
+        'Last night at 11 PM, the power went out in the whole house.',
+        'During the blackout, someone ate the whole cake in the fridge!',
+        'Three people said:',
+        'Alex: "It was too dark, so I went to sleep at 11."',
+        'Ben: "I was watching TV in the living room until midnight."',
+        'Chloe: "I used my phone light to go to the bathroom."',
+        'Who is lying? Write who and why.',
+      ].join('\n'),
+      prompt: '누가 거짓말을 했는지 이름과 이유를 영어로 1~2줄로 써 봐.',
+      hint: "의심할 때: I suspect [name], because ~ · couldn't ~ (할 수 없었다)",
+      sampleAnswer: "I suspect Ben, because the power went out at 11 PM. He couldn't watch TV until midnight without electricity.",
+      chunk: 'I suspect [person], because [reason].',
+      chunk_ko: '~가 의심돼, 왜냐하면 ~.',
+      chunk_example: 'I suspect Ben, because he said he watched TV during the blackout.',
+      demoReply: "Ooh, interesting guess! Let's check the clue: the power went out at 11 PM. How could someone watch TV until midnight?",
+      answer: "Ben — the power went out at 11 PM, so the TV couldn't be on until midnight.",
+      glossary: {
+        power: { ko: '전기, 전원 (power went out = 전기가 나갔다)', ipa: '/ˈpaʊər/', example: 'The power went out at 11 PM.', example_ko: '밤 11시에 전기가 나갔어.' },
+        went: { ko: '갔다 (go의 과거)', ipa: '/went/', example: 'He went home early.', example_ko: '그는 일찍 집에 갔어.' },
+        blackout: { ko: '정전, 정전 상태', ipa: '/ˈblækaʊt/', example: 'During the blackout, we used candles.', example_ko: '정전 동안 우리는 초를 썼어.' },
+        during: { ko: '~동안', ipa: '/ˈdʊrɪŋ/', example: 'I slept during the movie.', example_ko: '영화 보는 동안 잤어.' },
+        ate: { ko: '먹었다 (eat의 과거)', ipa: '/eɪt/', example: 'Someone ate my cake.', example_ko: '누가 내 케이크를 먹었어.' },
+        cake: { ko: '케이크', ipa: '/keɪk/', example: 'The cake is in the fridge.', example_ko: '케이크는 냉장고에 있어.' },
+        fridge: { ko: '냉장고', ipa: '/frɪdʒ/', example: 'Put the milk in the fridge.', example_ko: '우유를 냉장고에 넣어.' },
+        dark: { ko: '어두운', ipa: '/dɑːrk/', example: 'It was too dark to see.', example_ko: '너무 어두워서 볼 수 없었어.' },
+        sleep: { ko: '잠, 자다', ipa: '/sliːp/', example: 'I went to sleep at 11.', example_ko: '나는 11시에 잤어.' },
+        watching: { ko: '보고 있는 중 (watch)', ipa: '/ˈwɑːtʃɪŋ/', example: 'I was watching TV.', example_ko: '나는 TV를 보고 있었어.' },
+        living: { ko: "'living room'의 일부 — 거실", ipa: '/ˈlɪvɪŋ/', example: 'He was in the living room.', example_ko: '그는 거실에 있었어.' },
+        room: { ko: '방', ipa: '/ruːm/', example: 'This room is bright.', example_ko: '이 방은 밝아.' },
+        until: { ko: '~까지 (계속)', ipa: '/ənˈtɪl/', example: 'I waited until midnight.', example_ko: '자정까지 기다렸어.' },
+        midnight: { ko: '자정, 밤 12시', ipa: '/ˈmɪdnaɪt/', example: 'The party ended at midnight.', example_ko: '파티는 자정에 끝났어.' },
+        phone: { ko: '전화기, 휴대폰', ipa: '/foʊn/', example: 'I used my phone light.', example_ko: '휴대폰 불빛을 썼어.' },
+        light: { ko: '빛, 불빛', ipa: '/laɪt/', example: 'Turn on the light.', example_ko: '불 좀 켜.' },
+        bathroom: { ko: '화장실, 욕실', ipa: '/ˈbæθruːm/', example: 'Where is the bathroom?', example_ko: '화장실이 어디야?' },
+        lying: { ko: '거짓말하는 중 (lie)', ipa: '/ˈlaɪɪŋ/', example: 'Who is lying?', example_ko: '누가 거짓말하고 있어?' },
+        suspect: { ko: '의심하다', ipa: '/səˈspekt/', example: 'I suspect Ben.', example_ko: '나는 Ben이 의심돼.' },
+        electricity: { ko: '전기', ipa: '/ɪˌlekˈtrɪsəti/', example: 'We had no electricity last night.', example_ko: '어젯밤엔 전기가 없었어.' },
+        without: { ko: '~없이', ipa: '/wɪˈðaʊt/', example: "He can't watch TV without electricity.", example_ko: '전기 없이는 TV를 볼 수 없어.' },
+        clue: { ko: '단서, 힌트', ipa: '/kluː/', example: 'Let us check the clue.', example_ko: '단서를 확인해 보자.' },
+        guess: { ko: '추측, 짐작', ipa: '/ɡes/', example: 'Interesting guess!', example_ko: '흥미로운 추측이야!' },
+        pm: { ko: '오후', ipa: '', example: 'The power went out at 11 PM.', example_ko: '전기가 밤 11시에 나갔어.' },
+      },
+    },
+    {
+      id: 'seed-mystery-elevator',
+      type: 'mystery',
+      theme: '추리 · 멈춘 엘리베이터',
+      title: '사건 #2: 멈춘 엘리베이터 (The Stuck Elevator)',
+      source: "Chloe's Mystery File #2",
+      body: [
+        'At 2 PM, the power went out in our office building for 40 minutes.',
+        'During the power cut, the elevator stopped between floors and nobody could use it.',
+        'Three people were asked what they did at 2:20 PM:',
+        'Jun: "I walked down the stairs to the lobby to get some coffee."',
+        'Sora: "I was on a call at my desk the whole time."',
+        'Hana: "I got off the elevator on the fifth floor at 2:20."',
+        'Who is lying? Write who and why.',
+      ].join('\n'),
+      prompt: '누가 거짓말을 했는지 이름과 이유를 영어로 1~2줄로 써 봐.',
+      hint: 'I suspect [name], because ~ · That\'s impossible, because ~',
+      sampleAnswer: "I suspect Hana, because the elevator wasn't working during the power cut, so she couldn't get off on the fifth floor.",
+      chunk: "That's impossible, because [reason].",
+      chunk_ko: '그건 불가능해, 왜냐하면 ~.',
+      chunk_example: "That's impossible, because the elevator was stopped during the power cut.",
+      demoReply: 'Interesting! But look at the clue: the elevator was stuck and nobody could use it. So how did someone get off on the fifth floor?',
+      answer: "Hana — the elevator stopped between floors during the power cut, so nobody could use it at 2:20 PM.",
+      glossary: {
+        office: { ko: '사무실, 회사', ipa: '/ˈɔːfɪs/', example: 'Our office is on the fifth floor.', example_ko: '우리 사무실은 5층에 있어.' },
+        building: { ko: '건물', ipa: '/ˈbɪldɪŋ/', example: 'The building is very tall.', example_ko: '그 건물은 아주 높아.' },
+        minutes: { ko: '분들 (minute의 복수)', ipa: '/ˈmɪnɪts/', example: 'It stopped for 40 minutes.', example_ko: '40분 동안 멈췄어.' },
+        cut: { ko: '잘라냄 (power cut = 정전)', ipa: '/kʌt/', example: 'During the power cut, the lights were off.', example_ko: '정전 동안 불이 꺼져 있었어.' },
+        elevator: { ko: '엘리베이터', ipa: '/ˈeləveɪtər/', example: 'The elevator stopped between floors.', example_ko: '엘리베이터가 층 사이에 멈췄어.' },
+        stopped: { ko: '멈췄다 (stop의 과거)', ipa: '/stɑːpt/', example: 'The elevator stopped.', example_ko: '엘리베이터가 멈췄어.' },
+        between: { ko: '~사이에', ipa: '/bɪˈtwiːn/', example: 'It stopped between floors.', example_ko: '층 사이에 멈췄어.' },
+        floors: { ko: '층들 (floor의 복수)', ipa: '/flɔːrz/', example: 'The fifth floor is quiet.', example_ko: '5층은 조용해.' },
+        nobody: { ko: '아무도 (…않다)', ipa: '/ˈnoʊbədi/', example: 'Nobody could use it.', example_ko: '아무도 쓸 수 없었어.' },
+        could: { ko: '~할 수 있었다 (can의 과거)', ipa: '/kʊd/', example: 'I could not open the door.', example_ko: '문을 열 수 없었어.' },
+        asked: { ko: '물었다 (ask의 과거)', ipa: '/æskt/', example: 'Three people were asked.', example_ko: '세 사람에게 물어봤어.' },
+        walked: { ko: '걸었다 (walk의 과거)', ipa: '/wɔːkt/', example: 'I walked down the stairs.', example_ko: '계단을 걸어 내려갔어.' },
+        stairs: { ko: '계단', ipa: '/sterz/', example: 'Take the stairs to the lobby.', example_ko: '계단으로 로비까지 내려가.' },
+        lobby: { ko: '로비', ipa: '/ˈlɑːbi/', example: 'Let us meet in the lobby.', example_ko: '로비에서 만나자.' },
+        call: { ko: '통화', ipa: '/kɔːl/', example: 'I was on a call.', example_ko: '통화 중이었어.' },
+        whole: { ko: '전체의, 온전한', ipa: '/hoʊl/', example: 'I was at my desk the whole time.', example_ko: '계속 책상에 있었어.' },
+        got: { ko: "얻었다, 됐다 (get의 과거; got off = 내렸다)", ipa: '/ɡɑːt/', example: 'I got off the elevator.', example_ko: '엘리베이터에서 내렸어.' },
+        fifth: { ko: '다섯 번째의', ipa: '/fɪfθ/', example: 'She works on the fifth floor.', example_ko: '그녀는 5층에서 일해.' },
+        impossible: { ko: '불가능한', ipa: '/ɪmˈpɑːsəbəl/', example: "That's impossible!", example_ko: '그건 불가능해!' },
+        reason: { ko: '이유', ipa: '/ˈriːzən/', example: 'What is the reason?', example_ko: '이유가 뭐야?' },
+        working: { ko: '작동하는 중 (work)', ipa: '/ˈwɜːrkɪŋ/', example: "The elevator wasn't working.", example_ko: '엘리베이터가 작동하지 않았어.' },
+        pm: { ko: '오후', ipa: '', example: 'It happened at 2 PM.', example_ko: '오후 2시에 일어났어.' },
+      },
+    },
+    {
+      id: 'seed-smalltalk-japan',
+      type: 'smalltalk',
+      theme: '일본 여행 · 오사카',
+      title: '토론토 친구 Leo의 일본 여행 톡',
+      source: 'Leo · Toronto',
+      body: [
+        "Hey! I heard you're visiting Japan next month. That's so exciting!",
+        'How many people are you going with?',
+        'I went to Osaka last year, so I can tell you some great ramen places. 🍜',
+      ].join('\n'),
+      prompt: '리액션 1줄 + 되묻는 질문 1개로 대화를 이어 가 봐.',
+      hint: "리액션: That's so exciting! · 되묻기: What ramen place do you recommend?",
+      sampleAnswer: "That's so exciting! I'm going with four friends, and we really want to try good ramen. What ramen place do you recommend in Osaka?",
+      chunk: 'What [place] do you recommend?',
+      chunk_ko: '어떤 ~를 추천해?',
+      chunk_example: 'What ramen place do you recommend in Osaka?',
+      demoReply: "Four friends is a fun group! My favorite shop is a tiny place near Namba Station. The line is long, but it's worth it!",
+      answer: '',
+      glossary: {
+        leo: { ko: '레오 (토론토에 사는 24살 친구)', ipa: '/ˈliːoʊ/', example: 'Leo lives in Toronto.', example_ko: '레오는 토론토에 살아.' },
+        toronto: { ko: '토론토 (캐나다 도시)', ipa: '/təˈrɑːntoʊ/', example: 'Toronto is cold in winter.', example_ko: '토론토는 겨울에 추워.' },
+        osaka: { ko: '오사카', ipa: '/oʊˈsɑːkə/', example: 'Osaka has great food.', example_ko: '오사카는 음식이 정말 좋아.' },
+        heard: { ko: '들었다 (hear의 과거)', ipa: '/hɜːrd/', example: 'I heard you are visiting Japan.', example_ko: '일본에 간다고 들었어.' },
+        visiting: { ko: '방문하는 중 (visit)', ipa: '/ˈvɪzɪtɪŋ/', example: "You're visiting Japan next month.", example_ko: '다음 달에 일본에 간다며.' },
+        next: { ko: '다음의', ipa: '/nekst/', example: 'See you next month.', example_ko: '다음 달에 봐.' },
+        month: { ko: '달, 월', ipa: '/mʌnθ/', example: 'I am going to Japan next month.', example_ko: '나 다음 달에 일본에 가.' },
+        exciting: { ko: '신나는, 설레는', ipa: '/ɪkˈsaɪtɪŋ/', example: "That's so exciting!", example_ko: '정말 신나겠다!' },
+        went: { ko: '갔다 (go의 과거)', ipa: '/went/', example: 'I went to Osaka last year.', example_ko: '나 작년에 오사카에 갔었어.' },
+        year: { ko: '해, 년', ipa: '/jɪr/', example: 'I went there last year.', example_ko: '나 작년에 거기 갔었어.' },
+        people: { ko: '사람들', ipa: '/ˈpiːpəl/', example: 'How many people are coming?', example_ko: '몇 명이나 와?' },
+        group: { ko: '일행, 그룹', ipa: '/ɡruːp/', example: 'We are a group of five.', example_ko: '우리는 다섯 명 일행이야.' },
+        ramen: { ko: '라멘', ipa: '/ˈrɑːmən/', example: 'I love ramen in Osaka.', example_ko: '오사카 라멘을 정말 좋아해.' },
+        places: { ko: '곳들, 장소들 (place의 복수)', ipa: '/ˈpleɪsɪz/', example: 'I know some great ramen places.', example_ko: '좋은 라멘집 몇 곳을 알아.' },
+        recommend: { ko: '추천하다', ipa: '/ˌrekəˈmend/', example: 'What ramen place do you recommend?', example_ko: '어떤 라멘집을 추천해?' },
+        favorite: { ko: '가장 좋아하는', ipa: '/ˈfeɪvərɪt/', example: 'My favorite shop is near the station.', example_ko: '내가 제일 좋아하는 가게는 역 근처야.' },
+        tiny: { ko: '아주 작은', ipa: '/ˈtaɪni/', example: 'It is a tiny shop near Namba Station.', example_ko: '난바역 근처의 아주 작은 가게야.' },
+        namba: { ko: '난바 (오사카의 번화가)', ipa: '/ˈnɑːmbə/', example: 'Namba Station is very busy.', example_ko: '난바역은 아주 붐벼.' },
+        station: { ko: '역', ipa: '/ˈsteɪʃən/', example: 'Meet me at the station.', example_ko: '역에서 만나.' },
+        line: { ko: '줄, 선', ipa: '/laɪn/', example: 'The line is long, but it is worth it.', example_ko: '줄이 길지만 그럴 만한 가치가 있어.' },
+        worth: { ko: '가치가 있는', ipa: '/wɜːrθ/', example: 'The wait is worth it.', example_ko: '기다릴 만한 가치가 있어.' },
+        fun: { ko: '재미있는, 즐거운', ipa: '/fʌn/', example: 'Five people is a fun group.', example_ko: '다섯 명이면 재밌는 일행이야.' },
+        'that\'s': { ko: '그것은 ~야 (that is)', ipa: '', example: "That's so exciting!", example_ko: '정말 신나겠다!' },
+      },
+    },
+    {
+      id: 'seed-smalltalk-weekend',
+      type: 'smalltalk',
+      theme: '일상 스몰톡 · 주말 계획',
+      title: '토론토 친구 Leo의 주말 톡',
+      source: 'Leo · Toronto',
+      body: [
+        "Hey! How's your week going?",
+        "I'm so tired today — I stayed up late watching a new drama.",
+        'Do you have any fun plans for the weekend?',
+      ].join('\n'),
+      prompt: '리액션 1줄 + 되묻는 질문 1개로 대화를 이어 가 봐.',
+      hint: "리액션: I'm tired too, but ~ · 되묻기: What drama are you watching?",
+      sampleAnswer: "My week was busy, but I'm glad it's almost over. I'm planning to meet friends on Saturday. What drama are you watching these days?",
+      chunk: 'Do you have any plans for [the weekend]?',
+      chunk_ko: '~에 무슨 계획 있어?',
+      chunk_example: 'Do you have any plans for Saturday night?',
+      demoReply: "It's a mystery drama about a small town — I can't stop watching it! You should watch it too. Maybe we can talk about it next week?",
+      answer: '',
+      glossary: {
+        leo: { ko: '레오 (토론토에 사는 24살 친구)', ipa: '/ˈliːoʊ/', example: 'Leo lives in Toronto.', example_ko: '레오는 토론토에 살아.' },
+        toronto: { ko: '토론토 (캐나다 도시)', ipa: '/təˈrɑːntoʊ/', example: 'Toronto is cold in winter.', example_ko: '토론토는 겨울에 추워.' },
+        week: { ko: '주, 일주일', ipa: '/wiːk/', example: "How's your week going?", example_ko: '이번 주는 어때?' },
+        tired: { ko: '피곤한', ipa: '/ˈtaɪərd/', example: "I'm so tired today.", example_ko: '오늘 너무 피곤해.' },
+        stayed: { ko: "머물렀다 (stay의 과거; stay up = 늦게까지 깨어 있다)", ipa: '/steɪd/', example: 'I stayed up late last night.', example_ko: '어제 밤 늦게까지 깨어 있었어.' },
+        late: { ko: '늦게, 늦은', ipa: '/leɪt/', example: 'I stayed up late watching a drama.', example_ko: '드라마 보느라 늦게까지 깨어 있었어.' },
+        drama: { ko: '드라마', ipa: '/ˈdrɑːmə/', example: 'I stayed up late watching a new drama.', example_ko: '새 드라마를 보느라 늦게까지 깨어 있었어.' },
+        plans: { ko: '계획들 (plan의 복수)', ipa: '/plænz/', example: 'Do you have any plans for the weekend?', example_ko: '주말에 무슨 계획 있어?' },
+        weekend: { ko: '주말', ipa: '/ˈwiːkend/', example: 'I will rest this weekend.', example_ko: '이번 주말엔 쉴 거야.' },
+        busy: { ko: '바쁜', ipa: '/ˈbɪzi/', example: 'My week was busy.', example_ko: '이번 주는 바빴어.' },
+        glad: { ko: '기쁜, 다행인', ipa: '/ɡlæd/', example: "I'm glad it's Friday.", example_ko: '금요일이라 다행이야.' },
+        almost: { ko: '거의', ipa: '/ˈɔːlmoʊst/', example: "It's almost over.", example_ko: '거의 끝나 가.' },
+        over: { ko: '끝난, 넘어간', ipa: '/ˈoʊvər/', example: 'The busy week is over.', example_ko: '바쁜 한 주가 끝났어.' },
+        meet: { ko: '만나다', ipa: '/miːt/', example: "I'm planning to meet friends on Saturday.", example_ko: '토요일에 친구들을 만날 계획이야.' },
+        mystery: { ko: '추리물, 미스터리', ipa: '/ˈmɪstəri/', example: "It's a mystery drama.", example_ko: '추리 드라마야.' },
+        town: { ko: '마을, 동네', ipa: '/taʊn/', example: 'It is about a small town.', example_ko: '작은 마을에 관한 이야기야.' },
+        stop: { ko: '멈추다', ipa: '/stɑːp/', example: "I can't stop watching it!", example_ko: '계속 보게 돼!' },
+        watching: { ko: '보고 있는 중 (watch)', ipa: '/ˈwɑːtʃɪŋ/', example: 'What drama are you watching?', example_ko: '무슨 드라마 보고 있어?' },
+        days: { ko: '날들 (these days = 요즘)', ipa: '/deɪz/', example: 'What are you watching these days?', example_ko: '요즘 뭐 보고 있어?' },
+        hey: { ko: '안녕, 어이 (가볍게 부르는 말)', ipa: '/heɪ/', example: 'Hey! How are you?', example_ko: '안녕! 잘 지내?' },
+        hows: { ko: '어떠니 (how is)', ipa: '', example: "How's your week going?", example_ko: '이번 주는 어떻게 지나가?' },
+      },
+    },
+    {
+      id: 'seed-smalltalk-ramen',
+      type: 'smalltalk',
+      theme: '일본 여행 상황 · 라멘집',
+      title: 'Leo와 오사카 라멘집 상황극: 5명, 10분 대기',
+      source: 'Leo · Toronto',
+      body: [
+        "Mini role-play! You're at a ramen shop in Osaka.",
+        'The staff says, "How many people are in your group? We have a table for five in about ten minutes."',
+        'What do you say? And ask them one question back!',
+      ].join('\n'),
+      prompt: '5명이고 10분 정도 기다릴 수 있다고, 리액션 + 되묻는 질문 1개로 답해 봐.',
+      hint: "We're a group of [number]. · Could we wait [inside / outside]?",
+      sampleAnswer: "We're a group of five, and we can wait about ten minutes. Could we wait inside, please?",
+      chunk: "We're a group of [number], and we can wait about [time].",
+      chunk_ko: '우리는 ~명이고, ~ 정도 기다릴 수 있어요.',
+      chunk_example: "We're a group of five, and we can wait about ten minutes.",
+      demoReply: "Nice one! Now imagine I'm the staff: \"Perfect! Please wait inside.\" What would you ask me back — about the wait time or the table?",
+      answer: '',
+      glossary: {
+        leo: { ko: '레오 (토론토에 사는 24살 친구)', ipa: '/ˈliːoʊ/', example: 'Leo lives in Toronto.', example_ko: '레오는 토론토에 살아.' },
+        toronto: { ko: '토론토 (캐나다 도시)', ipa: '/təˈrɑːntoʊ/', example: 'Toronto is cold in winter.', example_ko: '토론토는 겨울에 추워.' },
+        mini: { ko: '짧은, 미니 (mini role-play = 짧은 역할극)', ipa: '/ˈmɪni/', example: 'Let us do a mini role-play.', example_ko: '짧은 역할극을 해 보자.' },
+        'role-play': { ko: '역할극 (상황을 정해 놓고 대화 연습)', ipa: '/ˈroʊl pleɪ/', example: 'Let us try a mini role-play at a ramen shop.', example_ko: '라멘집에서 하는 짧은 역할극을 해 보자.' },
+        staff: { ko: '직원', ipa: '/stæf/', example: 'The staff were very kind.', example_ko: '직원들이 아주 친절했어.' },
+        says: { ko: '말한다 (say)', ipa: '/sez/', example: 'The staff says, "Please wait inside."', example_ko: '직원이 "안에서 기다려 주세요"라고 말해.' },
+        group: { ko: '일행, 그룹', ipa: '/ɡruːp/', example: 'How many people are in your group?', example_ko: '일행이 몇 분이세요?' },
+        table: { ko: '테이블, 자리', ipa: '/ˈteɪbəl/', example: 'We have a table for five.', example_ko: '다섯 명 자리가 있어요.' },
+        wait: { ko: '기다리다', ipa: '/weɪt/', example: 'We can wait about ten minutes.', example_ko: '10분 정도 기다릴 수 있어요.' },
+        inside: { ko: '안에, 안쪽', ipa: '/ˌɪnˈsaɪd/', example: 'Would you like to wait inside?', example_ko: '안에서 기다리실래요?' },
+        outside: { ko: '밖에, 바깥쪽', ipa: '/ˌaʊtˈsaɪd/', example: 'We can wait outside.', example_ko: '우리는 밖에서 기다릴 수 있어요.' },
+        question: { ko: '질문', ipa: '/ˈkwestʃən/', example: 'Ask one question back.', example_ko: '되묻는 질문을 하나 해 봐.' },
+        back: { ko: '뒤로, 다시 (ask back = 되묻다)', ipa: '/bæk/', example: 'Ask them one question back.', example_ko: '그들에게 질문 하나를 되물어 봐.' },
+        imagine: { ko: '상상하다', ipa: '/ɪˈmædʒɪn/', example: "Imagine I'm the staff.", example_ko: '내가 직원이라고 상상해 봐.' },
+        perfect: { ko: '완벽한, 딱 좋은', ipa: '/ˈpɜːrfɪkt/', example: 'Perfect! Please come this way.', example_ko: '좋아요! 이쪽으로 오세요.' },
+        ramen: { ko: '라멘', ipa: '/ˈrɑːmən/', example: 'Is this ramen shop open?', example_ko: '이 라멘집 문 열었어?' },
+        shop: { ko: '가게', ipa: '/ʃɑːp/', example: 'This ramen shop is small.', example_ko: '이 라멘집은 작아.' },
+        osaka: { ko: '오사카', ipa: '/oʊˈsɑːkə/', example: 'We are in Osaka.', example_ko: '우리는 오사카에 있어.' },
+        'we\'re': { ko: '우리는 ~야 (we are)', ipa: '', example: "We're a group of five.", example_ko: '우리는 다섯 명 일행이야.' },
+      },
+    },
+    {
+      id: 'seed-smalltalk-station',
+      type: 'smalltalk',
+      theme: '일본 여행 상황 · 역 안내',
+      title: 'Leo와 도쿄역 상황극: 시부야에 가는 길',
+      source: 'Leo · Toronto',
+      body: [
+        "Another mini role-play! You're at a station in Tokyo.",
+        'A staff member says, "If you\'re going to Shibuya, take the Ginza Line to the end. Do you have a ticket, or are you using an IC card?"',
+        'Tell them you have an IC card, and ask one question back.',
+      ].join('\n'),
+      prompt: 'IC 카드를 쓴다고 답하고, 되묻는 질문 1개를 영어로 해 봐.',
+      hint: 'Could you tell me how to get to [place]? · How many stops is it from here?',
+      sampleAnswer: "I'm using an IC card. Could you tell me how many stops it is from here?",
+      chunk: 'How many stops is it from here?',
+      chunk_ko: '여기서 몇 정거장이에요?',
+      chunk_example: 'Excuse me, how many stops is it from here?',
+      demoReply: "Great! Now I'm the staff: \"Take the Ginza Line to the end — about fifteen minutes. Just tap your IC card at the gate.\" Ask me which exit to use for Shibuya Station!",
+      answer: '',
+      glossary: {
+        leo: { ko: '레오 (토론토에 사는 24살 친구)', ipa: '/ˈliːoʊ/', example: 'Leo lives in Toronto.', example_ko: '레오는 토론토에 살아.' },
+        toronto: { ko: '토론토 (캐나다 도시)', ipa: '/təˈrɑːntoʊ/', example: 'Toronto is cold in winter.', example_ko: '토론토는 겨울에 추워.' },
+        another: { ko: '또 다른, 하나 더', ipa: '/əˈnʌðər/', example: 'Another mini role-play!', example_ko: '또 다른 짧은 역할극을 해 보자!' },
+        mini: { ko: '짧은, 미니 (mini role-play = 짧은 역할극)', ipa: '/ˈmɪni/', example: 'Let us do a mini role-play.', example_ko: '짧은 역할극을 해 보자.' },
+        'role-play': { ko: '역할극 (상황을 정해 놓고 대화 연습)', ipa: '/ˈroʊl pleɪ/', example: 'Let us try a short role-play at a station.', example_ko: '역에서 하는 짧은 역할극을 해 보자.' },
+        station: { ko: '역', ipa: '/ˈsteɪʃən/', example: 'The station is near here.', example_ko: '역은 여기 근처야.' },
+        staff: { ko: '직원', ipa: '/stæf/', example: 'A staff member helped me.', example_ko: '직원 한 분이 도와줬어.' },
+        member: { ko: '구성원, 한 사람 (staff member = 직원 한 명)', ipa: '/ˈmembər/', example: 'A staff member says hello.', example_ko: '직원 한 명이 인사해.' },
+        shibuya: { ko: '시부야 (도쿄의 번화가)', ipa: '/ˈʃɪbujə/', example: 'We are going to Shibuya.', example_ko: '우리는 시부야에 가고 있어.' },
+        ginza: { ko: '긴자 (도쿄의 지명·지하철 노선 이름)', ipa: '/ˈɡɪnzə/', example: 'Take the Ginza Line.', example_ko: '긴자선을 타세요.' },
+        line: { ko: '노선, 선', ipa: '/laɪn/', example: 'Take the Ginza Line to the end.', example_ko: '긴자선을 종점까지 타세요.' },
+        end: { ko: '끝, 종점', ipa: '/end/', example: 'Take this line to the end.', example_ko: '이 노선을 끝까지 타세요.' },
+        ticket: { ko: '표, 승차권', ipa: '/ˈtɪkɪt/', example: 'Do you need a ticket?', example_ko: '표가 필요하세요?' },
+        using: { ko: '사용하는 중 (use)', ipa: '/ˈjuːzɪŋ/', example: 'Are you using an IC card?', example_ko: 'IC 카드를 쓰세요?' },
+        ic: { ko: 'IC 카드 (교통카드처럼 한 장으로 개찰구를 통과하는 카드)', ipa: '', example: 'I have an IC card.', example_ko: '저 IC 카드 있어요.' },
+        card: { ko: '카드', ipa: '/kɑːrd/', example: 'Just tap your card here.', example_ko: '여기에 카드를 대면 돼요.' },
+        stops: { ko: '정거장 수 (How many stops = 몇 정거장)', ipa: '/stɑːps/', example: 'How many stops is it from here?', example_ko: '여기서 몇 정거장이에요?' },
+        gate: { ko: '개찰구', ipa: '/ɡeɪt/', example: 'Tap your IC card at the gate.', example_ko: '개찰구에서 IC 카드를 대세요.' },
+        exit: { ko: '출구', ipa: '/ˈeksɪt/', example: 'Which exit is for Shibuya Station?', example_ko: '시부야역 출구는 어느 쪽이에요?' },
+        tokyo: { ko: '도쿄', ipa: '/ˈtoʊkioʊ/', example: 'We arrived in Tokyo.', example_ko: '우리는 도쿄에 도착했어.' },
+        fifteen: { ko: '열다섯', ipa: '/ˌfɪfˈtiːn/', example: 'It takes about fifteen minutes.', example_ko: '대략 15분 걸려요.' },
+        tap: { ko: '톡 대다, 가볍게 찍다', ipa: '/tæp/', example: 'Tap your card at the gate.', example_ko: '개찰구에서 카드를 대세요.' },
+        excuse: { ko: "'Excuse me' = 실례합니다, 저기요", ipa: '/ɪkˈskjuːz/', example: 'Excuse me, how many stops is it?', example_ko: '저기요, 몇 정거장이에요?' },
+        'you\'re': { ko: '너는 ~야 (you are)', ipa: '', example: "If you're going to Shibuya, take this line.", example_ko: '시부야에 간다면 이 노선을 타.' },
+      },
+    },
+  ];
+
+  /* ══ 3. 기본 내장 사전 (키 없이도 즉시 뜻) ══════ */
+  const COMMON_DICT_RAW = `
+i|나는, 내가
+you|너, 너희
+he|그
+she|그녀
+it|그것
+we|우리
+they|그들
+me|나를, 나에게
+him|그를, 그에게
+her|그녀를, 그녀의
+us|우리를, 우리에게
+them|그들을, 그들에게
+my|나의
+your|너의
+his|그의
+its|그것의
+our|우리의
+their|그들의
+this|이것, 이
+that|저것, 그
+these|이것들
+those|저것들
+a|하나의, 한
+an|하나의, 한
+the|그 (정관사)
+some|약간의, 몇몇
+any|어떤, 아무
+no|아니, 없는
+every|모든
+each|각각의
+all|모든, 전부
+both|둘 다
+many|많은
+much|많은
+more|더 많은
+most|가장 많은
+few|몇, 거의 없는
+other|다른
+another|또 다른
+one|하나, 한 명
+two|둘
+three|셋
+four|넷
+five|다섯
+six|여섯
+seven|일곱
+eight|여덟
+nine|아홉
+ten|열
+what|무엇
+which|어느 것
+who|누구
+whom|누구를
+whose|누구의
+when|언제
+where|어디
+why|왜
+how|어떻게
+and|그리고
+but|하지만
+or|또는
+so|그래서, 너무
+because|왜냐하면
+if|만약
+while|~하는 동안
+before|~전에
+after|~후에
+until|~까지
+although|비록 ~지만
+than|~보다
+as|~로서, ~만큼
+of|~의
+in|~안에
+on|~위에, ~에
+at|~에
+to|~로, ~에게
+for|~를 위해
+from|~로부터
+with|~와 함께
+without|~없이
+about|~에 대해, 약
+into|~안으로
+over|~위로, 끝난
+under|~아래
+between|~사이에
+among|~사이에
+through|~을 통해
+during|~동안
+by|~에 의해, ~옆에
+up|위로
+down|아래로
+out|밖에, 밖으로
+off|떨어져, 꺼져
+back|뒤로, 다시
+again|다시
+just|그냥, 방금
+only|오직
+very|매우
+too|너무, 또한
+also|또한
+even|심지어
+still|아직, 여전히
+never|절대 ~않다
+always|항상
+often|자주
+sometimes|가끔
+usually|보통
+already|이미
+yet|아직
+ever|한 번이라도
+not|~않다
+here|여기
+there|거기, 저기
+now|지금
+then|그때, 그러고 나서
+today|오늘
+tomorrow|내일
+yesterday|어제
+soon|곧
+later|나중에
+maybe|아마
+probably|아마도
+actually|사실은
+honestly|솔직히
+suddenly|갑자기
+together|함께
+alone|혼자
+once|한 번
+twice|두 번
+enough|충분한
+almost|거의
+else|다른, 그 밖에
+i'm|나는 ~야 (I am)
+i'd|나는 ~할 거야 (I would)
+i'll|나는 ~할게 (I will)
+i've|나는 ~해 봤어 (I have)
+you're|너는 ~야 (you are)
+you'd|너는 ~할 거야 (you would)
+you'll|너는 ~할 거야 (you will)
+you've|너는 ~했어 (you have)
+we're|우리는 ~야 (we are)
+we'll|우리는 ~할게 (we will)
+they're|그들은 ~야 (they are)
+he's|그는 ~야 / ~했어 (he is / has)
+she's|그녀는 ~야 / ~했어 (she is / has)
+it's|그것은 ~야 (it is)
+that's|그것은 ~야 (that is)
+there's|~이 있어 (there is)
+what's|무엇이야? (what is)
+how's|어떠니? (how is)
+who's|누구야? (who is)
+let's|~하자 (let us)
+don't|~하지 마, ~않아 (do not)
+doesn't|~하지 않아 (does not)
+didn't|~하지 않았어 (did not)
+can't|~할 수 없어 (cannot)
+couldn't|~할 수 없었어 (could not)
+won't|~하지 않을 거야 (will not)
+wouldn't|~하지 않을 거야 (would not)
+shouldn't|~하면 안 돼 (should not)
+isn't|~이 아니야 (is not)
+aren't|~이 아니야 (are not)
+wasn't|~이 아니었어 (was not)
+weren't|~이 아니었어 (were not)
+haven't|아직 ~하지 않았어 (have not)
+hasn't|아직 ~하지 않았어 (has not)
+hadn't|~하지 않았었어 (had not)
+be|이다, 있다
+am|~이다 (I am)
+is|~이다, 있다
+are|~이다, 있다
+was|~이었다
+were|~이었다
+been|~이었던, 가 본
+being|있는 중
+have|가지다, ~했다
+has|가지다, ~했다
+had|가졌다, ~했었다
+do|하다
+does|하다
+did|했다
+done|다 한
+make|만들다
+makes|만든다
+made|만들었다
+making|만드는 중
+get|얻다, 가다
+gets|얻는다
+got|얻었다, 됐다
+going|가는 중
+go|가다
+goes|간다
+went|갔다
+gone|가 버린
+come|오다
+comes|오다
+came|왔다
+coming|오는 중
+take|가지다, 타다, 걸리다
+takes|걸리다, 가져간다
+took|가져갔다, 걸렸다
+taken|가져간
+give|주다
+gives|준다
+gave|주었다
+see|보다
+sees|본다
+saw|보았다
+seen|본
+look|보다, 보이다
+looks|보인다, ~해 보인다
+looked|보았다
+watch|보다, 지켜보다
+watches|본다
+watched|보았다
+watching|보는 중
+know|알다
+knows|안다
+knew|알았다
+known|알려진
+think|생각하다
+thinks|생각한다
+thought|생각했다
+want|원하다
+wants|원한다
+wanted|원했다
+like|좋아하다, ~처럼
+likes|좋아한다
+liked|좋아했다
+love|사랑하다, 정말 좋아하다
+loves|정말 좋아한다
+loved|좋아했다
+try|시도하다, 해 보다
+tries|시도한다
+tried|시도했다
+trying|하려고 하는 중
+use|사용하다
+uses|사용한다
+used|사용했다, 예전에 ~하곤 했다
+using|사용하는
+work|일하다, 작동하다
+works|작동한다
+worked|일했다
+working|작동하는, 일하는 중
+say|말하다
+says|말한다
+said|말했다
+tell|말하다, 알려주다
+tells|알려준다
+told|말했다, 알려주었다
+ask|묻다, 부탁하다
+asks|묻는다
+asked|물었다
+wait|기다리다
+waits|기다린다
+waited|기다렸다
+waiting|기다리는 중
+feel|느끼다
+feels|느낀다
+felt|느꼈다
+find|찾다, 알다
+finds|찾는다
+found|찾았다
+need|필요하다
+needs|필요하다
+needed|필요했다
+put|놓다, 넣다
+puts|놓는다
+keep|유지하다, 계속 ~하다
+keeps|계속 ~한다
+kept|유지했다
+let|하게 두다, 허락하다
+lets|허락한다
+read|읽다
+reads|읽는다
+write|쓰다
+writes|쓴다
+wrote|썼다
+written|쓰인
+learn|배우다
+learns|배운다
+learned|배웠다
+start|시작하다
+starts|시작한다
+started|시작했다
+stop|멈추다
+stops|멈춘다, 정류장
+stopped|멈췄다
+eat|먹다
+eats|먹는다
+ate|먹었다
+eaten|먹은
+drink|마시다
+drinks|마신다
+drank|마셨다
+sleep|자다, 잠
+sleeps|잔다
+slept|잤다
+walk|걷다
+walks|걷는다
+walked|걸었다
+talk|이야기하다
+talks|이야기한다
+talked|이야기했다
+speak|말하다
+speaks|말한다
+spoke|말했다
+listen|듣다
+listens|듣는다
+listened|들었다
+hear|듣다
+hears|듣는다
+heard|들었다
+open|열다, 열린
+opens|연다
+opened|열었다
+close|닫다, 가까운
+closes|닫는다
+closed|닫힌, 끝난
+sit|앉다
+sits|앉는다
+sat|앉았다
+stand|서다
+stands|선다
+stood|섰다
+run|달리다
+runs|달린다
+ran|달렸다
+play|놀다, 하다
+plays|논다
+played|놀았다
+live|살다
+lives|산다
+lived|살았다
+help|돕다
+helps|돕는다
+helped|도왔다
+show|보여주다
+shows|보여준다
+showed|보여주었다
+call|부르다, 전화하다, 통화
+calls|부른다
+called|불렀다
+move|움직이다
+moves|움직인다
+moved|움직였다
+turn|돌다, 켜다
+turns|돈다
+turned|돌았다, 변했다
+become|되다
+becomes|된다
+became|되었다
+bring|가져오다
+brings|가져온다
+brought|가져왔다
+buy|사다
+buys|산다
+bought|샀다
+pay|지불하다
+pays|지불한다
+paid|지불했다
+meet|만나다
+meets|만난다
+met|만났다
+leave|떠나다, 두다
+leaves|떠난다
+left|떠났다, 왼쪽
+forget|잊다
+forgets|잊는다
+forgot|잊었다
+remember|기억하다
+remembers|기억한다
+remembered|기억했다
+understand|이해하다
+understands|이해한다
+understood|이해했다
+mean|의미하다
+means|의미한다
+meant|의미했다
+happen|일어나다, 생기다
+happens|일어난다
+happened|일어났다
+seem|~해 보이다
+seems|~해 보인다
+seemed|~해 보였다
+believe|믿다
+believes|믿는다
+believed|믿었다
+hope|바라다
+hopes|바란다
+hoped|바랐다
+wish|바라다
+wishes|바란다
+wished|바랐다
+choose|고르다
+chooses|고른다
+chose|골랐다
+decide|결정하다
+decides|결정한다
+decided|결정했다
+plan|계획, 계획하다
+plans|계획들, 계획하다
+planned|계획했다
+travel|여행하다
+travels|여행한다
+traveled|여행했다
+visit|방문하다
+visits|방문한다
+visited|방문했다
+cook|요리하다
+cooks|요리한다
+cooked|요리했다
+cut|자르다, 베다
+cuts|자른다
+cutting|자르는 중
+draw|그리다
+draws|그린다
+drew|그렸다
+build|짓다, 만들다
+builds|만든다
+built|만들었다
+hold|잡다, 들다
+holds|든다
+held|들었다, 잡았다
+carry|나르다
+carries|나른다
+carried|날랐다
+wear|입다
+wears|입는다
+wore|입었다
+win|이기다
+wins|이긴다
+won|이겼다
+lose|잃다, 지다
+loses|잃는다
+lost|잃었다
+break|깨다, 부수다
+breaks|깬다
+broke|깼다
+broken|부서진
+fix|고치다
+fixes|고친다
+fixed|고쳤다
+clean|깨끗한, 청소하다
+cleans|청소한다
+cleaned|청소했다
+wash|씻다
+washes|씻는다
+washed|씻었다
+check|확인하다
+checks|확인한다
+checked|확인했다
+send|보내다
+sends|보낸다
+sent|보냈다
+reply|답장하다, 답장
+replies|답장한다
+replied|답장했다
+answer|대답하다, 대답
+answers|대답한다
+answered|대답했다
+share|공유하다
+shares|공유한다
+shared|공유했다
+post|게시물, 올리다
+posts|게시물, 올린다
+posted|올렸다
+comment|댓글, 댓글 달다
+comments|댓글들
+commented|댓글을 달았다
+follow|따르다, 팔로우하다
+follows|따른다
+followed|따랐다
+join|참여하다
+joins|참여한다
+joined|참여했다
+count|세다
+counts|센다
+counted|셌다
+worry|걱정하다
+worries|걱정한다
+worried|걱정했다
+smile|웃다, 미소
+smiles|웃는다
+smiled|웃었다
+laugh|웃다
+laughs|웃는다
+laughed|웃었다
+cry|울다
+cries|운다
+cried|울었다
+miss|그리워하다, 놓치다
+misses|놓친다
+missed|놓쳤다
+enjoy|즐기다
+enjoys|즐긴다
+enjoyed|즐겼다
+hate|싫어하다
+hates|싫어한다
+hated|싫어했다
+prefer|더 좋아하다
+prefers|더 좋아한다
+preferred|더 좋아했다
+wonder|궁금하다
+wonders|궁금해한다
+wondered|궁금해했다
+guess|추측하다, 짐작
+guesses|추측한다
+guessed|추측했다
+imagine|상상하다
+imagines|상상한다
+imagined|상상했다
+notice|알아차리다
+notices|알아차린다
+noticed|알아차렸다
+realize|깨닫다
+realizes|깨닫는다
+realized|깨달았다
+discover|발견하다
+discovers|발견한다
+discovered|발견했다
+solve|해결하다
+solves|해결한다
+solved|해결했다
+stay|머물다, 있다
+stays|머문다
+stayed|머물렀다
+collect|모으다
+collects|모은다
+collected|모았다
+end|끝, 끝나다
+ends|끝난다
+ended|끝났다
+start|시작하다
+finish|끝내다
+finishes|끝낸다
+finished|끝냈다
+tap|톡 대다, 가볍게 찍다
+taps|톡 대다
+tapped|톡 댔다
+pick|고르다, 줍다
+picks|고른다
+picked|골랐다
+drop|떨어뜨리다
+drops|떨어뜨린다
+dropped|떨어뜨렸다
+fall|떨어지다
+falls|떨어진다
+fell|떨어졌다
+wake|깨다
+wakes|깬다
+woke|깼다
+time|시간, 때
+day|날, 하루
+night|밤
+morning|아침
+afternoon|오후
+evening|저녁
+week|주
+weekend|주말
+month|달, 월
+year|해, 년
+home|집
+house|집
+room|방
+desk|책상
+table|탁자, 테이블
+chair|의자
+door|문
+window|창문
+floor|바닥, 층
+wall|벽
+light|빛, 불빛, 가벼운
+sun|태양, 해
+moon|달
+sky|하늘
+rain|비
+snow|눈
+wind|바람
+food|음식
+water|물
+coffee|커피
+tea|차
+milk|우유
+cake|케이크
+bread|빵
+rice|밥
+egg|계란
+meat|고기
+fruit|과일
+breakfast|아침 식사
+lunch|점심
+dinner|저녁 식사
+snack|간식
+friend|친구
+friends|친구들
+family|가족
+mom|엄마
+dad|아빠
+mother|어머니
+father|아버지
+brother|형제
+sister|자매
+person|사람
+people|사람들
+man|남자
+woman|여자
+boy|소년, 남자아이
+girl|소녀, 여자아이
+child|아이
+kid|아이
+student|학생
+teacher|선생님
+boss|상사
+coworker|직장 동료
+team|팀
+company|회사
+office|사무실, 회사
+job|직업, 일
+school|학교
+class|수업
+meeting|회의
+phone|전화기, 휴대폰
+computer|컴퓨터
+laptop|노트북
+internet|인터넷
+app|앱
+photo|사진
+picture|사진, 그림
+video|영상
+movie|영화
+song|노래
+music|음악
+book|책
+story|이야기
+news|뉴스
+idea|생각, 아이디어
+ideas|생각들, 아이디어들
+question|질문
+problem|문제
+reason|이유
+thing|것
+things|것들
+something|무언가
+anything|무엇이든
+nothing|아무것도
+everything|모든 것
+someone|누군가
+anyone|누구든
+everyone|모두
+nobody|아무도
+way|길, 방법
+part|부분
+side|쪽, 옆
+place|장소, 곳
+places|장소들
+world|세상
+life|인생, 삶
+minute|분
+minutes|분들
+hour|시간
+second|초, 순간
+money|돈
+price|가격
+shop|가게
+store|가게
+station|역
+bus|버스
+train|기차
+car|자동차
+plane|비행기
+trip|여행
+travel|여행
+japan|일본
+korea|한국
+seoul|서울
+tokyo|도쿄
+osaka|오사카
+english|영어
+word|단어
+sentence|문장
+language|언어
+grammar|문법
+mistake|실수
+example|예시
+test|시험, 테스트
+bug|버그
+error|오류
+game|게임
+can|~할 수 있다, 캔
+last|마지막의, 지난
+leo|레오 (토론토에 사는 24살 친구)
+chloe|클로이 (런던에 사는 25살 친구)
+toronto|토론토 (캐나다 도시)
+canada|캐나다
+london|런던 (영국 도시)
+uk|영국
+hey|안녕, 어이
+slowly|천천히
+loudly|크게
+quickly|빨리
+carefully|조심스럽게
+finally|마침내, 드디어
+thats|그것은 ~야 (that is)
+dont|~하지 마 (don't)
+tip|팁, 조언
+tips|팁, 조언
+asleep|잠든
+study|공부하다, 연구
+haha|하하 (웃음 소리)
+yes|응, 네
+note|메모, 쪽지
+first|첫 번째의, 처음
+sounds|~처럼 들린다 (sound)
+lot|많음 (a lot = 많이)
+quick|빠른
+mine|내 것
+last|마지막의, 지난
+next|다음의
+tv|TV
+ooh|우~ (감탄사)
+could|~할 수 있었다 (can의 과거), ~해 주시겠어요
+stuck|멈춘, 갇힌 (stuck in ~에 갇힌)
+power|전기, 힘
+jun|준 (이름)
+sora|소라 (이름)
+hana|하나 (이름)
+alex|알렉스 (이름)
+ben|벤 (이름)
+lying|거짓말하는 중 (lie = 거짓말하다)
+suspect|의심하다
+clue|단서, 힌트
+near|가까운, 근처의
+saturday|토요일
+sunday|일요일
+monday|월요일
+tuesday|화요일
+wednesday|수요일
+thursday|목요일
+friday|금요일
+should|~해야 한다, ~하는 게 좋겠다
+please|제발, 부탁해요
+number|숫자, 번호, 인원
+would|~할 것이다, ~하시겠어요
+detective|탐정, 형사
+shop|가게
+shopkeeper|가게 주인
+waiter|종업원
+staff|직원
+good|좋은
+bad|나쁜
+great|좋은, 멋진
+nice|좋은, 친절한
+cute|귀여운
+small|작은
+big|큰
+large|큰
+long|긴
+short|짧은
+tall|키가 큰
+high|높은
+low|낮은
+new|새로운
+old|오래된, 나이 든
+young|어린
+warm|따뜻한
+cold|추운
+hot|뜨거운, 더운
+cool|시원한, 멋진
+hard|어려운, 단단한
+easy|쉬운
+difficult|어려운
+simple|간단한
+busy|바쁜
+free|자유로운, 무료의
+tired|피곤한
+hungry|배고픈
+happy|행복한
+sad|슬픈
+funny|웃긴
+fun|재미있는
+boring|지루한
+interesting|흥미로운
+excited|신이 난
+exciting|신나는
+amazing|놀라운
+wonderful|멋진
+beautiful|아름다운
+pretty|예쁜, 꽤
+clean|깨끗한
+dirty|더러운
+dark|어두운
+bright|밝은
+quiet|조용한
+loud|시끄러운
+fast|빠른
+slow|느린
+early|이른, 일찍
+late|늦은, 늦게
+ready|준비된
+sure|확실한
+true|사실인
+false|거짓의
+wrong|틀린
+right|맞는, 오른쪽
+real|진짜의
+whole|온전한, 전체의
+full|가득 찬
+empty|빈
+own|자신의
+same|같은
+different|다른
+favorite|가장 좋아하는
+delicious|맛있는
+tasty|맛있는
+cheap|싼
+expensive|비싼
+important|중요한
+possible|가능한
+impossible|불가능한
+careful|조심스러운
+dangerous|위험한
+safe|안전한
+healthy|건강한
+sick|아픈
+strong|강한
+weak|약한
+kind|친절한, 종류
+kindness|친절
+friendly|친근한
+smart|똑똑한
+silly|바보 같은
+weird|이상한
+strange|이상한
+lucky|운이 좋은
+sorry|미안한
+afraid|두려워하는
+angry|화난
+nervous|긴장한
+proud|자랑스러운
+glad|기쁜
+really|정말
+quite|꽤
+best|최고의
+better|더 나은
+worse|더 나쁜
+worst|최악의
+`;
+  const COMMON_DICT = (() => {
+    const map = {};
+    COMMON_DICT_RAW.split('\n').forEach((line) => {
+      const idx = line.indexOf('|');
+      if (idx < 0) return;
+      const key = line.slice(0, idx).trim().toLowerCase();
+      const val = line.slice(idx + 1).trim();
+      if (key && val) map[key] = val;
+    });
+    return map;
+  })();
+
+  /* ══ 4. 저장소 (localStorage → 메모리 폴백) ═════ */
+  const storage = (() => {
+    let ls = null;
+    try {
+      const probe = '__det_probe__';
+      window.localStorage.setItem(probe, '1');
+      window.localStorage.removeItem(probe);
+      ls = window.localStorage;
+    } catch (err) { ls = null; }
+    const mem = {};
+    return {
+      get(key) { try { return ls ? ls.getItem(key) : (key in mem ? mem[key] : null); } catch (err) { return key in mem ? mem[key] : null; } },
+      set(key, val) { try { if (ls) ls.setItem(key, val); else mem[key] = String(val); } catch (err) { mem[key] = String(val); } },
+      remove(key) { try { if (ls) ls.removeItem(key); else delete mem[key]; } catch (err) { delete mem[key]; } },
+    };
+  })();
+
+  /* ══ 5. DOM 헬퍼 / 유틸 ════════════════════════ */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  function h(tag, props, ...children) {
+    const node = document.createElement(tag);
+    if (props) {
+      Object.keys(props).forEach((k) => {
+        const v = props[k];
+        if (v == null || v === false) return;
+        if (k === 'class') node.className = v;
+        else if (k === 'text') node.textContent = v;
+        else if (k === 'dataset') { Object.keys(v).forEach((dk) => { node.dataset[dk] = v[dk]; }); }
+        else if (k.slice(0, 2) === 'on' && typeof v === 'function') node.addEventListener(k.slice(2), v);
+        else if (v === true) node.setAttribute(k, '');
+        else node.setAttribute(k, String(v));
+      });
+    }
+    const add = (c) => {
+      if (c == null || c === false) return;
+      if (Array.isArray(c)) { c.forEach(add); return; }
+      node.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+    };
+    children.forEach(add);
+    return node;
+  }
+
+  const pad2 = (n) => (n < 10 ? '0' + n : '' + n);
+  const uid = () => 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const cloneMission = (m) => JSON.parse(JSON.stringify(m));
+  const truncate = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+
+  function todayKey(d) {
+    const x = d || new Date();
+    return x.getFullYear() + '-' + pad2(x.getMonth() + 1) + '-' + pad2(x.getDate());
+  }
+  function weekdayKor(d) { return ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'][d.getDay()]; }
+  function dateLabel(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] + ')'; }
+  function trackForDate(d) {
+    const day = d.getDay();
+    if (day === 1 || day === 3) return 'reddit';
+    if (day === 2 || day === 4) return 'smalltalk';
+    if (day === 5) return 'mystery';
+    return 'free';
+  }
+  function trackTitle(track) {
+    if (track === 'reddit') return '레딧 읽기 + 댓글';
+    if (track === 'smalltalk') return '1:1 스몰톡';
+    if (track === 'mystery') return '5줄 추리 퀴즈';
+    return '주말 자유 미션';
+  }
+
+  /* ══ 6. 상태 / DOM 참조 ════════════════════════ */
+  const state = {
+    tab: 'home',
+    mission: null,
+    messages: [],
+    vault: [],
+    dictCache: {},
+    chatBusy: false,
+    checkBusy: false,
+    pendingCheck: null,
+    generating: false,
+    currentWord: null,
+    dictLoadedFromCache: false,
+  };
+
+  const el = {};
+  let toastTimer = null;
+  let wordCloseTimer = null;
+  let drawCloseTimer = null;
+
+  function cacheEls() {
+    el.topSub = $('#topSub');
+    el.settingsBtn = $('#settingsBtn');
+    el.modeStrip = $('#modeStrip');
+    el.modeText = $('#modeText');
+    el.modeSettingsBtn = $('#modeSettingsBtn');
+    el.weekStrip = $('#weekStrip');
+    el.todayLabel = $('#todayLabel');
+    el.missionSlot = $('#missionSlot');
+    el.drawBtn = $('#drawBtn');
+    el.threadHead = $('#threadHead');
+    el.threadCount = $('#threadCount');
+    el.thread = $('#thread');
+    el.replyInput = $('#replyInput');
+    el.checkBtn = $('#checkBtn');
+    el.checkSlot = $('#checkSlot');
+    el.tabbar = $('#tabbar');
+    el.tabBadge = $('#tabBadge');
+    el.viewHome = $('#view-home');
+    el.viewVault = $('#view-vault');
+    el.vaultCountTop = $('#vaultCountTop');
+    el.vaultList = $('#vaultList');
+
+    el.sheetBackdrop = $('#sheetBackdrop');
+    el.wordSheet = $('#wordSheet');
+    el.wordTitle = $('#wordTitle');
+    el.wordPron = $('#wordPron');
+    el.wordBody = $('#wordBody');
+    el.wordSpeakBtn = $('#wordSpeakBtn');
+    el.wordSpeakLabel = $('#wordSpeakLabel');
+    el.wordCloseBtn = $('#wordCloseBtn');
+
+    el.drawBackdrop = $('#drawBackdrop');
+    el.drawSheet = $('#drawSheet');
+    el.drawSub = $('#drawSub');
+    el.drawOptions = $('#drawOptions');
+    el.drawCloseBtn = $('#drawCloseBtn');
+
+    el.settingsWrap = $('#settingsWrap');
+    el.settingsBackdrop = $('#settingsBackdrop');
+    el.settingsClose = $('#settingsClose');
+    el.apiKeyInput = $('#apiKeyInput');
+    el.esKeyNote = $('#esKeyNote');
+    el.esImportBtn = $('#esImportBtn');
+    el.keyStatus = $('#keyStatus');
+    el.saveKeyBtn = $('#saveKeyBtn');
+    el.testKeyBtn = $('#testKeyBtn');
+    el.clearKeyBtn = $('#clearKeyBtn');
+    el.exportBtn = $('#exportBtn');
+    el.importBtn = $('#importBtn');
+    el.importFile = $('#importFile');
+    el.storageNote = $('#storageNote');
+
+    el.toast = $('#toast');
+  }
+
+  function toast(message, duration) {
+    if (!el.toast) return;
+    el.toast.textContent = message;
+    el.toast.hidden = false;
+    requestAnimationFrame(() => el.toast.classList.add('show'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.toast.classList.remove('show');
+      setTimeout(() => { el.toast.hidden = true; }, 220);
+    }, duration || 2600);
+  }
+
+  function hideToast() {
+    if (!el.toast) return;
+    clearTimeout(toastTimer);
+    el.toast.classList.remove('show');
+    el.toast.hidden = true;
+  }
+
+  /* ══ 7. 키 / 설정 저장 ═════════════════════════ */
+  function getOwnKey() { return (storage.get(LS.key) || '').trim(); }
+  function getESKey() { return (storage.get(LS.esKey) || '').trim(); }
+  function getKey() { return getOwnKey() || getESKey(); }
+  function setOwnKey(value) {
+    if (value) storage.set(LS.key, value);
+    else storage.remove(LS.key);
+  }
+
+  /* ══ 8. 교정 노트 (Vault) ══════════════════════ */
+  function loadVault() {
+    let list = [];
+    try { list = JSON.parse(storage.get(LS.vault) || '[]'); } catch (err) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    state.vault = list.filter((it) => it && typeof it.en === 'string' && it.en.trim()).map((it) => ({
+      id: it.id || uid(),
+      en: String(it.en).trim(),
+      norm: normalizeNorm(it.en),
+      ko: String(it.ko || '').trim(),
+      example: String(it.example || '').trim(),
+      source: it.source || 'ai',
+      createdAt: it.createdAt || Date.now(),
+      usedCount: Number(it.usedCount) || 0,
+      lastUsedAt: Number(it.lastUsedAt) || 0,
+    }));
+  }
+  function saveVault() {
+    if (state.vault.length > MAX_VAULT) state.vault.length = MAX_VAULT;
+    try { storage.set(LS.vault, JSON.stringify(state.vault)); } catch (err) { /* storage full: keep in memory */ }
+  }
+  function normalizeNorm(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+
+  function saveChunk(opts) {
+    const cleanEn = String((opts && opts.en) || '').trim();
+    if (!cleanEn) return null;
+    const norm = normalizeNorm(cleanEn);
+    const existing = state.vault.find((it) => normalizeNorm(it.en) === norm);
+    if (existing) {
+      if (opts.ko && !existing.ko) existing.ko = String(opts.ko).trim();
+      if (opts.example && !existing.example) existing.example = String(opts.example).trim();
+      saveVault();
+      return { item: existing, isNew: false };
+    }
+    const item = {
+      id: uid(),
+      en: cleanEn,
+      norm,
+      ko: String((opts && opts.ko) || '').trim(),
+      example: String((opts && opts.example) || '').trim(),
+      source: (opts && opts.source) || 'ai',
+      createdAt: Date.now(),
+      usedCount: 0,
+      lastUsedAt: 0,
+    };
+    state.vault.unshift(item);
+    saveVault();
+    return { item, isNew: true };
+  }
+
+  function pickReviewItem() {
+    if (!state.vault.length) return null;
+    const sorted = state.vault.slice().sort((a, b) => {
+      const ua = a.lastUsedAt || 0, ub = b.lastUsedAt || 0;
+      if (ua !== ub) return ua - ub;
+      return (a.createdAt || 0) - (b.createdAt || 0);
+    });
+    return sorted[0];
+  }
+
+  function attachReview(mission) {
+    if (!mission || mission.reviewChunk) return;
+    const item = pickReviewItem();
+    if (!item) return;
+    mission.reviewChunk = { en: item.en, ko: item.ko || '' };
+    item.usedCount = (item.usedCount || 0) + 1;
+    item.lastUsedAt = Date.now();
+    saveVault();
+  }
+
+  function renderVaultBadge() {
+    const n = state.vault.length;
+    if (!el.tabBadge) return;
+    if (n > 0) { el.tabBadge.hidden = false; el.tabBadge.textContent = n > 99 ? '99+' : String(n); }
+    else { el.tabBadge.hidden = true; el.tabBadge.textContent = '0'; }
+  }
+
+  function renderVault() {
+    el.vaultCountTop.textContent = String(state.vault.length);
+    el.vaultList.textContent = '';
+    if (!state.vault.length) {
+      el.vaultList.append(h('div', { class: 'vault-empty' },
+        h('strong', { text: '아직 저장된 표현이 없어요' }),
+        h('p', { text: '미션에 영어로 답장을 보내면, 다듬어 준 문장과 Chunk가 여기 자동으로 쌓여요. 새 미션을 뽑으면 이 표현 하나가 다시 나와요.' })
+      ));
+      return;
+    }
+    state.vault.forEach((item) => {
+      const enNode = h('div', { class: 'chunk-en' });
+      fillTappable(enNode, item.en);
+      const card = h('article', { class: 'chunk-card', dataset: { id: item.id } }, enNode);
+      if (item.ko) card.append(h('div', { class: 'chunk-ko', text: item.ko }));
+      if (item.example) {
+        const ex = h('div', { class: 'chunk-ex' });
+        fillTappable(ex, 'e.g. ' + item.example);
+        card.append(ex);
+      }
+      const date = new Date(item.createdAt || Date.now());
+      const metaBits = [pad2(date.getMonth() + 1) + '-' + pad2(date.getDate()) + ' 저장'];
+      if (item.usedCount > 0) metaBits.push('미션 복습 ' + item.usedCount + '회');
+      const del = h('button', { class: 'chunk-del', type: 'button', text: '삭제', 'aria-label': '이 표현 삭제' });
+      del.addEventListener('click', () => deleteChunk(item.id));
+      card.append(h('div', { class: 'chunk-meta' }, h('span', { text: metaBits.join(' · ') }), del));
+      el.vaultList.append(card);
+    });
+  }
+
+  function deleteChunk(id) {
+    const item = state.vault.find((it) => it.id === id);
+    if (!item) return;
+    if (!window.confirm('교정 노트에서 이 표현을 지울까요?\n"' + truncate(item.en, 60) + '"')) return;
+    state.vault = state.vault.filter((it) => it.id !== id);
+    saveVault();
+    renderVault();
+    renderVaultBadge();
+    toast('표현을 노트에서 지웠어요');
+  }
+
+  /* ══ 9. 단어 탭 → 즉시 뜻 ═══════════════════════ */
+  function normalizeWord(raw) {
+    return String(raw || '').toLowerCase().replace(/[’]/g, "'").trim();
+  }
+
+  function baseCandidates(w) {
+    const out = [];
+    const add = (x) => { if (x && x.length >= 2 && x !== w && out.indexOf(x) < 0) out.push(x); };
+    const undouble = (x) => (/([bdfglmnprt])\1$/.test(x) ? x.slice(0, -1) : x);
+    if (w.slice(-1) === "'" && w.length > 2) add(w.slice(0, -1));
+    if (w.slice(-2) === "'s" && w.length > 3) add(w.slice(0, -2));
+    if (w.slice(-3) === 'ies' && w.length > 3) add(w.slice(0, -3) + 'y');
+    if (w.slice(-3) === 'ied' && w.length > 3) add(w.slice(0, -3) + 'y');
+    if (w.slice(-2) === 'es' && w.length > 2) add(w.slice(0, -2));
+    if (w.slice(-1) === 's' && w.slice(-2) !== 'ss' && w.length > 1) add(w.slice(0, -1));
+    if (w.slice(-3) === 'ing' && w.length > 3) { const s = w.slice(0, -3); add(s); add(s + 'e'); add(undouble(s)); }
+    if (w.slice(-2) === 'ed' && w.length > 2) { const s = w.slice(0, -2); add(s); add(s + 'e'); add(w.slice(0, -1)); add(undouble(s)); }
+    if (w.slice(-2) === 'er' && w.length > 2) { const s = w.slice(0, -2); add(s); add(s + 'e'); add(undouble(s)); }
+    if (w.slice(-3) === 'est' && w.length > 3) { const s = w.slice(0, -3); add(s); add(s + 'e'); add(undouble(s)); }
+    if (w.slice(-2) === 'ly' && w.length > 3) add(w.slice(0, -2));
+    return out;
+  }
+
+  function lookupLocal(rawKey) {
+    const key = normalizeWord(rawKey);
+    if (!key) return null;
+    const mission = state.mission;
+    const gl = mission && mission.glossary;
+    if (gl && gl[key]) return Object.assign({ word: key, source: 'glossary' }, gl[key]);
+    if (COMMON_DICT[key]) return { word: key, ko: COMMON_DICT[key], source: 'common' };
+    const bases = baseCandidates(key);
+    for (let i = 0; i < bases.length; i++) {
+      const b = bases[i];
+      if (gl && gl[b]) return Object.assign({ word: b, source: 'glossary', base: b }, gl[b]);
+      if (COMMON_DICT[b]) return { word: b, ko: COMMON_DICT[b], source: 'common', base: b };
+    }
+    if (state.dictCache[key]) return Object.assign({ word: key }, state.dictCache[key], { source: 'cache' });
+    return null;
+  }
+
+  const WORD_RE = /[A-Za-z]+(?:['’\-][A-Za-z]+)*/g;
+
+  function appendTextWithBreaks(node, text) {
+    const parts = String(text).split('\n');
+    parts.forEach((part, i) => {
+      if (i) node.appendChild(document.createElement('br'));
+      if (part) node.appendChild(document.createTextNode(part));
+    });
+  }
+
+  function fillTappableText(container, text) {
+    const str = String(text == null ? '' : text);
+    WORD_RE.lastIndex = 0;
+    let last = 0;
+    let m;
+    while ((m = WORD_RE.exec(str))) {
+      if (m.index > last) appendTextWithBreaks(container, str.slice(last, m.index));
+      const span = document.createElement('span');
+      span.className = 'w';
+      span.setAttribute('role', 'button');
+      span.tabIndex = 0;
+      span.dataset.w = m[0];
+      span.dataset.lookup = normalizeWord(m[0]);
+      span.textContent = m[0];
+      container.appendChild(span);
+      last = WORD_RE.lastIndex;
+    }
+    if (last < str.length) appendTextWithBreaks(container, str.slice(last));
+  }
+
+  function fillTappable(container, text) {
+    container.textContent = '';
+    container.classList.add('tappable');
+    if (String(text || '').length) fillTappableText(container, text);
+  }
+
+  function lookupWordEntry(raw) {
+    return lookupLocal(raw);
+  }
+
+  function openWordFor(span) {
+    const raw = span.dataset.w || '';
+    const key = span.dataset.lookup || normalizeWord(raw);
+    const ctxEl = span.closest('.tappable');
+    const ctx = ctxEl ? (ctxEl.innerText || ctxEl.textContent || '') : '';
+    $$('.w.is-tapped').forEach((x) => x.classList.remove('is-tapped'));
+    span.classList.add('is-tapped');
+    state.currentWord = { raw, key, ctx };
+    el.wordTitle.textContent = raw;
+    const entry = lookupLocal(key);
+    if (entry) {
+      renderWordEntry(raw, entry);
+    } else if (getKey()) {
+      renderWordLoading();
+      lookupWordAI(raw, key, ctx, getKey());
+    } else {
+      renderWordMissing();
+    }
+    openLayer(el.wordSheet, el.sheetBackdrop);
+  }
+
+  function openLayer(sheet, backdrop) {
+    if (sheet === el.wordSheet) { clearTimeout(wordCloseTimer); }
+    if (sheet === el.drawSheet) { clearTimeout(drawCloseTimer); }
+    backdrop.hidden = false;
+    sheet.hidden = false;
+    requestAnimationFrame(() => {
+      backdrop.classList.add('is-open');
+      sheet.classList.add('is-open');
+    });
+  }
+  function closeLayer(sheet, backdrop, which) {
+    backdrop.classList.remove('is-open');
+    sheet.classList.remove('is-open');
+    const finish = () => { if (!sheet.classList.contains('is-open')) { sheet.hidden = true; backdrop.hidden = true; } };
+    if (which === 'word') wordCloseTimer = setTimeout(finish, 240);
+    else drawCloseTimer = setTimeout(finish, 240);
+  }
+  function closeWordSheet() {
+    closeLayer(el.wordSheet, el.sheetBackdrop, 'word');
+    $$('.w.is-tapped').forEach((x) => x.classList.remove('is-tapped'));
+    state.currentWord = null;
+  }
+  function openDrawSheet() {
+    if (state.chatBusy) { toast('답장을 기다리는 중이야. 잠시만!'); return; }
+    if (state.checkBusy) { toast('문장을 점검하는 중이야. 잠시만!'); return; }
+    if (state.generating) { toast('새 미션을 만드는 중이야…'); return; }
+    hideToast();
+    renderDrawOptions();
+    openLayer(el.drawSheet, el.drawBackdrop);
+  }
+  function closeDrawSheet() {
+    closeLayer(el.drawSheet, el.drawBackdrop, 'draw');
+  }
+
+  function wordSourceLabel(entry) {
+    if (entry.source === 'glossary') return '미션 단어장 · 즉시';
+    if (entry.source === 'common') return '기본 사전 · 즉시';
+    if (entry.source === 'cache') return '저장된 뜻 · 즉시';
+    if (entry.source === 'ai') return 'Gemini 번역';
+    return '사전';
+  }
+
+  function renderWordPron(entry) {
+    const bits = [];
+    if (entry.ipa) bits.push(entry.ipa);
+    bits.push(wordSourceLabel(entry));
+    if (entry.base) bits.push('원형: ' + entry.base);
+    el.wordPron.textContent = bits.join(' · ');
+  }
+
+  function renderWordEntry(raw, entry) {
+    renderWordPron(entry);
+    el.wordBody.textContent = '';
+    el.wordBody.append(h('p', { class: 'word-ko', text: entry.ko || '뜻을 찾지 못했어요.' }));
+    if (entry.meaning_in_context && entry.meaning_in_context !== entry.ko) {
+      el.wordBody.append(h('p', { class: 'word-ctx', text: '이 문맥에서는: ' + entry.meaning_in_context }));
+    }
+    if (entry.example) {
+      const ex = h('div', { class: 'word-example' }, h('div', { class: 'we-en', text: entry.example }));
+      if (entry.example_ko) ex.append(h('div', { class: 'we-ko', text: entry.example_ko }));
+      el.wordBody.append(ex);
+    }
+    if (entry.word && normalizeWord(entry.word) !== normalizeWord(raw)) {
+      el.wordBody.append(h('p', { class: 'word-base', text: '원형: ' + entry.word }));
+    }
+  }
+
+  function renderWordLoading() {
+    el.wordPron.textContent = 'Gemini에서 뜻을 가져오는 중…';
+    el.wordBody.textContent = '';
+    el.wordBody.append(h('div', { class: 'word-skel' },
+      h('div', { class: 'sk-line w60' }),
+      h('div', { class: 'sk-line w95' }),
+      h('div', { class: 'sk-line w85' }),
+      h('p', { class: 'sk-note', text: '사전에 없는 단어라 Gemini에게 물어보고 있어요…' })
+    ));
+  }
+
+  function renderWordMissing() {
+    el.wordPron.textContent = '기본 사전에 없는 단어';
+    el.wordBody.textContent = '';
+    const btn = h('button', { class: 'btn btn-soft', type: 'button', text: '설정 열기' });
+    btn.addEventListener('click', () => { closeWordSheet(); openSettings(); });
+    el.wordBody.append(h('div', { class: 'word-missing' },
+      h('p', {}, h('b', { text: '이 단어는 아직 기본 사전에 없어요.' })),
+      h('p', { text: '설정에서 Gemini API 키를 넣으면 어떤 단어든 뜻·발음·예문을 바로 가져와요.' }),
+      btn
+    ));
+  }
+
+  function renderWordError(raw, message) {
+    el.wordPron.textContent = '뜻을 가져오지 못했어요';
+    el.wordBody.textContent = '';
+    const retry = h('button', { class: 'btn btn-soft', type: 'button', text: '다시 시도' });
+    retry.addEventListener('click', () => {
+      if (!state.currentWord) return;
+      renderWordLoading();
+      lookupWordAI(raw, state.currentWord.key, state.currentWord.ctx, getKey());
+    });
+    el.wordBody.append(h('div', { class: 'word-error' },
+      h('p', { text: message || '알 수 없는 오류가 났어요.' }),
+      retry
+    ));
+  }
+
+  function speak(text, langOverride) {
+    try {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance !== 'function') return false;
+      const str = String(text || '').trim();
+      if (!str) return false;
+      const persona = personaFor(state.mission);
+      const lang = langOverride || persona.lang || 'en-US';
+      const synth = window.speechSynthesis;
+      if (typeof synth.cancel === 'function') synth.cancel();
+      const u = new SpeechSynthesisUtterance(str);
+      u.lang = lang;
+      u.rate = 0.92;
+      const voices = synth.getVoices ? synth.getVoices() : [];
+      const want = String(lang).toLowerCase().replace('_', '-');
+      const prefix = want.slice(0, 2);
+      const normLang = (v) => String((v && v.lang) || '').toLowerCase().replace('_', '-');
+      const pick = voices.find((v) => normLang(v) === want)
+        || voices.find((v) => normLang(v).indexOf(prefix) === 0)
+        || voices.find((v) => /^en/i.test(normLang(v)));
+      if (pick) u.voice = pick;
+      synth.speak(u);
+      return true;
+    } catch (err) { return false; }
+  }
+
+  /* ══ 10. Gemini 호출 ══════════════════════════ */
+  function geminiUrl(base, model, apiKey) {
+    return base + model + ':generateContent?key=' + encodeURIComponent(apiKey);
+  }
+
+  async function fetchWithTimeout(url, options, ms) {
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = setTimeout(() => { if (controller) controller.abort(); }, ms);
+    try {
+      const opts = Object.assign({ cache: 'no-store' }, options || {});
+      if (controller) opts.signal = controller.signal;
+      return await fetch(url, opts);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function geminiErrorMessage(status, detail) {
+    const table = {
+      400: 'API 키가 올바르지 않거나 요청 형식이 거부됐어요.',
+      401: 'API 키가 올바르지 않아요.',
+      403: 'API 키 권한이 없거나 결제·할당량 문제가 있어요.',
+      404: '모델을 찾을 수 없어요 (' + GEMINI_MODEL + ').',
+      429: '요청 한도를 초과했어요. 잠시 후 다시 시도해 주세요.',
+      500: 'Gemini 서버 오류가 났어요.',
+      503: 'Gemini가 혼잡해요. 잠시 후 다시 시도해 주세요.',
+    };
+    return (table[status] || 'Gemini 호출에 실패했어요 (HTTP ' + status + ').') + (detail ? ' ' + detail : '');
+  }
+
+  function parseGeminiJson(text) {
+    let t = String(text || '').trim();
+    if (t.indexOf('```') === 0) t = t.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+    try { return JSON.parse(t); }
+    catch (err) {
+      const match = t.match(/\{[\s\S]*\}/);
+      if (!match) throw new Error('Gemini 응답이 JSON 형식이 아니었어요.');
+      return JSON.parse(match[0]);
+    }
+  }
+
+  async function callSingleGemini(base, model, payload, apiKey, timeout) {
+    let res;
+    try {
+      res = await fetchWithTimeout(
+        geminiUrl(base, model, apiKey),
+        { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) },
+        timeout || AI_TIMEOUT
+      );
+    } catch (err) {
+      if (err && err.name === 'AbortError') throw new Error('AI 응답이 늦어서 시간이 초과됐어요.');
+      throw new Error('Gemini에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
+    }
+    const raw = await res.text();
+    let body = null;
+    try { body = JSON.parse(raw); } catch (err) { body = null; }
+    if (!res.ok) {
+      const detail = body && body.error && body.error.message ? String(body.error.message).slice(0, 200) : '';
+      const error = new Error(geminiErrorMessage(res.status, detail));
+      error.status = res.status;
+      throw error;
+    }
+    if (!body) throw new Error('Gemini 응답을 해석하지 못했어요.');
+    return { body, model };
+  }
+
+  async function callGeminiJson(prompt, apiKey, opts) {
+    opts = opts || {};
+    const payload = {
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.4,
+        maxOutputTokens: opts.maxOutputTokens || 900,
+        responseMimeType: 'application/json',
+      },
+    };
+    let winner = null;
+    let lastError = null;
+    for (let i = 0; i < GEMINI_FALLBACK_MODELS.length; i++) {
+      const model = GEMINI_FALLBACK_MODELS[i];
+      try {
+        winner = await Promise.any([
+          callSingleGemini(GEMINI_BASE, model, payload, apiKey, opts.timeout || AI_TIMEOUT),
+          callSingleGemini(VERTEX_BASE, model, payload, apiKey, opts.timeout || AI_TIMEOUT),
+        ]);
+        break;
+      } catch (aggErr) {
+        const errs = (aggErr && aggErr.errors) ? aggErr.errors : [aggErr];
+        lastError = errs.find((e) => e && e.status !== 403 && e.status !== 404) || errs[0];
+      }
+    }
+    if (!winner) throw lastError || new Error('Gemini에 연결하지 못했어요. 인터넷 연결과 키를 확인해 주세요.');
+    const body = winner.body;
+    let text = '';
+    try { text = body.candidates[0].content.parts[0].text; }
+    catch (err) {
+      const block = body.promptFeedback && body.promptFeedback.blockReason;
+      throw new Error('Gemini가 응답을 비웠어요.' + (block ? ' (사유: ' + block + ')' : ''));
+    }
+    const data = parseGeminiJson(text);
+    return { data, model: winner.model };
+  }
+
+  /* 단어 뜻: 기본 사전에 없을 때만 Gemini 호출 + 로컬 캐시 */
+  function buildWordPrompt(raw, ctx) {
+    const safeCtx = String(ctx || '').replace(/\s+/g, ' ').replace(/"/g, "'").slice(0, 400);
+    return [
+      'You are a concise English-Korean dictionary for a Korean learner (A2-B1).',
+      'Word: "' + raw + '"',
+      safeCtx ? 'Context: "' + safeCtx + '"' : '',
+      'Return JSON only: {"word":"base form","ipa":"IPA like /ɡlæs/","ko":"short Korean meaning","meaning_in_context":"short Korean meaning in this context","example":"short simple English example sentence","example_ko":"Korean translation of the example"}',
+      'Keep ko under 40 Korean characters and example under 15 words. No extra keys.',
+    ].filter(Boolean).join('\n');
+  }
+
+  async function fetchWordFromGemini(raw, ctx, apiKey) {
+    const prompt = buildWordPrompt(raw, ctx);
+    const { data, model } = await callGeminiJson(prompt, apiKey, { temperature: 0.2, maxOutputTokens: 600, timeout: 10000 });
+    const ko = String((data && (data.ko || data.meaning_in_context)) || '').trim();
+    if (!ko) throw new Error('뜻이 비어 있어요.');
+    const entry = {
+      word: String((data && data.word) || raw).trim().slice(0, 80),
+      ipa: String((data && data.ipa) || '').trim().slice(0, 40),
+      ko: ko.slice(0, 160),
+      meaning_in_context: String((data && data.meaning_in_context) || '').trim().slice(0, 200),
+      example: String((data && data.example) || '').trim().slice(0, 240),
+      example_ko: String((data && data.example_ko) || '').trim().slice(0, 240),
+      source: 'ai',
+      model: model || '',
+    };
+    return { entry, model };
+  }
+
+  function cacheDict(key, entry) {
+    state.dictCache[key] = Object.assign({}, entry, { cachedAt: Date.now() });
+    const keys = Object.keys(state.dictCache);
+    if (keys.length > MAX_DICT_CACHE) {
+      keys.sort((a, b) => (state.dictCache[a].cachedAt || 0) - (state.dictCache[b].cachedAt || 0));
+      for (let i = 0; i < keys.length - MAX_DICT_CACHE; i++) delete state.dictCache[keys[i]];
+    }
+    try { storage.set(LS.dict, JSON.stringify(state.dictCache)); } catch (err) { /* ignore */ }
+  }
+
+  function loadDictCache() {
+    try {
+      const parsed = JSON.parse(storage.get(LS.dict) || '{}');
+      state.dictCache = (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    } catch (err) { state.dictCache = {}; }
+  }
+
+  async function lookupWordAI(raw, key, ctx, apiKey) {
+    try {
+      const res = await fetchWordFromGemini(raw, ctx, apiKey);
+      cacheDict(key, res.entry);
+      if (state.currentWord && state.currentWord.key === key) {
+        renderWordEntry(raw, Object.assign({}, res.entry, { source: 'ai' }));
+      }
+      return res;
+    } catch (err) {
+      if (state.currentWord && state.currentWord.key === key) {
+        renderWordError(raw, err && err.message ? err.message : '알 수 없는 오류');
+      }
+      return null;
+    }
+  }
+
+  /* ══ 문장 점검 (보내기 1단계) + 친구 답장 (보내기 2단계) ══ */
+  function buildCheckPrompt(mission, draft) {
+    const meta = TYPE_META[mission.type] || TYPE_META.reddit;
+    const persona = personaFor(mission);
+    const isSmallTalk = mission.type === 'smalltalk';
+    const lines = [];
+    lines.push('You are a careful English coach inside "1-Minute English Talk", an app for a Korean learner (A2-B1 level). Check the learner\'s draft reply BEFORE it is sent to their chat friend.');
+    lines.push('');
+    lines.push('The chat friend: ' + persona.name + ' (' + persona.meta + '). ' + persona.voice);
+    lines.push('Mission category: ' + meta.label + ' (' + mission.type + ')');
+    lines.push('Mission title: ' + mission.title);
+    lines.push('Mission text:\n' + mission.body);
+    lines.push('Mission instruction (Korean): ' + (mission.prompt || ''));
+    if (mission.sampleAnswer) lines.push('Reference sample answer (do not copy it word for word): ' + mission.sampleAnswer);
+    if (isSmallTalk) lines.push('For small talk the ideal reply = a warm reaction + one natural follow-up question.');
+    lines.push('');
+    lines.push('Learner draft: ' + JSON.stringify(draft));
+    lines.push('');
+    lines.push('Check the draft carefully for: articles (a / an / the), verb tense and agreement, prepositions, word choice, and natural phrasing.');
+    lines.push('Return JSON only:');
+    lines.push('{"rewrite":"...","rewrite_ko":"...","grammar":"...","chunk":"...","chunk_ko":"...","chunk_example":"...","convo_tip":"..."}');
+    lines.push('Rules:');
+    lines.push('- rewrite: ONE natural English sentence (for small talk, 1-2 short natural sentences: a warm reaction + a natural follow-up question) that fixes the draft while keeping the learner\'s own idea. If the draft is already natural, polish it slightly.');
+    lines.push('- rewrite_ko: a short Korean translation of rewrite.');
+    lines.push('- grammar: ONE short Korean sentence in plain everyday words (no grammar jargon) naming the single most useful fix — prefer articles (a/an/the) or tense if that is the problem, otherwise natural phrasing.');
+    lines.push('- chunk: ONE reusable English template with a [slot] that fits this situation.');
+    lines.push('- chunk_ko: Korean meaning of the chunk.');
+    lines.push('- chunk_example: one natural English example sentence using the chunk.');
+    if (isSmallTalk) {
+      lines.push('- convo_tip (REQUIRED for smalltalk): 2 short Korean sentences in friendly 반말 for the "friendliness / keep the small talk going" tip. Sentence 1: how to react warmly to Leo (include a short English reaction example). Sentence 2: ONE natural English follow-up question with its Korean meaning in parentheses to keep the chat going. If the draft has no question, gently point out how to add one.');
+    } else {
+      lines.push('- convo_tip: return "" (empty string).');
+    }
+    return lines.join('\n');
+  }
+
+  async function requestCheck(mission, draft, apiKey) {
+    const prompt = buildCheckPrompt(mission, draft);
+    const { data, model } = await callGeminiJson(prompt, apiKey, { temperature: 0.35, maxOutputTokens: 800, timeout: 14000 });
+    const rewrite = String((data && data.rewrite) || '').trim().slice(0, 420);
+    const grammar = String((data && data.grammar) || '').trim().slice(0, 420);
+    const chunk = String((data && data.chunk) || '').trim().slice(0, 200);
+    if (!rewrite || !grammar || !chunk) throw new Error('Gemini 점검 응답 형식이 맞지 않아요.');
+    let convoTip = '';
+    if (mission.type === 'smalltalk') {
+      convoTip = String((data && data.convo_tip) || '').trim().slice(0, 500);
+      if (!convoTip) convoTip = '짧게 답해도 좋아! 리액션 한 줄 + 되묻는 질문 하나를 붙여 봐 — ' + (mission.hint || 'What about you?');
+    }
+    return {
+      model,
+      rewrite,
+      rewrite_ko: String((data && data.rewrite_ko) || '').trim().slice(0, 300),
+      grammar,
+      chunk,
+      chunk_ko: String((data && data.chunk_ko) || '').trim().slice(0, 200),
+      chunk_example: String((data && data.chunk_example) || '').trim().slice(0, 320),
+      convo_tip: convoTip,
+      demo: false,
+    };
+  }
+
+  function buildReplyPrompt(mission, messages) {
+    const lastUser = messages.slice().reverse().find((m) => m.role === 'user');
+    const transcript = messages.slice(0, -1).slice(-8).map((m) => ({ who: m.role === 'user' ? 'learner' : 'friend', text: m.text }));
+    const meta = TYPE_META[mission.type] || TYPE_META.reddit;
+    const persona = personaFor(mission);
+    const isSmallTalk = mission.type === 'smalltalk';
+    const saved = state.vault.slice(0, 10).map((v) => v.en);
+    const lines = [];
+    lines.push('You are the conversation friend inside "1-Minute English Talk", a text-based English chat app for a Korean learner (A2-B1) who is shy about speaking and prefers text.');
+    lines.push('');
+    lines.push('Your persona: ' + persona.voice);
+    lines.push('The learner sees your name as ' + persona.name + ' (' + persona.meta + ').');
+    lines.push('Mission category: ' + meta.label + ' (' + mission.type + ')');
+    lines.push('Mission title: ' + mission.title);
+    lines.push('Mission text:\n' + mission.body);
+    if (mission.answer) lines.push('Mystery answer (use it to check the learner): ' + mission.answer);
+    lines.push('Conversation so far: ' + JSON.stringify(transcript));
+    lines.push('Learner\'s new message (just posted): ' + JSON.stringify(lastUser ? lastUser.text : ''));
+    if (saved.length) lines.push('Expressions the learner is reviewing (reuse one naturally if it fits): ' + JSON.stringify(saved));
+    lines.push('');
+    lines.push('Write your next chat message. Rules:');
+    lines.push('- reply: 1-2 short, natural English sentences in ' + persona.name + '\'s voice as a text message. ' + (isSmallTalk
+      ? 'Always react warmly — even if the learner wrote only one short line or no question — add one small related detail of your own, and end with one easy follow-up question so the small talk keeps going. Use simple words and contractions.'
+      : (mission.type === 'mystery'
+        ? 'If the learner gave an answer, playfully say whether they are right and reveal the answer in one short line, then one light joke or easy question.'
+        : 'React to the learner\'s Reddit comment like a witty friend who loves interesting threads, then one easy follow-up question.')));
+    lines.push('Return JSON only: {"reply":"..."}');
+    return lines.join('\n');
+  }
+
+  async function requestReply(mission, messages, apiKey) {
+    const prompt = buildReplyPrompt(mission, messages);
+    const { data, model } = await callGeminiJson(prompt, apiKey, { temperature: 0.7, maxOutputTokens: 400, timeout: 14000 });
+    const reply = String((data && data.reply) || '').trim().slice(0, 800);
+    if (!reply) throw new Error('Gemini가 답장을 비워서 보냈어요.');
+    return { reply, model };
+  }
+
+  /* 새 미션 생성 */
+  const TYPE_SPECS = {
+    reddit: {
+      rule: 'A Reddit-style short post of 3-5 short lines with a subreddit-style source like "r/AskReddit · 2h", "r/JapanTravel · 5h" or "r/CasualConversation · 1h". Topic: everyday quirks, interesting questions, or Japan travel tips/questions. The learner task is to write a 1-2 line Reddit comment (a reaction + their own thought or tip). The learner will chat about this post with Chloe.',
+      prompt: '레딧 댓글처럼 리액션 1줄 + 내 생각이나 팁 1줄을 영어로 달아 봐.',
+      source: 'r/CasualConversation · 1h',
+      demoReply: 'That is a great point! What made you think of that?',
+    },
+    smalltalk: {
+      rule: 'A friendly 1:1 English text-chat opener of 2-3 short lines written BY Leo (24, from Toronto, Canada) — a warm, casual same-age friend who keeps the conversation going. The source must be "Leo · Toronto". Topic: casual everyday small talk (his week, weekend, a drama, food, daily life) OR a Japan travel chat / mini role-play that Leo sets up (for example a mini role-play at a ramen shop or a train station in Japan). Write it in Leo\'s casual, upbeat voice and end with an easy question for the learner. The learner task is to reply with a warm reaction + one follow-up question.',
+      prompt: '리액션 1줄 + 되묻는 질문 1개로 대화를 이어 가 봐.',
+      source: 'Leo · Toronto',
+      demoReply: 'That sounds great! Tell me a little more about it.',
+    },
+    mystery: {
+      rule: 'A short detective riddle of 4-6 lines with a clear logical contradiction: a situation (for example a blackout, a stuck elevator, or a missing item) and three named people (for example Alex, Ben, Mia or Jun, Sora, Hana) who each give one alibi line. Exactly one is lying because their statement is impossible. End with "Who is lying? Write who and why." Put the answer in "answer" (name + one-line reason). Keep the logic simple and fair. The learner will solve it with Chloe.',
+      prompt: '누가 거짓말을 했는지 이름과 이유를 영어로 1~2줄로 써 봐.',
+      source: 'Chloe\'s Mystery File #3',
+      demoReply: 'Hmm, interesting guess! Let us check the clues together.',
+    },
+  };
+
+  function buildMissionPrompt(choice, reviewItem, currentTitle) {
+    const want = (choice && TYPE_SPECS[choice]) ? choice : 'any of reddit, smalltalk, or mystery — whichever feels fresh';
+    const lines = [];
+    lines.push('Create ONE fresh 1-minute English mission for a Korean learner (A2-B1 level) who is shy about speaking and learns through short text chat.');
+    lines.push('Allowed topics ONLY: mystery/detective puzzles, Reddit-style posts (everyday quirks, interesting questions, Japan travel tips), casual 1:1 small talk, and Japan travel scenarios.');
+    lines.push('The app has two chat personas: Leo (24, Toronto, Canada) — a warm, casual same-age friend who handles smalltalk missions and keeps the conversation flowing; Chloe (25, London, UK) — a calm, witty friend who loves mysteries and interesting Reddit threads and handles reddit and mystery missions.');
+    lines.push('Wanted category: ' + want);
+    lines.push('');
+    lines.push('Category rules:');
+    lines.push('- reddit: ' + TYPE_SPECS.reddit.rule);
+    lines.push('- smalltalk: ' + TYPE_SPECS.smalltalk.rule);
+    lines.push('- mystery: ' + TYPE_SPECS.mystery.rule);
+    lines.push('');
+    lines.push('General rules:');
+    lines.push('- Natural, simple English (A2-B1). 3-6 short lines in the body. Not too long.');
+    if (currentTitle) lines.push('- Do not repeat this current title: ' + JSON.stringify(currentTitle));
+    lines.push('- glossary: array of 4-8 key words from the text (base or exact form as in the text, lowercase). Each: {"word":"...","ko":"Korean meaning","ipa":"/.../","example":"simple English example","example_ko":"Korean translation"}.');
+    lines.push('- prompt: ONE Korean line in friendly 반말 telling what to write.');
+    lines.push('- hint: ONE Korean line with a quick sentence starter or tip.');
+    lines.push('- sampleAnswer: one model English answer (1-2 sentences).');
+    lines.push('- chunk: one reusable English template with a [slot]; chunk_ko: Korean meaning; chunk_example: one example sentence.');
+    lines.push('- demoReply: one short English reply (1 sentence) in the persona\'s voice (Leo for smalltalk, Chloe for reddit/mystery).');
+    lines.push('- answer: for mystery only, who is lying + one-line reason; otherwise "".');
+    lines.push('- type: "reddit", "smalltalk" or "mystery" (the chosen category).');
+    lines.push('- theme: a 2-4 word Korean topic label (for example "일상 · 카페", "일본 여행 · 라멘집", "추리 · 알리바이").');
+    if (reviewItem && reviewItem.en) {
+      lines.push('- Review: the learner saved this expression earlier: ' + JSON.stringify(reviewItem.en) + ' (' + (reviewItem.ko || '') + '). Weave it in naturally ONCE — either inside the mission body or as a line in hint/prompt suggesting they use it in their reply. Put it in "review_chunk".');
+    }
+    lines.push('');
+    lines.push('Return JSON only with keys: {"type":"...","title":"...","theme":"...","source":"...","body":"...","prompt":"...","hint":"...","sampleAnswer":"...","chunk":"...","chunk_ko":"...","chunk_example":"...","demoReply":"...","answer":"","glossary":[{"word":"...","ko":"...","ipa":"...","example":"...","example_ko":"..."}],"review_chunk":"..."}');
+    return lines.join('\n');
+  }
+
+  function normalizeGlossaryInput(raw) {
+    const out = {};
+    const put = (w, v) => {
+      const key = normalizeWord(w);
+      if (!key || !v) return;
+      if (typeof v === 'string') { out[key] = { ko: v.trim().slice(0, 140), ipa: '', example: '', example_ko: '' }; return; }
+      out[key] = {
+        ko: String(v.ko || v.meaning || '').trim().slice(0, 140),
+        ipa: String(v.ipa || '').trim().slice(0, 40),
+        example: String(v.example || '').trim().slice(0, 220),
+        example_ko: String(v.example_ko || '').trim().slice(0, 220),
+      };
+    };
+    if (Array.isArray(raw)) {
+      raw.forEach((item) => { if (item && typeof item === 'object') put(item.word || item.en || '', item); });
+    } else if (raw && typeof raw === 'object') {
+      Object.keys(raw).forEach((k) => put(k, raw[k]));
+    }
+    return out;
+  }
+
+  function normalizeAIMission(data, choice, model) {
+    const allowed = TYPE_ORDER;
+    let type = String((data && data.type) || '').toLowerCase().trim();
+    if (choice && allowed.indexOf(choice) >= 0) type = choice;
+    if (allowed.indexOf(type) < 0) type = (choice && allowed.indexOf(choice) >= 0) ? choice : 'reddit';
+    const body = String((data && data.body) || '').trim();
+    if (!body) throw new Error('미션 본문이 비어 있어요.');
+    const spec = TYPE_SPECS[type] || TYPE_SPECS.reddit;
+    const source = type === 'smalltalk' ? 'Leo · Toronto' : String((data && data.source) || spec.source).trim().slice(0, 60);
+    const mission = {
+      id: 'ai-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      type,
+      ai: true,
+      model: model || '',
+      theme: String((data && data.theme) || '').trim().slice(0, 40),
+      title: String((data && data.title) || 'New mission').trim().slice(0, 120),
+      source,
+      body: body.slice(0, 1400),
+      prompt: String((data && data.prompt) || spec.prompt).trim().slice(0, 260),
+      hint: String((data && data.hint) || '').trim().slice(0, 260),
+      sampleAnswer: String((data && data.sampleAnswer) || '').trim().slice(0, 520),
+      chunk: String((data && data.chunk) || '').trim().slice(0, 200),
+      chunk_ko: String((data && data.chunk_ko) || '').trim().slice(0, 220),
+      chunk_example: String((data && data.chunk_example) || '').trim().slice(0, 320),
+      demoReply: String((data && data.demoReply) || spec.demoReply).trim().slice(0, 420),
+      answer: String((data && data.answer) || '').trim().slice(0, 320),
+      glossary: normalizeGlossaryInput(data && data.glossary),
+      reviewChunk: null,
+    };
+    if (!mission.chunk) { mission.chunk = 'In my opinion, [idea].'; mission.chunk_ko = '내 생각에는 ~'; }
+    return mission;
+  }
+
+  /* ══ 11. 오늘의 미션 고르기 / 세션 저장 ══════════ */
+  function ensureSeedGlossaries() {
+    SEEDS.forEach((s) => { s.glossary = normalizeGlossaryInput(s.glossary); });
+  }
+
+  function loadRecent() {
+    try {
+      const arr = JSON.parse(storage.get(LS.recent) || '[]');
+      return Array.isArray(arr) ? arr.filter((x) => typeof x === 'string') : [];
+    } catch (err) { return []; }
+  }
+  function saveRecent(arr) { try { storage.set(LS.recent, JSON.stringify(arr.slice(-10))); } catch (err) { /* ignore */ } }
+
+  function poolFor(choice) {
+    if (!choice || choice === 'random' || choice === 'free') return SEEDS.slice();
+    const pool = SEEDS.filter((s) => s.type === choice);
+    return pool.length ? pool : SEEDS.slice();
+  }
+
+  function pickSeed(choice, excludeId) {
+    const pool = poolFor(choice);
+    let cands = pool.filter((s) => s.id !== excludeId);
+    if (!cands.length) cands = pool;
+    const recent = loadRecent();
+    let fresh = cands.filter((s) => recent.indexOf(s.id) < 0);
+    if (!fresh.length) fresh = cands;
+    const pick = fresh[Math.floor(Math.random() * fresh.length)];
+    const next = loadRecent().concat([pick.id]).slice(-8);
+    saveRecent(next);
+    return cloneMission(pick);
+  }
+
+  function saveSession() {
+    if (!state.mission) return;
+    try {
+      storage.set(LS.session, JSON.stringify({
+        date: todayKey(new Date()),
+        mission: state.mission,
+        messages: state.messages,
+      }));
+    } catch (err) { /* storage full */ }
+  }
+
+  function loadSession() {
+    let session = null;
+    try { session = JSON.parse(storage.get(LS.session) || 'null'); } catch (err) { session = null; }
+    const today = todayKey(new Date());
+    if (session && session.date === today && session.mission && typeof session.mission.body === 'string') {
+      state.mission = session.mission;
+      state.mission.glossary = normalizeGlossaryInput(state.mission.glossary);
+      state.messages = Array.isArray(session.messages) ? session.messages : [];
+      return;
+    }
+    const track = trackForDate(new Date());
+    const mission = pickSeed(track, null);
+    state.mission = mission;
+    state.messages = [];
+    attachReview(mission);
+    saveSession();
+  }
+
+  function startNewMission(mission, scrollTop) {
+    state.mission = mission;
+    state.messages = [];
+    state.pendingCheck = null;
+    state.checkBusy = false;
+    renderCheckCard();
+    attachReview(mission);
+    saveSession();
+    renderMission();
+    renderThread();
+    updateComposer();
+    renderWeek();
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ══ 12. 새 미션 뽑기 ══════════════════════════ */
+  function renderDrawOptions() {
+    const hasKey = !!getKey();
+    el.drawSub.textContent = hasKey
+      ? 'Gemini가 추리·레딧·스몰톡 주제로 새 미션을 만들어요. 저장해 둔 복습 표현 1개도 자연스럽게 끼워 넣어요.'
+      : '지금은 기본 미션 중에서 골라요. 설정에서 Gemini 키를 넣으면 매번 새로 만들어요.';
+    el.drawOptions.textContent = '';
+    DRAW_OPTIONS.forEach((opt) => {
+      const btn = h('button', { class: 'draw-option', type: 'button', dataset: { choice: opt.choice } },
+        h('span', { class: 'opt-emoji', text: opt.emoji }),
+        h('span', { class: 'opt-text' }, h('strong', { text: opt.title }), h('small', { text: opt.desc })),
+        h('span', { class: 'opt-arrow', text: '›' })
+      );
+      btn.addEventListener('click', () => drawMission(opt.choice));
+      el.drawOptions.append(btn);
+    });
+  }
+
+  async function drawMission(choice) {
+    if (state.generating) return;
+    if (state.chatBusy) { toast('답장을 기다리는 중이야. 잠시만!'); return; }
+    if (state.checkBusy) { toast('문장을 점검하는 중이야. 잠시만!'); return; }
+    if (state.messages.length && !window.confirm('지금 대화를 지우고 새 미션으로 바꿀까요?')) return;
+    closeDrawSheet();
+    const apiKey = getKey();
+    if (!apiKey) {
+      const next = pickSeed(choice, state.mission && state.mission.id);
+      startNewMission(next, true);
+      toast('기본 미션 중에서 골랐어요 · 키를 넣으면 매번 새로 만들어요');
+      return;
+    }
+    const reviewItem = pickReviewItem();
+    const currentTitle = state.mission ? state.mission.title : '';
+    state.generating = true;
+    renderMission();
+    updateComposer();
+    try {
+      const prompt = buildMissionPrompt(choice, reviewItem, currentTitle);
+      const { data, model } = await callGeminiJson(prompt, apiKey, { temperature: 0.85, maxOutputTokens: 1400, timeout: 16000 });
+      const mission = normalizeAIMission(data, choice, model);
+      state.generating = false;
+      startNewMission(mission, true);
+      toast('새 미션을 만들었어요' + (mission.reviewChunk ? ' · 복습 표현 포함' : ''));
+    } catch (err) {
+      state.generating = false;
+      renderMission();
+      toast('새 미션을 만들지 못했어요: ' + (err && err.message ? err.message : '알 수 없는 오류'), 3600);
+    } finally {
+      updateComposer();
+      renderWeek();
+    }
+  }
+
+  /* ══ 13. 렌더링: 상단/요일/모드 ════════════════ */
+  function renderTop() {
+    const now = new Date();
+    const track = trackForDate(now);
+    el.topSub.textContent = weekdayKor(now) + ' · ' + trackTitle(track);
+    el.todayLabel.textContent = dateLabel(now);
+  }
+
+  function renderWeek() {
+    const now = new Date();
+    const day = now.getDay();
+    const todayDay = (day === 0 || day === 6) ? -1 : day;
+    el.weekStrip.textContent = '';
+    WEEK_CHIPS.forEach((chip) => {
+      el.weekStrip.append(h('div', { class: 'day-chip' + (chip.day === todayDay ? ' is-today' : ''), title: chip.label + ' ' + chip.short },
+        h('strong', { text: chip.label }),
+        h('span', { text: chip.short })
+      ));
+    });
+  }
+
+  function renderMode() {
+    const own = getOwnKey();
+    const es = getESKey();
+    const has = !!(own || es);
+    el.modeStrip.classList.toggle('is-ai', has);
+    if (own) el.modeText.textContent = 'AI 모드 · ' + GEMINI_MODEL + '가 답장·교정·단어 뜻을 처리해요';
+    else if (es) el.modeText.textContent = 'EnglishStarter에 저장된 키로 AI 모드 동작 중';
+    else el.modeText.textContent = '데모 모드 · 설정에서 Gemini 키를 넣으면 AI 답장·교정·새 미션';
+  }
+
+  /* ══ 14. 렌더링: 미션 카드 ═════════════════════ */
+  function renderMissionSkeleton() {
+    el.missionSlot.textContent = '';
+    el.missionSlot.append(h('div', { class: 'mission-card is-loading', 'aria-busy': 'true' },
+      h('div', { class: 'sk-line w30' }),
+      h('div', { class: 'sk-line w70' }),
+      h('div', { class: 'sk-line w95' }),
+      h('div', { class: 'sk-line w85' }),
+      h('div', { class: 'sk-line w60' }),
+      h('p', { class: 'sk-note', text: 'Gemini가 새 미션을 만들고 있어요…' })
+    ));
+  }
+
+  function renderMission() {
+    if (state.generating) { renderMissionSkeleton(); return; }
+    const mission = state.mission;
+    el.missionSlot.textContent = '';
+    if (!mission) return;
+    const meta = TYPE_META[mission.type] || TYPE_META.reddit;
+    const persona = personaFor(mission);
+    const partner = h('div', { class: 'partner-card', dataset: { persona: persona.id } },
+      h('div', { class: 'partner-avatar', 'aria-hidden': 'true', text: persona.initial }),
+      h('div', { class: 'partner-info' },
+        h('div', { class: 'partner-line' },
+          h('span', { class: 'partner-role', text: '오늘의 톡 친구' }),
+          h('strong', { class: 'partner-name', text: persona.name }),
+          h('span', { class: 'partner-meta', text: persona.meta })
+        ),
+        h('p', { class: 'partner-bio', text: persona.bio })
+      )
+    );
+    const card = h('article', { class: 'mission-card', id: 'missionCard', dataset: { type: mission.type, id: mission.id } });
+
+    const metaRow = h('div', { class: 'mission-meta' },
+      h('span', { class: 'type-chip', text: meta.emoji + ' ' + meta.label })
+    );
+    if (mission.theme) metaRow.append(h('span', { class: 'mission-theme', text: mission.theme }));
+    if (mission.ai) metaRow.append(h('span', { class: 'mission-ai-tag', text: 'Gemini 새 미션' }));
+    const readBtn = h('button', { class: 'mission-read', type: 'button', 'aria-label': '미션 영어 읽어 주기', text: '🔊 미션 듣기' });
+    readBtn.addEventListener('click', () => {
+      if (!speak(mission.body || '', persona.lang)) toast('이 브라우저에서는 소리 재생을 지원하지 않아요.');
+    });
+    metaRow.append(readBtn);
+    card.append(metaRow);
+
+    if (mission.source) card.append(h('p', { class: 'mission-source', text: mission.source }));
+
+    const title = h('h2', { class: 'mission-title' });
+    fillTappable(title, mission.title || '');
+    card.append(title);
+
+    const body = h('div', { class: 'mission-body tappable' });
+    String(mission.body || '').split('\n').forEach((line) => {
+      if (!line.trim()) return;
+      const p = h('p', { class: 'm-line' });
+      const m = line.match(/^([A-Z][A-Za-z .]{1,16}):\s+(.*)$/);
+      if (m) {
+        p.append(h('span', { class: 'm-speaker', text: m[1] + ':' }));
+        p.append(document.createTextNode(' '));
+        fillTappableText(p, m[2]);
+      } else {
+        fillTappableText(p, line);
+      }
+      body.append(p);
+    });
+    card.append(body);
+
+    if (mission.prompt) {
+      card.append(h('div', { class: 'mission-task' },
+        h('span', { class: 'task-arrow', text: '👉' }),
+        h('span', { text: mission.prompt })
+      ));
+    }
+
+    if (mission.hint) {
+      card.append(h('details', { class: 'hint-box' },
+        h('summary', { text: '💡 힌트 보기' }),
+        h('p', { text: mission.hint })
+      ));
+    }
+
+    if (mission.reviewChunk && mission.reviewChunk.en) {
+      const rb = h('div', { class: 'review-box' });
+      rb.append(h('div', { class: 'review-label', text: '🔁 오늘의 복습 표현 · 노트에서 다시 꺼냈어요' }));
+      const enNode = h('div', { class: 'review-en' });
+      fillTappable(enNode, mission.reviewChunk.en);
+      rb.append(enNode);
+      if (mission.reviewChunk.ko) rb.append(h('div', { class: 'review-ko', text: mission.reviewChunk.ko }));
+      card.append(rb);
+    }
+
+    card.append(h('p', { class: 'tap-note', text: '👆 영어 단어를 탭하면 뜻이 바로 떠요' }));
+    el.missionSlot.append(partner, card);
+  }
+
+  /* ══ 15. 렌더링: 대화 스레드 ════════════════════ */
+  function characterName(mission) {
+    return personaFor(mission).short;
+  }
+
+  function renderThread() {
+    const msgs = state.messages;
+    const hasThread = msgs.length > 0 || state.chatBusy;
+    el.threadHead.hidden = !hasThread;
+    const turns = msgs.filter((m) => m.role === 'user').length;
+    el.threadCount.textContent = turns ? turns + '번 주고받음' : '';
+    el.thread.textContent = '';
+    if (!hasThread) return;
+
+    const mission = state.mission;
+    const persona = personaFor(mission);
+
+    msgs.forEach((msg) => {
+      if (msg.role === 'user') {
+        const wrap = h('div', { class: 'msg user' });
+        if (msg.corrected) wrap.append(h('div', { class: 'msg-tag', text: '✏️ 교정본으로 보냄' }));
+        wrap.append(h('div', { class: 'bubble user-bubble', text: msg.text }));
+        el.thread.append(wrap);
+        return;
+      }
+      const name = persona.short + (msg.mode === 'ai' ? '' : ' · 데모');
+      const bubble = h('div', { class: 'bubble ai-bubble' });
+      fillTappable(bubble, msg.text || '');
+      const speakBtn = h('button', { class: 'mini-btn tts', type: 'button', 'aria-label': '답장 읽어 주기', title: '답장 듣기', text: '🔊' });
+      speakBtn.addEventListener('click', () => {
+        if (!speak(msg.text || '')) toast('이 브라우저에서는 소리 재생을 지원하지 않아요.');
+      });
+      const col = h('div', { class: 'ai-col' },
+        h('div', { class: 'ai-name', text: name }),
+        bubble,
+        h('div', { class: 'ai-tools' }, speakBtn)
+      );
+      if (msg.note) col.append(h('div', { class: 'demo-note', text: msg.note }));
+      el.thread.append(h('div', { class: 'msg ai', dataset: { type: (mission && mission.type) || 'reddit', persona: persona.id } },
+        h('div', { class: 'ai-avatar', 'aria-hidden': 'true', text: persona.initial }),
+        col
+      ));
+    });
+
+    if (state.chatBusy) {
+      el.thread.append(h('div', { class: 'msg ai', dataset: { type: (mission && mission.type) || 'reddit', persona: persona.id } },
+        h('div', { class: 'ai-avatar', 'aria-hidden': 'true', text: persona.initial }),
+        h('div', { class: 'ai-col' },
+          h('div', { class: 'ai-name', text: persona.short + ' · 입력 중…' }),
+          h('div', { class: 'bubble ai-bubble thinking', 'aria-label': '답장 작성 중' },
+            h('span', { class: 'dot' }), h('span', { class: 'dot' }), h('span', { class: 'dot' })
+          )
+        )
+      ));
+    }
+  }
+
+  function scrollToLatest() {
+    const last = el.thread.lastElementChild;
+    if (last && last.scrollIntoView) {
+      requestAnimationFrame(() => {
+        last.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      });
+    }
+  }
+
+  /* ══ 16. 렌더링: 입력 바 + 문장 점검 카드 ═════════ */
+  function updateComposer() {
+    const mission = state.mission;
+    const meta = (mission && TYPE_META[mission.type]) || TYPE_META.reddit;
+    if (el.replyInput) el.replyInput.placeholder = meta.placeholder;
+    const busy = state.chatBusy || state.generating || state.checkBusy;
+    const waitingReview = !!state.pendingCheck;
+    if (el.replyInput) el.replyInput.disabled = waitingReview || state.generating;
+    if (el.checkBtn) {
+      el.checkBtn.disabled = busy || waitingReview;
+      el.checkBtn.textContent = state.checkBusy ? '점검 중…' : '문장 점검';
+    }
+    if (el.drawBtn) el.drawBtn.disabled = state.chatBusy || state.generating || state.checkBusy;
+  }
+
+  function autoGrow() {
+    const ta = el.replyInput;
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 118) + 'px';
+  }
+
+  /* ══ 17. 데모 모드 문장 점검 (키 없이/실패 시) ═══ */
+  function localDraftCheck(text) {
+    const t = String(text || '').trim();
+    if (!t) return '영어로 한두 줄만 써 보면 바로 점검해 줄게.';
+    const notes = [];
+    // articles: a / an
+    const aAn = t.match(/\b(a|an)\s+([A-Za-z]+)/gi) || [];
+    aAn.forEach((m) => {
+      const parts = m.split(/\s+/);
+      const art = parts[0].toLowerCase();
+      const w = parts[1].toLowerCase();
+      const vowel = (/^[aeiou]/.test(w) || /^(hour|honest)/.test(w)) && !/^(uni|use|user|useful|one|euro)/.test(w);
+      if (art === 'a' && vowel) notes.push('관사: a ' + parts[1] + ' → an ' + parts[1]);
+      if (art === 'an' && !vowel) notes.push('관사: an ' + parts[1] + ' → a ' + parts[1]);
+    });
+    // tense / agreement / pattern checks
+    if (/\b(yesterday|last night|last week|last month|last year|ago)\b/i.test(t) && /\b(go|goes|is|are|have|eat|see|do|come|take|watch|meet|am|want|like)\b/i.test(t)) {
+      notes.push('시제: 과거를 말할 땐 동사를 과거형으로 (go → went, is → was)');
+    }
+    if (/\b(he|she|it)\s+(go|have|do|like|want|need|play|watch|eat|live|come)\b/i.test(t)) notes.push('시제·주어: he/she 뒤 동사에는 -s를 붙여 (goes, likes)');
+    if (/\b(want|need|plan|try|decide)\s+(go|eat|see|buy|meet|take|learn)\b/i.test(t)) notes.push('동사 연결: want to go처럼 to를 넣어 줘');
+    if (/\bdiscuss about\b/i.test(t)) notes.push('전치사: discuss는 about 없이 바로 목적어를 써');
+    if (/\bi am agree\b/i.test(t)) notes.push('표현: I am agree → I agree');
+    if (/\bvery like\b/i.test(t)) notes.push('표현: very like → really like');
+    if (/\bthere is\s+(many|two|three|four|five|some)\b/i.test(t)) notes.push('수 일치: 여러 개면 there are를 써');
+    // capital / punctuation / spelling
+    if (/^[a-z]/.test(t)) notes.push('첫 글자는 대문자로 시작해');
+    if (!/[.!?]$/.test(t)) notes.push('문장 끝에 마침표(.)나 물음표(?)를 붙여');
+    if (/(^|[^A-Za-z])i([^A-Za-z]|$)/.test(t.replace(/\bI\b/g, ''))) notes.push('“나”는 항상 대문자 I로 써');
+    const spell = [['dont', "don't"], ['doesnt', "doesn't"], ['didnt', "didn't"], ['cant', "can't"], ['im', "I'm"], ['wont', "won't"], ['thats', "that's"], ['wasnt', "wasn't"], ['couldnt', "couldn't"], ['ive', "I've"]];
+    const hits = [];
+    spell.forEach((pair) => { if (new RegExp('\\b' + pair[0] + '\\b', 'i').test(t)) hits.push(pair[1]); });
+    if (hits.length) notes.push('철자: ' + hits.slice(0, 2).join(', '));
+    if (!notes.length) return '관사·시제·철자가 모두 깔끔해! Gemini 키를 넣으면 문장을 더 자연스럽게 다듬고 표현을 짚어 줄게.';
+    return notes.slice(0, 2).join('. ') + '. (Gemini 키를 넣으면 관사·시제·자연스러운 표현까지 직접 고쳐 줘.)';
+  }
+
+  function buildDemoReview(mission, text, errMessage) {
+    return {
+      rewrite: mission.sampleAnswer || mission.chunk || '',
+      rewrite_ko: mission.sampleAnswer ? '이 미션의 모범 답장 예시야.' : '',
+      grammar: (errMessage ? ('AI 점검에 실패해서 기본 점검으로 대신했어. (' + errMessage + ') ') : '') + localDraftCheck(text),
+      chunk: mission.chunk || '',
+      chunk_ko: mission.chunk_ko || '',
+      chunk_example: mission.chunk_example || '',
+      convo_tip: mission.type === 'smalltalk'
+        ? ('짧게 답해도 괜찮아! 리액션 한 줄 + 되묻는 질문 하나를 붙여 봐 — ' + (mission.hint || 'What about you?'))
+        : '',
+      demo: true,
+    };
+  }
+
+  function demoReplyFor(mission) {
+    const meta = TYPE_META[mission.type] || TYPE_META.reddit;
+    let reply = mission.demoReply || meta.placeholder;
+    if (mission.type === 'mystery' && mission.answer) reply += ' The answer is ' + mission.answer;
+    return reply;
+  }
+
+  /* ══ 18. 보내기 2단계: 문장 점검 → 수정본/원문 전송 → 친구 답장 ══ */
+  function renderCheckCard() {
+    if (!el.checkSlot) return;
+    el.checkSlot.textContent = '';
+    const pending = state.pendingCheck;
+    if (!state.checkBusy && !pending) return;
+    const card = h('section', { class: 'check-card', id: 'checkCard', 'aria-label': '문장 점검 결과' });
+
+    if (state.checkBusy || !pending || !pending.review) {
+      card.append(
+        h('div', { class: 'check-head' }, h('span', { text: '✏️ 문장 점검 중…' })),
+        h('div', { class: 'check-skel' },
+          h('div', { class: 'sk-line w60' }), h('div', { class: 'sk-line w95' }), h('div', { class: 'sk-line w70' }),
+          h('p', { class: 'sk-note', text: '관사·시제·자연스러운 표현을 살펴보고 있어요…' })
+        )
+      );
+      el.checkSlot.append(card);
+      return;
+    }
+
+    const rv = pending.review;
+    card.append(h('div', { class: 'check-head' },
+      h('span', { text: '✏️ 보내기 전에 문장 점검' }),
+      h('span', { class: 'check-tag' + (rv.demo ? ' demo' : ''), text: rv.demo ? '데모 예시' : 'Gemini 점검' })
+    ));
+
+    const body = h('div', { class: 'check-body' });
+
+    // 1) corrected sentence
+    const row1 = h('div', { class: 'check-row' },
+      h('div', { class: 'check-label', text: '✏️ 수정된 문장' })
+    );
+    const rewriteNode = h('div', { class: 'check-en' });
+    fillTappable(rewriteNode, rv.rewrite || '');
+    row1.append(rewriteNode);
+    if (rv.rewrite_ko) row1.append(h('div', { class: 'check-ko', text: rv.rewrite_ko }));
+    body.append(row1);
+
+    // 2) grammar point (1 line)
+    body.append(h('div', { class: 'check-row' },
+      h('div', { class: 'check-label', text: '💡 문법 포인트' }),
+      h('div', { class: 'check-tip', text: rv.grammar || '' })
+    ));
+
+    // 3) friendliness / chunk tip
+    const row3 = h('div', { class: 'check-row chunk' + (rv.convo_tip ? ' convo' : '') },
+      h('div', { class: 'check-label', text: '🚀 친화력 / Chunk 팁' })
+    );
+    if (rv.convo_tip) row3.append(h('div', { class: 'check-tip', text: rv.convo_tip }));
+    const chunkNode = h('div', { class: 'check-en check-chunk-en', style: rv.convo_tip ? 'margin-top:6px;' : '' });
+    fillTappable(chunkNode, rv.chunk || '');
+    row3.append(chunkNode);
+    if (rv.chunk_ko) row3.append(h('div', { class: 'check-ko', text: rv.chunk_ko }));
+    if (rv.chunk_example) {
+      const ex = h('div', { class: 'check-ex' });
+      ex.append(document.createTextNode('예: '));
+      fillTappableText(ex, rv.chunk_example);
+      row3.append(ex);
+    }
+    body.append(row3);
+
+    const btnCorrected = h('button', { class: 'btn btn-primary', id: 'sendCorrectedBtn', type: 'button', text: '수정본으로 전송' });
+    btnCorrected.addEventListener('click', () => confirmSend(true));
+    const btnOriginal = h('button', { class: 'btn btn-ghost', id: 'sendOriginalBtn', type: 'button', text: '내 원문 그대로 전송' });
+    btnOriginal.addEventListener('click', () => confirmSend(false));
+    const editBtn = h('button', { class: 'check-rerun', id: 'editDraftBtn', type: 'button', text: '← 다시 쓰기' });
+    editBtn.addEventListener('click', cancelCheck);
+
+    card.append(body,
+      h('div', { class: 'check-actions' }, btnCorrected, btnOriginal),
+      h('div', { class: 'check-foot' }, editBtn)
+    );
+    el.checkSlot.append(card);
+  }
+
+  function cancelCheck() {
+    if (state.checkBusy) return;
+    state.pendingCheck = null;
+    renderCheckCard();
+    updateComposer();
+    el.replyInput.focus();
+  }
+
+  async function checkDraft() {
+    if (state.chatBusy || state.generating || state.checkBusy || state.pendingCheck) return;
+    const text = String(el.replyInput.value || '').trim();
+    if (!text) { toast('영어로 1~2줄만 써 봐!'); el.replyInput.focus(); return; }
+    const mission = state.mission;
+    if (!mission) return;
+    hideToast();
+    const apiKey = getKey();
+    state.checkBusy = true;
+    state.pendingCheck = null;
+    renderCheckCard();
+    updateComposer();
+
+    let review = null;
+    if (apiKey) {
+      try {
+        review = await requestCheck(mission, text, apiKey);
+      } catch (err) {
+        review = buildDemoReview(mission, text, err && err.message ? err.message : '알 수 없는 오류');
+      }
+    } else {
+      review = buildDemoReview(mission, text);
+    }
+    if (state.mission !== mission) { state.checkBusy = false; renderCheckCard(); updateComposer(); return; }
+    state.checkBusy = false;
+    state.pendingCheck = { draftText: text, review };
+    renderCheckCard();
+    updateComposer();
+    const card = $('#checkCard');
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function wait(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
+
+  async function confirmSend(useCorrected) {
+    const pending = state.pendingCheck;
+    if (!pending || !pending.review || state.chatBusy) return;
+    const mission = state.mission;
+    if (!mission) return;
+    const review = pending.review;
+    const finalText = ((useCorrected ? String(review.rewrite || '') : pending.draftText) || pending.draftText).trim();
+
+    state.pendingCheck = null;
+    state.checkBusy = false;
+    el.replyInput.value = '';
+    el.replyInput.style.height = 'auto';
+    renderCheckCard();
+    updateComposer();
+
+    const saved = saveChunk({
+      en: review.chunk,
+      ko: review.chunk_ko || '',
+      example: review.chunk_example || '',
+      source: review.demo ? 'mission' : 'ai',
+    });
+    renderVault();
+    renderVaultBadge();
+
+    state.messages.push({ id: uid(), role: 'user', text: finalText, corrected: !!useCorrected, ts: Date.now() });
+    state.chatBusy = true;
+    saveSession();
+    renderThread();
+    updateComposer();
+    scrollToLatest();
+
+    const apiKey = getKey();
+    let replyText = '';
+    let replyMode = 'demo';
+    let note = '';
+    if (apiKey) {
+      try {
+        const res = await requestReply(mission, state.messages, apiKey);
+        replyText = res.reply;
+        replyMode = 'ai';
+      } catch (err) {
+        replyText = demoReplyFor(mission);
+        note = 'AI 답장에 실패해서 기본 답장으로 대신했어. (' + (err && err.message ? err.message : '알 수 없는 오류') + ')';
+      }
+    } else {
+      await wait(420);
+      replyText = demoReplyFor(mission);
+    }
+    if (state.mission !== mission) { state.chatBusy = false; updateComposer(); return; }
+
+    state.messages.push({ id: uid(), role: 'ai', text: replyText, mode: replyMode, note, ts: Date.now() });
+    state.chatBusy = false;
+    saveSession();
+    renderThread();
+    updateComposer();
+    scrollToLatest();
+    if (saved) toast(saved.isNew ? '교정 노트에 저장: ' + truncate(saved.item.en, 26) : '노트에 있는 표현이야: ' + truncate(saved.item.en, 26));
+  }
+
+
+  /* ══ 19. 탭 / 설정 / 내보내기 ══════════════════ */
+  function switchTab(tab) {
+    state.tab = tab;
+    document.body.dataset.tab = tab;
+    el.viewHome.hidden = tab !== 'home';
+    el.viewVault.hidden = tab !== 'vault';
+    $$('.tab', el.tabbar).forEach((b) => b.classList.toggle('is-active', b.dataset.tab === tab));
+    if (tab === 'vault') renderVault();
+    window.scrollTo({ top: 0 });
+  }
+
+  function refreshKeyStatus() {
+    const own = getOwnKey();
+    const es = getESKey();
+    if (own) {
+      el.keyStatus.className = 'key-status ok';
+      el.keyStatus.textContent = '저장된 키: ' + own.slice(0, 6) + '••••' + own.slice(-4) + ' · Gemini ' + GEMINI_MODEL + '로 호출해요.';
+    } else if (es) {
+      el.keyStatus.className = 'key-status ok';
+      el.keyStatus.textContent = 'EnglishStarter에 저장된 키를 함께 쓰는 중이에요. 여기 따로 저장하지 않아도 바로 AI로 동작해요.';
+    } else {
+      el.keyStatus.className = 'key-status demo';
+      el.keyStatus.textContent = '아직 키가 없어요. 데모 모드로 동작해요.';
+    }
+    if (es) {
+      el.esImportBtn.hidden = false;
+      el.esKeyNote.hidden = false;
+      el.esKeyNote.textContent = '이 주소에 EnglishStarter가 저장해 둔 키를 찾았어요 (' + es.slice(0, 6) + '••••' + es.slice(-4) + ').';
+    } else {
+      el.esImportBtn.hidden = true;
+      el.esKeyNote.hidden = true;
+    }
+    el.storageNote.textContent = '이 기기에 저장된 교정 노트 표현 ' + state.vault.length + '개 · JSON으로 백업하거나 다른 폰에서 가져올 수 있어요.';
+  }
+
+  function openSettings() {
+    hideToast();
+    el.apiKeyInput.value = getOwnKey();
+    refreshKeyStatus();
+    el.settingsWrap.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSettings() {
+    el.settingsWrap.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function exportVault() {
+    const payload = {
+      app: 'daily-english-talk',
+      version: 1,
+      exported_at: new Date().toISOString(),
+      count: state.vault.length,
+      items: state.vault,
+    };
+    try {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'daily-english-talk-vault-' + todayKey(new Date()).replace(/-/g, '') + '.json';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 4000);
+      toast('교정 노트를 JSON 파일로 내보냈어요');
+    } catch (err) { toast('내보내지 못했어요.'); }
+  }
+
+  function importVaultFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : []);
+        let added = 0;
+        items.forEach((it) => {
+          if (!it || typeof it.en !== 'string' || !it.en.trim()) return;
+          const res = saveChunk({ en: it.en, ko: it.ko || '', example: it.example || '', source: it.source || 'import' });
+          if (res && res.isNew) added += 1;
+        });
+        renderVault(); renderVaultBadge(); refreshKeyStatus();
+        toast(added ? added + '개 표현을 노트에 가져왔어요' : '새로 가져온 표현이 없어요');
+      } catch (err) { toast('JSON 파일을 읽지 못했어요.'); }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ══ 20. 이벤트 연결 ════════════════════════════ */
+  function bindEvents() {
+    // 탭
+    el.tabbar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab');
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    // 스크롤 가능한 단어 탭 (미션·AI 버블·피드백·노트 공통)
+    document.addEventListener('click', (e) => {
+      const w = e.target.closest && e.target.closest('.w');
+      if (w && !e.defaultPrevented) { e.preventDefault(); openWordFor(w); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('w')) {
+        e.preventDefault();
+        openWordFor(e.target);
+      }
+    });
+
+    // 단어 시트
+    el.wordCloseBtn.addEventListener('click', closeWordSheet);
+    el.sheetBackdrop.addEventListener('click', closeWordSheet);
+    el.wordSpeakBtn.addEventListener('click', () => {
+      if (!state.currentWord) return;
+      const raw = state.currentWord.raw;
+      if (!speak(raw)) toast('이 브라우저에서는 소리 재생을 지원하지 않아요.');
+    });
+
+    // 뽑기 시트
+    el.drawBtn.addEventListener('click', openDrawSheet);
+    el.drawCloseBtn.addEventListener('click', closeDrawSheet);
+    el.drawBackdrop.addEventListener('click', closeDrawSheet);
+
+    // 문장 점검
+    el.checkBtn.addEventListener('click', checkDraft);
+    el.replyInput.addEventListener('input', autoGrow);
+    el.replyInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        checkDraft();
+      }
+    });
+
+    // 설정
+    el.settingsBtn.addEventListener('click', openSettings);
+    el.modeSettingsBtn.addEventListener('click', openSettings);
+    el.settingsClose.addEventListener('click', closeSettings);
+    el.settingsBackdrop.addEventListener('click', closeSettings);
+
+    el.saveKeyBtn.addEventListener('click', () => {
+      const value = el.apiKeyInput.value.trim();
+      if (value && !/^[A-Za-z0-9_.\-]{20,}$/.test(value)) {
+        toast('API 키 형식이 아닌 것 같아요. Google AI Studio에서 복사한 키를 붙여넣어 주세요.', 3400);
+        return;
+      }
+      setOwnKey(value);
+      renderMode(); refreshKeyStatus(); updateComposer();
+      toast(value ? 'API 키를 저장했어요. 이제 AI 답장·교정을 씁니다.' : '키를 지웠어요.');
+    });
+
+    el.testKeyBtn.addEventListener('click', async () => {
+      const value = el.apiKeyInput.value.trim() || getKey();
+      if (!value) { toast('먼저 API 키를 입력해 주세요.'); return; }
+      el.testKeyBtn.disabled = true;
+      el.testKeyBtn.textContent = '확인 중…';
+      try {
+        const res = await fetchWordFromGemini('cozy', 'This cafe looks so cozy on a rainy day.', value);
+        setOwnKey(value);
+        renderMode(); refreshKeyStatus(); updateComposer();
+        el.keyStatus.className = 'key-status ok';
+        el.keyStatus.textContent = '연결 확인됨 · ' + res.model + '가 “cozy”를 “' + truncate(res.entry.ko, 24) + '”로 번역했어요.';
+        toast('AI 연결이 확인되고 키가 저장됐어요.');
+      } catch (err) {
+        el.keyStatus.className = 'key-status demo';
+        el.keyStatus.textContent = '연결 실패: ' + (err && err.message ? err.message : '알 수 없는 오류');
+      } finally {
+        el.testKeyBtn.disabled = false;
+        el.testKeyBtn.textContent = '연결 테스트';
+      }
+    });
+
+    el.clearKeyBtn.addEventListener('click', () => {
+      setOwnKey('');
+      el.apiKeyInput.value = '';
+      renderMode(); refreshKeyStatus(); updateComposer();
+      toast(getESKey() ? '이 앱의 키를 지웠어요. EnglishStarter 키로 계속 동작해요.' : '키를 지웠어요. 데모 모드로 동작해요.');
+    });
+
+    el.esImportBtn.addEventListener('click', () => {
+      const es = getESKey();
+      if (!es) return;
+      setOwnKey(es);
+      el.apiKeyInput.value = es;
+      renderMode(); refreshKeyStatus(); updateComposer();
+      toast('EnglishStarter 키를 이 앱에도 저장했어요.');
+    });
+
+    el.exportBtn.addEventListener('click', exportVault);
+    el.importBtn.addEventListener('click', () => el.importFile.click());
+    el.importFile.addEventListener('change', () => {
+      const file = el.importFile.files && el.importFile.files[0];
+      importVaultFile(file);
+      el.importFile.value = '';
+    });
+
+    // ESC로 열린 레이어 닫기
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!el.settingsWrap.hidden) { closeSettings(); return; }
+      if (!el.wordSheet.hidden) { closeWordSheet(); return; }
+      if (!el.drawSheet.hidden) closeDrawSheet();
+    });
+  }
+
+  /* ══ 21. 초기화 ════════════════════════════════ */
+  function renderAll() {
+    renderTop();
+    renderWeek();
+    renderMode();
+    renderMission();
+    renderThread();
+    renderCheckCard();
+    updateComposer();
+    renderVault();
+    renderVaultBadge();
+    renderDrawOptions();
+  }
+
+  function init() {
+    cacheEls();
+    ensureSeedGlossaries();
+    loadVault();
+    loadDictCache();
+    loadSession();
+    bindEvents();
+    renderAll();
+    document.body.dataset.tab = state.tab;
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 테스트/디버그용 읽기 전용 핸들 (앱 동작에는 영향 없음) */
+  window.__dailyTalkDebug = {
+    SEEDS,
+    COMMON_DICT,
+    TYPE_META,
+    PERSONAS,
+    personaFor,
+    normalizeWord,
+    lookupLocal,
+    trackForDate,
+    todayKey,
+    get state() { return state; },
+  };
+})();
+</script>
+</body>
+</html>

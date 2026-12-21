@@ -1,0 +1,39 @@
+{
+  "name": "1분 영어 톡 · 데일리 영어 스몰토크",
+  "short_name": "1분 영어 톡",
+  "description": "매일 1분, 짧은 영어 글 읽기·1:1 스몰톡·추리 퀴즈를 한 화면에서. 단어를 탭하면 뜻이 바로 뜨고, 보내기 전 문장 점검과 복습 노트가 쌓이는 영어 톡 앱",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
