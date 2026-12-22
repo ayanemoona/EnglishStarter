@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright 테스트가 늘어나도 안 망가지는 3계층 폴더 구조",
-      "hook_ko": "테스트가 50개만 넘어가도 코드가 엉키는 이유를 짚고, 스펙(specs)·화면(pages)·준비(fixtures) 3층으로 역할을 나누는 실전 구조를 쉽게 풀어낸 글이에요.",
+      "title_ko": "Playwright 페이지가 30개로 늘어나도 안 엉키는 폴더 분리법",
+      "hook_ko": "단순 `pages/` 폴더 하나로 버티다 망하는 이유를 짚고, 공통 UI(`components`)·로그인 준비(`fixtures`)·화면 조작(`pages`)을 깔끔하게 나누는 실전 구조를 쉽게 설명해요.",
       "tag": "Playwright",
-      "url": "https://jhonatasmatos.com/posts/15_days_playwright_day_14"
+      "url": "https://bugbug.io/blog/software-testing/playwright-page-object-model/"
     },
     {
-      "title_ko": "개발자 시간을 아끼는 버그 분류(트리아지)와 '버그 아님' 닫는 법",
-      "hook_ko": "무작정 '버그 아님'으로 닫는 대신 어떤 빌드에서 무엇을 확인했는지 근거를 남기는 법과, 네 가지 결정 기준으로 이슈를 깔끔하게 정리하는 실무 노하우예요.",
+      "title_ko": "이거 버그야, 기획(스펙)이야? 올리기 전에 1분 만에 가르는 법",
+      "hook_ko": "개발자랑 '버그 아님'으로 긴 댓글 싸움하기 전에, 진짜 버그·기획 누락·질문 3가지로 나누고 문서 한 줄을 인용해 깔끔하게 보고하는 실무 노하우예요.",
       "tag": "QA실무",
-      "url": "https://mariusene.dev/writing/defect-triage-that-respects-engineering-time"
+      "url": "https://bugit.hashnode.dev/is-it-a-bug-or-is-it-the-spec-settle-it-before-you-file"
     },
     {
-      "title_ko": "백엔드 없이 HTML 파일 하나로 웹앱 여러 개를 GitHub Pages에 올린 후기",
-      "hook_ko": "서버가 없다는 걸 오히려 강점('내 입력이 밖으로 안 나감')으로 내세우며, 혼자 만든 작은 툴들이 실제로 반응 얻기까지 배운 현실 팁을 담았어요.",
+      "title_ko": "주말에 AI로 첫 앱 만들어 7일 써 보니 터진 황당한 버그들",
+      "hook_ko": "코딩을 전혀 모르는 사람이 습관 앱을 만들어 일주일간 직접 폰으로 쓰며, '숫자만 맞는 가짜 버그'를 잡아내고 한 번에 하나씩 고쳐 나간 생생한 후기예요.",
       "tag": "1인부업",
-      "url": "https://dev.to/sangjunparkpsj/a-handful-of-static-tools-zero-backend-what-actually-moved-the-needle-in-two-weeks-of-shipping-2b3f"
+      "url": "https://dev.to/vibecodingguide/i-vibe-coded-my-first-app-in-a-weekend-here-is-what-broke-what-it-cost-and-what-i-would-do-1gke"
     },
     {
-      "title_ko": "영어 스몰토크가 뚝 끊기지 않게 꼬리 질문 던지는 3단계 리듬",
-      "hook_ko": "거창한 화제를 짜내려 하지 말고, 상대 말 속 작은 디테일 하나를 집어 열린 질문을 던진 뒤 내 한 줄 생각을 덧붙이는 쉬운 대화 공식이에요.",
+      "title_ko": "외국어 채팅할 때 쫄지 않고 자연스럽게 이어가는 작은 습관들",
+      "hook_ko": "일상 톡에선 아무도 문법 채점을 안 한다는 사실부터, 짧은 문장으로 먼저 던지고 모르는 단어는 쉬운 말로 돌려 설명하는 꿀팁을 부담 없이 풀어낸 글이에요.",
       "tag": "영어회화",
-      "url": "https://earpiececoach.com/blog/en/small-talk-follow-up-questions/"
+      "url": "https://www.omadle.com/blog/chatting-in-your-second-language"
     },
     {
-      "title_ko": "폴더 하나에 사는 첫 AI 에이전트: Markdown·JSON·스킬 쉽게 이해하기",
-      "hook_ko": "복잡한 코드 없이 언제 Markdown과 JSON을 쓰는지, 반복하는 작업을 스킬로 어떻게 쪼개 두면 AI가 똑똑하게 일하는지 술술 읽히는 입문 글이에요.",
+      "title_ko": "AI 에이전트 스킬(`SKILL.md`) 쉽게 이해하기: 설명 한 줄이 전부인 이유",
+      "hook_ko": "거창한 코드 없이 폴더와 `SKILL.md` 하나만으로 AI에게 반복 작업을 맡기는 원리와, AI가 스킬을 잘 골라 쓰게 만드는 설명문 작성 팁을 쉽게 정리했어요.",
       "tag": "AI구조",
-      "url": "https://triunitystudios.com/blog/your-first-agent/"
+      "url": "https://pickaxe.co/post/what-are-ai-agent-skills"
     }
   ]
 }
