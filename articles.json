@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright 페이지가 30개로 늘어나도 안 엉키는 폴더 분리법",
-      "hook_ko": "단순 `pages/` 폴더 하나로 버티다 망하는 이유를 짚고, 공통 UI(`components`)·로그인 준비(`fixtures`)·화면 조작(`pages`)을 깔끔하게 나누는 실전 구조를 쉽게 설명해요.",
+      "title_ko": "Playwright 테스트가 서로 안 부딪히게 데이터 나누는 법",
+      "hook_ko": "고정 데이터·공통 시드·일회성 데이터 3가지로 경계를 나누고, UI 클릭 대신 API로 빠르게 테스트 데이터를 준비·정리해 깨지지 않게 만드는 핵심 전략이에요.",
       "tag": "Playwright",
-      "url": "https://bugbug.io/blog/software-testing/playwright-page-object-model/"
+      "url": "https://thesdet.com/playwright-test-data-strategies-that-keep-your-suite-stable/"
     },
     {
-      "title_ko": "이거 버그야, 기획(스펙)이야? 올리기 전에 1분 만에 가르는 법",
-      "hook_ko": "개발자랑 '버그 아님'으로 긴 댓글 싸움하기 전에, 진짜 버그·기획 누락·질문 3가지로 나누고 문서 한 줄을 인용해 깔끔하게 보고하는 실무 노하우예요.",
+      "title_ko": "앱 구버전 → 새 버전 덮어쓸 때 꼭 확인해야 할 5가지 저장소",
+      "hook_ko": "삭제 후 재설치는 진짜 업데이트 테스트가 아니에요! 로컬 DB·설정값·로그인 토큰·캐시·서버 상태가 업데이트 뒤에도 안 날아가는지 확인하는 실전 체크리스트예요.",
       "tag": "QA실무",
-      "url": "https://bugit.hashnode.dev/is-it-a-bug-or-is-it-the-spec-settle-it-before-you-file"
+      "url": "https://pie.inc/blog/how-to-test-app-upgrades-data-migration/"
     },
     {
-      "title_ko": "주말에 AI로 첫 앱 만들어 7일 써 보니 터진 황당한 버그들",
-      "hook_ko": "코딩을 전혀 모르는 사람이 습관 앱을 만들어 일주일간 직접 폰으로 쓰며, '숫자만 맞는 가짜 버그'를 잡아내고 한 번에 하나씩 고쳐 나간 생생한 후기예요.",
+      "title_ko": "주말에 HTML 파일 하나로 무료 개발자 툴 31개 만든 후기",
+      "hook_ko": "React도, 백엔드도, 로그인도 없이 `index.html` 파일 하나씩만 뚝딱 올려 유지보수 0·로딩 1초 만에 끝낸 극단적 단순화 설계와 배운 점을 가볍게 풀어냈어요.",
       "tag": "1인부업",
-      "url": "https://dev.to/vibecodingguide/i-vibe-coded-my-first-app-in-a-weekend-here-is-what-broke-what-it-cost-and-what-i-would-do-1gke"
+      "url": "https://dev.to/goosekit/i-built-31-free-developer-tools-in-a-weekend-heres-what-i-learned-1ji8"
     },
     {
-      "title_ko": "외국어 채팅할 때 쫄지 않고 자연스럽게 이어가는 작은 습관들",
-      "hook_ko": "일상 톡에선 아무도 문법 채점을 안 한다는 사실부터, 짧은 문장으로 먼저 던지고 모르는 단어는 쉬운 말로 돌려 설명하는 꿀팁을 부담 없이 풀어낸 글이에요.",
+      "title_ko": "영어 톡·말하기할 때 머릿속 번역기 끄는 6가지 연습",
+      "hook_ko": "단어를 낱개로 외우지 말고 자주 쓰는 짧은 덩어리(chunk)째 꺼내 쓰고, 2초 안에 첫 마디부터 시작해 한국어 번역 단계를 줄여 나가는 현실적인 팁이에요.",
       "tag": "영어회화",
-      "url": "https://www.omadle.com/blog/chatting-in-your-second-language"
+      "url": "https://talkhabit.com/blog/stop-translating-in-your-head"
     },
     {
-      "title_ko": "AI 에이전트 스킬(`SKILL.md`) 쉽게 이해하기: 설명 한 줄이 전부인 이유",
-      "hook_ko": "거창한 코드 없이 폴더와 `SKILL.md` 하나만으로 AI에게 반복 작업을 맡기는 원리와, AI가 스킬을 잘 골라 쓰게 만드는 설명문 작성 팁을 쉽게 정리했어요.",
+      "title_ko": "AI의 자유로운 답변을 깔끔한 JSON 파이프라인으로 바꾸는 법",
+      "hook_ko": "사람에겐 읽기 편하지만 자동화엔 쓸 수 없는 긴 문장 답변을, 예시 1장·JSON 스키마로 일정한 칸에 담아 다음 단계로 바로 넘기는 원리를 쉽게 설명해요.",
       "tag": "AI구조",
-      "url": "https://pickaxe.co/post/what-are-ai-agent-skills"
+      "url": "https://www.softr.io/blog/structured-ai-outputs-workflow"
     }
   ]
 }
