@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright 테스트가 서로 안 부딪히게 데이터 나누는 법",
-      "hook_ko": "고정 데이터·공통 시드·일회성 데이터 3가지로 경계를 나누고, UI 클릭 대신 API로 빠르게 테스트 데이터를 준비·정리해 깨지지 않게 만드는 핵심 전략이에요.",
+      "title_ko": "Playwright 테스트 실패했을 때 스크린샷·트레이스로 단번에 찾는 법",
+      "hook_ko": "실패할 때만 스크린샷·영상·Trace를 남기게 설정해 두고, HTML 리포트에서 클릭 직전과 직후 화면을 되감듯 확인하는 핵심 디버깅 습관을 가볍게 정리했어요.",
       "tag": "Playwright",
-      "url": "https://thesdet.com/playwright-test-data-strategies-that-keep-your-suite-stable/"
+      "url": "https://abygeorgea.com/blog/2024/03/31/debugging-with-confidence-playwright-traces-and-html-reports/"
     },
     {
-      "title_ko": "앱 구버전 → 새 버전 덮어쓸 때 꼭 확인해야 할 5가지 저장소",
-      "hook_ko": "삭제 후 재설치는 진짜 업데이트 테스트가 아니에요! 로컬 DB·설정값·로그인 토큰·캐시·서버 상태가 업데이트 뒤에도 안 날아가는지 확인하는 실전 체크리스트예요.",
+      "title_ko": "iOS·안드로이드 실기기 수동 QA 체크리스트 한 번에 정리",
+      "hook_ko": "설치·업데이트, 전화·알림 끼어들기, 비행기 모드, 권한 거부 후 복구까지 모바일 실기기에서 꼭 짚어야 할 항목을 빌드별 스모크와 배포 전 패스로 나눠 담았어요.",
       "tag": "QA실무",
-      "url": "https://pie.inc/blog/how-to-test-app-upgrades-data-migration/"
+      "url": "https://katalon.com/resources-center/blog/manual-mobile-testing"
     },
     {
-      "title_ko": "주말에 HTML 파일 하나로 무료 개발자 툴 31개 만든 후기",
-      "hook_ko": "React도, 백엔드도, 로그인도 없이 `index.html` 파일 하나씩만 뚝딱 올려 유지보수 0·로딩 1초 만에 끝낸 극단적 단순화 설계와 배운 점을 가볍게 풀어냈어요.",
+      "title_ko": "인스타 격자 분할 무료 툴을 작게 만들어 얻은 6가지 배움",
+      "hook_ko": "로그인도 서버도 없이 브라우저 안에서 번호 붙은 PNG로 바로 뽑아 주는 초소형 툴을 만들며, 진짜 중요한 건 기능 개수가 아니라 순서 헷갈리지 않게 해 주는 UX였다는 후기예요.",
       "tag": "1인부업",
-      "url": "https://dev.to/goosekit/i-built-31-free-developer-tools-in-a-weekend-heres-what-i-learned-1ji8"
+      "url": "https://dev.to/pyony_735894cf67619c3c1eb/launching-a-tiny-free-tool-lessons-from-building-instagram-grid-maker-2gdg"
     },
     {
-      "title_ko": "영어 톡·말하기할 때 머릿속 번역기 끄는 6가지 연습",
-      "hook_ko": "단어를 낱개로 외우지 말고 자주 쓰는 짧은 덩어리(chunk)째 꺼내 쓰고, 2초 안에 첫 마디부터 시작해 한국어 번역 단계를 줄여 나가는 현실적인 팁이에요.",
+      "title_ko": "원어민처럼 자연스럽게 영어 톡 보내는 7가지 쉬운 팁",
+      "hook_ko": "문법책 내려놓고 짧은 줄임말·이모지 쓰기, 상대 톤 따라가기, 한국어 직역 멈추기, 오타 신경 쓰지 않기 등 당장 헬로우톡·스몰톡에 써먹기 좋은 팁이에요.",
       "tag": "영어회화",
-      "url": "https://talkhabit.com/blog/stop-translating-in-your-head"
+      "url": "https://blog.textranch.com/7-easy-tips-to-help-you-write-natural-sounding-text-messages-in-english/"
     },
     {
-      "title_ko": "AI의 자유로운 답변을 깔끔한 JSON 파이프라인으로 바꾸는 법",
-      "hook_ko": "사람에겐 읽기 편하지만 자동화엔 쓸 수 없는 긴 문장 답변을, 예시 1장·JSON 스키마로 일정한 칸에 담아 다음 단계로 바로 넘기는 원리를 쉽게 설명해요.",
+      "title_ko": "AI 작업을 4단계로 쪼개 JSON으로 이어 붙이는 파이프라인 원리",
+      "hook_ko": "한 번에 다 시키지 않고 추출·정리(파이썬)·초안·검토 4단계로 나누고, 단계 사이엔 긴 문장 대신 JSON만 넘겨 실수를 바로 잡아내는 구조를 쉽게 설명해요.",
       "tag": "AI구조",
-      "url": "https://www.softr.io/blog/structured-ai-outputs-workflow"
+      "url": "https://python-ai-tools.com/python-ai-fundamentals-for-non-developers/prompt-engineering-basics/chain-prompts-together-in-python/"
     }
   ]
 }
