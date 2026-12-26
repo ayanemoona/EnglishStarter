@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright에서 덜 깨지는 로케이터 고르는 법 (getByRole부터 filter까지)",
-      "hook_ko": "CSS나 nth() 대신 getByRole로 버튼을 찾고, exact: true와 filter()로 중복 오류를 깔끔하게 피하는 실전 예제를 쉽게 정리했어요.",
+      "title_ko": "Playwright에서 실패해도 끝까지 확인하는 expect.soft() 활용법",
+      "hook_ko": "첫 번째 오류에서 바로 멈추는 기본 단정 대신, 한 번 실행으로 깨진 UI 항목을 몽땅 모아 보는 soft assertion의 원리와 쓰임새를 쉽게 정리했어요.",
       "tag": "Playwright",
-      "url": "https://playwright-playground.com/guides/playwright-locators"
+      "url": "https://faruk-hasan.com/blog_post/playwright_soft_assertion.html"
     },
     {
-      "title_ko": "탐색적 테스트 노트를 부담 없이 가볍게 남기고 버그 리포트로 옮기는 법",
-      "hook_ko": "모든 클릭을 적지 않고 의미 있는 흐름·데이터·예상과 실제 차이만 짧게 기록해서 재현 가능한 이슈와 회귀 케이스로 연결하는 방법이에요.",
+      "title_ko": "리테스트 vs 회귀 테스트, 버그 고친 뒤 뭘 먼저 돌려야 할까?",
+      "hook_ko": "수정된 버그 재확인(리테스트) → 바뀐 코드 주변 점검 → 핵심 플로우 회귀 테스트의 3단계 순서를 한눈에 보이는 표로 깔끔하게 비교했어요.",
       "tag": "QA실무",
-      "url": "https://bughuntersclub.com/what-is-exploratory-testing/"
+      "url": "https://qa.tech/blog/retesting-vs-regression-testing"
     },
     {
-      "title_ko": "프레임워크 없이 작은 브라우저 툴을 만들어 실제 사용자에게 배운 것",
-      "hook_ko": "코드는 며칠이면 끝나고 진짜 일은 정확한 데이터와 한 손 모바일 화면이었다는 솔직한 후기라, 초소형 1인 툴 만들 때 방향 잡기 좋아요.",
+      "title_ko": "무료 단일 웹 툴 14개를 운영하며 배운 현실적인 7가지",
+      "hook_ko": "코드 짜기는 30%, 나머지 70%는 사람들이 찾게 만드는 SEO와 유지보수였다는 솔직한 회고라 1인 미니 툴 방향 잡기 좋아요.",
       "tag": "1인부업",
-      "url": "https://dev.to/saeedahmad/what-i-learned-building-a-small-browser-tool-for-real-users-2nc5"
+      "url": "https://dev.to/fivebot2006/i-built-14-free-web-tools-heres-what-i-learned-55kl"
     },
     {
-      "title_ko": "교과서랑 다른 진짜 영어 스몰톡 리액션 표현들",
-      "hook_ko": "'Any good?', 'Tell me about it', 'Could be worse'처럼 짧고 살짝 반어적인데 막상 알아두면 대화가 끊기지 않고 쭉 이어지는 표현들이에요.",
-      "tag": "영어회화",
-      "url": "https://www.ford-learning.co.uk/post/english-small-talk-mastering-essential-phrases-for-life"
+      "title_ko": "말하듯 자연스럽게 글 쓰는 법 (Paul Graham · Write Like You Talk)",
+      "hook_ko": "어제 X 추천 글에서 고른 짧고 유명한 에세이예요. 굳이 어려운 문장 쓰지 않고 친구에게 말하듯 또박또박 쓰는 감각을 배우기 좋아요.",
+      "tag": "영어표현",
+      "url": "https://paulgraham.com/talk.html"
     },
     {
-      "title_ko": "AI가 그럴듯하게 지어내지 못하게 막는 4가지 프롬프트 규칙",
-      "hook_ko": "원문 붙여 넣기, 그 안에서만 답하기, 근거 문장 그대로 인용하기, 없으면 '문서에 없음'이라고 답하게 정해 두는 간단한 안전장치예요.",
+      "title_ko": "복붙 지옥에서 벗어나는 JSON 프롬프트 템플릿 구조",
+      "hook_ko": "안 바뀌는 지시문과 매번 바뀌는 입력 데이터를 따로 분리하고, 버전 번호까지 붙여서 프롬프트가 망가지지 않게 관리하는 실전 팁이에요.",
       "tag": "AI구조",
-      "url": "https://aiprompts.si/learn/prevent-ai-hallucinations/"
+      "url": "https://json-parser.net/blog/json-prompt-templates/"
     }
   ]
 }
