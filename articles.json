@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright에서 실패해도 끝까지 확인하는 expect.soft() 활용법",
-      "hook_ko": "첫 번째 오류에서 바로 멈추는 기본 단정 대신, 한 번 실행으로 깨진 UI 항목을 몽땅 모아 보는 soft assertion의 원리와 쓰임새를 쉽게 정리했어요.",
+      "title_ko": "Playwright로 깨진 레이아웃까지 잡는 스크린샷 비교 테스트",
+      "hook_ko": "기능 테스트가 통과해도 버튼이 화면 밖으로 밀린 버그는 못 잡아요. toHaveScreenshot()과 동적 요소 가리기(mask) 원리를 30초 컷으로 정리했어요.",
       "tag": "Playwright",
-      "url": "https://faruk-hasan.com/blog_post/playwright_soft_assertion.html"
+      "url": "https://montelli.dev/en/blog/verificare/testing/06-visual-regression/"
     },
     {
-      "title_ko": "리테스트 vs 회귀 테스트, 버그 고친 뒤 뭘 먼저 돌려야 할까?",
-      "hook_ko": "수정된 버그 재확인(리테스트) → 바뀐 코드 주변 점검 → 핵심 플로우 회귀 테스트의 3단계 순서를 한눈에 보이는 표로 깔끔하게 비교했어요.",
+      "title_ko": "스모크 테스트 vs 새니티 테스트, 헷갈리는 차이 한 방에 정리",
+      "hook_ko": "'이 빌드 테스트할 만한가?(넓고 얕게)'와 '방금 고친 버그 진짜 됐나?(좁고 깊게)'를 실제 쇼핑몰·배관공 비유로 쉽게 구분했어요.",
       "tag": "QA실무",
-      "url": "https://qa.tech/blog/retesting-vs-regression-testing"
+      "url": "https://quashbugs.com/blog/smoke-testing-vs-sanity-testing-the-definitive-difference-examples-and-when-to-use-each"
     },
     {
-      "title_ko": "무료 단일 웹 툴 14개를 운영하며 배운 현실적인 7가지",
-      "hook_ko": "코드 짜기는 30%, 나머지 70%는 사람들이 찾게 만드는 SEO와 유지보수였다는 솔직한 회고라 1인 미니 툴 방향 잡기 좋아요.",
+      "title_ko": "백엔드 없이 HTML 단일 파일로 무료 툴 16개 만든 후기",
+      "hook_ko": "GitHub Pages + localStorage만으로 서버비 0원에 굴리고, 각 툴 하단 링크로 서로 유입을 만든 현실 팁이 EnglishStarter랑 딱 맞아요.",
       "tag": "1인부업",
-      "url": "https://dev.to/fivebot2006/i-built-14-free-web-tools-heres-what-i-learned-55kl"
+      "url": "https://dev.to/mackmoneymaker/i-built-16-free-dev-tools-in-a-week-heres-what-i-learned-37bd"
     },
     {
-      "title_ko": "말하듯 자연스럽게 글 쓰는 법 (Paul Graham · Write Like You Talk)",
-      "hook_ko": "어제 X 추천 글에서 고른 짧고 유명한 에세이예요. 굳이 어려운 문장 쓰지 않고 친구에게 말하듯 또박또박 쓰는 감각을 배우기 좋아요.",
-      "tag": "영어표현",
-      "url": "https://paulgraham.com/talk.html"
+      "title_ko": "교과서 영어 빼고 친구한테 자연스럽게 영어 톡 보내는 법",
+      "hook_ko": "완벽한 문법보다 짧은 반응, 이모지 1~2개, 오타 나도 웃고 넘기는 감각을 알려줘서 영어 톡 거부감 줄이기 딱 좋아요.",
+      "tag": "영어회화",
+      "url": "https://www.insyncenglish.com/blog/how-to-text-your-friends-in-english"
     },
     {
-      "title_ko": "복붙 지옥에서 벗어나는 JSON 프롬프트 템플릿 구조",
-      "hook_ko": "안 바뀌는 지시문과 매번 바뀌는 입력 데이터를 따로 분리하고, 버전 번호까지 붙여서 프롬프트가 망가지지 않게 관리하는 실전 팁이에요.",
+      "title_ko": "프롬프트 모으기보다 '반복 흐름'을 저장하는 AI 워크플로 기초",
+      "hook_ko": "거창한 자동화 툴 없이도 입력 → 지시 → 사람 확인 체크포인트만 정리해 두면 매번 처음부터 다시 시키지 않게 되는 구조를 쉽게 풀었어요.",
       "tag": "AI구조",
-      "url": "https://json-parser.net/blog/json-prompt-templates/"
+      "url": "https://getprompting.com/build-your-first-ai-workflow/"
     }
   ]
 }
