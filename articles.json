@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright로 깨진 레이아웃까지 잡는 스크린샷 비교 테스트",
-      "hook_ko": "기능 테스트가 통과해도 버튼이 화면 밖으로 밀린 버그는 못 잡아요. toHaveScreenshot()과 동적 요소 가리기(mask) 원리를 30초 컷으로 정리했어요.",
+      "title_ko": "Playwright가 들쭉날쭉(Flaky) 실패할 때 원인과 재시도(retries) 기준",
+      "hook_ko": "로컬에선 되고 CI에서만 깨지는 이유 7가지를 표로 정리하고, waitForTimeout 대신 쓸 waitForResponse 패턴과 재시도 2회 상한선을 쉽게 풀었어요.",
       "tag": "Playwright",
-      "url": "https://montelli.dev/en/blog/verificare/testing/06-visual-regression/"
+      "url": "https://qaskills.sh/blog/playwright-retries-flaky-test-handling-guide"
     },
     {
-      "title_ko": "스모크 테스트 vs 새니티 테스트, 헷갈리는 차이 한 방에 정리",
-      "hook_ko": "'이 빌드 테스트할 만한가?(넓고 얕게)'와 '방금 고친 버그 진짜 됐나?(좁고 깊게)'를 실제 쇼핑몰·배관공 비유로 쉽게 구분했어요.",
+      "title_ko": "버그 심각도(Severity) vs 우선순위(Priority) 4사분면으로 끝내기",
+      "hook_ko": "'기술적으로 크게 망가진 버그'가 왜 나중에 고쳐지고, '홈페이지 로고 오타'가 먼저 고쳐지는지 실제 4가지 사례로 한눈에 이해돼요.",
       "tag": "QA실무",
-      "url": "https://quashbugs.com/blog/smoke-testing-vs-sanity-testing-the-definitive-difference-examples-and-when-to-use-each"
+      "url": "https://app.thetestingacademy.com/blog/severity-vs-priority"
     },
     {
-      "title_ko": "백엔드 없이 HTML 단일 파일로 무료 툴 16개 만든 후기",
-      "hook_ko": "GitHub Pages + localStorage만으로 서버비 0원에 굴리고, 각 툴 하단 링크로 서로 유입을 만든 현실 팁이 EnglishStarter랑 딱 맞아요.",
+      "title_ko": "서버·프레임워크 없이 HTML 단일 파일로 무료 툴 13개 만든 주말 후기",
+      "hook_ko": "폴더 하나에 index.html 하나만 두고 GitHub Pages로 굴리는 초단순 구조라 유지보수가 0인 점이 개인 툴 만들 때 딱 참고하기 좋아요.",
       "tag": "1인부업",
-      "url": "https://dev.to/mackmoneymaker/i-built-16-free-dev-tools-in-a-week-heres-what-i-learned-37bd"
+      "url": "https://dev.to/docat0209/i-built-13-free-browser-tools-in-a-weekend-heres-what-i-learned-4o1n"
     },
     {
-      "title_ko": "교과서 영어 빼고 친구한테 자연스럽게 영어 톡 보내는 법",
-      "hook_ko": "완벽한 문법보다 짧은 반응, 이모지 1~2개, 오타 나도 웃고 넘기는 감각을 알려줘서 영어 톡 거부감 줄이기 딱 좋아요.",
+      "title_ko": "영어 톡 할 때만 '다른 사람'처럼 딱딱해지는 이유와 3가지 팁",
+      "hook_ko": "축약형(I'm, don't) 쓰기, 짧은 문장 조각으로 보내기, 소리 내어 읽어 보고 이메일 같으면 줄이기만 해도 훨씬 자연스러워진대요.",
       "tag": "영어회화",
-      "url": "https://www.insyncenglish.com/blog/how-to-text-your-friends-in-english"
+      "url": "https://vervo.app/blog/texting-in-second-language"
     },
     {
-      "title_ko": "프롬프트 모으기보다 '반복 흐름'을 저장하는 AI 워크플로 기초",
-      "hook_ko": "거창한 자동화 툴 없이도 입력 → 지시 → 사람 확인 체크포인트만 정리해 두면 매번 처음부터 다시 시키지 않게 되는 구조를 쉽게 풀었어요.",
+      "title_ko": "피그마 디자인 토큰과 JSON 내보내기·가져오기 실전 가이드",
+      "hook_ko": "어제 잡으신 무무 피그마 틀처럼 색·여백을 이름(토큰)으로 묶고 JSON으로 주고받는 원리를 피그마 공식 문서에서 쉽게 정리했어요.",
       "tag": "AI구조",
-      "url": "https://getprompting.com/build-your-first-ai-workflow/"
+      "url": "https://www.figma.com/resource-library/how-to-use-design-tokens-in-figma/"
     }
   ]
 }
