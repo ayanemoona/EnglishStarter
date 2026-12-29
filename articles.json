@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "Playwright가 들쭉날쭉(Flaky) 실패할 때 원인과 재시도(retries) 기준",
-      "hook_ko": "로컬에선 되고 CI에서만 깨지는 이유 7가지를 표로 정리하고, waitForTimeout 대신 쓸 waitForResponse 패턴과 재시도 2회 상한선을 쉽게 풀었어요.",
-      "tag": "Playwright",
-      "url": "https://qaskills.sh/blog/playwright-retries-flaky-test-handling-guide"
+      "title_ko": "필름 빛 번짐(할레이션)을 브라우저 툴 하나로 직접 구현한 원리",
+      "hook_ko": "어제 @oownlz에서 좋다고 꼽으신 빛 번짐(할레이션)이 밝은 부분만 뽑아 블러·색감·그레인을 얹는 4단계로 어떻게 만들어지는지 쉽게 풀었어요.",
+      "tag": "디자인·기술",
+      "url": "https://xere.my/journal/halation-lab-how-i-created-an-experimental-tool-to-simulate-film-halation/"
     },
     {
-      "title_ko": "버그 심각도(Severity) vs 우선순위(Priority) 4사분면으로 끝내기",
-      "hook_ko": "'기술적으로 크게 망가진 버그'가 왜 나중에 고쳐지고, '홈페이지 로고 오타'가 먼저 고쳐지는지 실제 4가지 사례로 한눈에 이해돼요.",
+      "title_ko": "60-30-10 색 배분과 역할 나누기로 촌스럽지 않게 배색하는 법",
+      "hook_ko": "어제 크림·모스 그린(K-28)·검정 잉크선으로 색을 잠그셨던 흐름에 맞춰, 각 색에 역할을 주고 작은 화면 대비를 확인하는 기준을 정리했어요.",
+      "tag": "디자인·색감",
+      "url": "https://thefutur.com/content/how-to-apply-a-color-palette-to-your-design"
+    },
+    {
+      "title_ko": "첫 피그마 로컬 플러그인을 code.js·ui.html로 쉽게 띄우는 법",
+      "hook_ko": "MCP 월 20회 제한을 피해 0원·무제한 로컬 플러그인으로 가실 때, 폴더 안 3개 파일(manifest.json·code.js·ui.html)이 어떻게 돌아가는지 감이 딱 잡혀요.",
+      "tag": "피그마·자동화",
+      "url": "https://alcohollick.com/writing/2020-02-10-figma-plugin-tutorial-1-6"
+    },
+    {
+      "title_ko": "AI가 뽑아 준 테스트케이스(TC)에서 빈틈과 가짜 통과 걸러내는 5단계",
+      "hook_ko": "요즘 회사에서 AI TC 검토하실 때 바로 쓸 수 있도록, 요구사항 먼저 읽기→누락 찾기→'진짜 망가져도 잡나?' 확인하는 실전 체크리스트예요.",
       "tag": "QA실무",
-      "url": "https://app.thetestingacademy.com/blog/severity-vs-priority"
+      "url": "https://katalon.com/resources-center/blog/reviewing-ai-generated-test-cases"
     },
     {
-      "title_ko": "서버·프레임워크 없이 HTML 단일 파일로 무료 툴 13개 만든 주말 후기",
-      "hook_ko": "폴더 하나에 index.html 하나만 두고 GitHub Pages로 굴리는 초단순 구조라 유지보수가 0인 점이 개인 툴 만들 때 딱 참고하기 좋아요.",
-      "tag": "1인부업",
-      "url": "https://dev.to/docat0209/i-built-13-free-browser-tools-in-a-weekend-heres-what-i-learned-4o1n"
-    },
-    {
-      "title_ko": "영어 톡 할 때만 '다른 사람'처럼 딱딱해지는 이유와 3가지 팁",
-      "hook_ko": "축약형(I'm, don't) 쓰기, 짧은 문장 조각으로 보내기, 소리 내어 읽어 보고 이메일 같으면 줄이기만 해도 훨씬 자연스러워진대요.",
-      "tag": "영어회화",
-      "url": "https://vervo.app/blog/texting-in-second-language"
-    },
-    {
-      "title_ko": "피그마 디자인 토큰과 JSON 내보내기·가져오기 실전 가이드",
-      "hook_ko": "어제 잡으신 무무 피그마 틀처럼 색·여백을 이름(토큰)으로 묶고 JSON으로 주고받는 원리를 피그마 공식 문서에서 쉽게 정리했어요.",
-      "tag": "AI구조",
-      "url": "https://www.figma.com/resource-library/how-to-use-design-tokens-in-figma/"
+      "title_ko": "계속 준비만 하고 조급해질 때 머릿속 루프를 60초 만에 끊는 법",
+      "hook_ko": "어제 '항상 조급해'라고 하신 마음과 이어지는 글이에요. 거창한 계획 대신 감정에 이름을 붙이고 1분짜리 첫 동작 하나만 바로 움직이는 법을 다뤄요.",
+      "tag": "실행·마음",
+      "url": "https://pattern-coach.com/blog/get-out-of-my-head-and-just-start"
     }
   ]
 }
