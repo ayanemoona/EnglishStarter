@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "필름 빛 번짐(할레이션)을 브라우저 툴 하나로 직접 구현한 원리",
-      "hook_ko": "어제 @oownlz에서 좋다고 꼽으신 빛 번짐(할레이션)이 밝은 부분만 뽑아 블러·색감·그레인을 얹는 4단계로 어떻게 만들어지는지 쉽게 풀었어요.",
-      "tag": "디자인·기술",
-      "url": "https://xere.my/journal/halation-lab-how-i-created-an-experimental-tool-to-simulate-film-halation/"
+      "title_ko": "QA 경험 그대로 들고 UX 디자이너로 넘어갈 때 먹히는 강점",
+      "hook_ko": "어제 'QA가 노가다 같다, 다른 직업은?' 고민하셨죠. 버튼만 누르던 눈이 어떻게 사용자 불편을 찾는 UX 무기가 되는지 쉽게 정리했어요.",
+      "tag": "커리어·UX",
+      "url": "https://www.techtarget.com/news/How-to-become-a-UX-designer-with-your-QA-background/865623/"
     },
     {
-      "title_ko": "60-30-10 색 배분과 역할 나누기로 촌스럽지 않게 배색하는 법",
-      "hook_ko": "어제 크림·모스 그린(K-28)·검정 잉크선으로 색을 잠그셨던 흐름에 맞춰, 각 색에 역할을 주고 작은 화면 대비를 확인하는 기준을 정리했어요.",
-      "tag": "디자인·색감",
-      "url": "https://thefutur.com/content/how-to-apply-a-color-palette-to-your-design"
+      "title_ko": "디자인 엔지니어는 무슨 일을 하고, 포트폴리오엔 뭘 넣어야 할까?",
+      "hook_ko": "어제 보신 AI+디자인 글과 이어지는 실전 가이드예요. 정적인 화면 캡처 대신 직접 움직이는 작은 작업물 하나로 증명하는 법을 알려 줘요.",
+      "tag": "디자인·포트폴리오",
+      "url": "https://thecrit.co/resources/what-is-a-design-engineer"
     },
     {
-      "title_ko": "첫 피그마 로컬 플러그인을 code.js·ui.html로 쉽게 띄우는 법",
-      "hook_ko": "MCP 월 20회 제한을 피해 0원·무제한 로컬 플러그인으로 가실 때, 폴더 안 3개 파일(manifest.json·code.js·ui.html)이 어떻게 돌아가는지 감이 딱 잡혀요.",
-      "tag": "피그마·자동화",
-      "url": "https://alcohollick.com/writing/2020-02-10-figma-plugin-tutorial-1-6"
+      "title_ko": "채용 담당자가 알려 주는 로컬라이제이션 QA(LQA) 시작 팁",
+      "hook_ko": "싱가포르·일본어(N2)+영어 조합을 살릴 때 궁금하실 LQA 직무예요. 단순 번역이 아니라 문화적 뉘앙스와 사용자 경험을 챙기는 일을 짧게 풀었어요.",
+      "tag": "해외·언어QA",
+      "url": "https://www.keywordsstudios.com/en/about-us/news-events/news/tips-on-a-career-in-localization-qa/"
     },
     {
-      "title_ko": "AI가 뽑아 준 테스트케이스(TC)에서 빈틈과 가짜 통과 걸러내는 5단계",
-      "hook_ko": "요즘 회사에서 AI TC 검토하실 때 바로 쓸 수 있도록, 요구사항 먼저 읽기→누락 찾기→'진짜 망가져도 잡나?' 확인하는 실전 체크리스트예요.",
-      "tag": "QA실무",
-      "url": "https://katalon.com/resources-center/blog/reviewing-ai-generated-test-cases"
+      "title_ko": "종이·박스·아크릴로 LED 빛을 부드럽게 번지게 만드는 13가지 아이디어",
+      "hook_ko": "어제 할레이션을 '나중에 하드웨어랑 엮어 보고 싶다'고 하셔서 골랐어요. 거창한 장비 없이 프린터 용지·그림자 액자로 빛을 퍼뜨리는 실전 팁이에요.",
+      "tag": "하드웨어·빛",
+      "url": "https://beckystern.com/2018/07/21/13-ideas-led-diffusion/"
     },
     {
-      "title_ko": "계속 준비만 하고 조급해질 때 머릿속 루프를 60초 만에 끊는 법",
-      "hook_ko": "어제 '항상 조급해'라고 하신 마음과 이어지는 글이에요. 거창한 계획 대신 감정에 이름을 붙이고 1분짜리 첫 동작 하나만 바로 움직이는 법을 다뤄요.",
-      "tag": "실행·마음",
-      "url": "https://pattern-coach.com/blog/get-out-of-my-head-and-just-start"
+      "title_ko": "감정적인 형용사만 빼도 보이는 편향 없는 뉴스 읽기 3단계",
+      "hook_ko": "어제 점심에 양쪽 말 다 듣고 내 생각 만들고 싶다고 하셨죠. '충격·격노' 같은 단어를 중립 표현으로 바꾸고 3곳 기사를 나란히 보는 법이에요.",
+      "tag": "생각·미디어",
+      "url": "https://getripplenews.com/blog/how-to-read-news-without-bias"
     }
   ]
 }
