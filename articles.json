@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "QA 경험 그대로 들고 UX 디자이너로 넘어갈 때 먹히는 강점",
-      "hook_ko": "어제 'QA가 노가다 같다, 다른 직업은?' 고민하셨죠. 버튼만 누르던 눈이 어떻게 사용자 불편을 찾는 UX 무기가 되는지 쉽게 정리했어요.",
-      "tag": "커리어·UX",
-      "url": "https://www.techtarget.com/news/How-to-become-a-UX-designer-with-your-QA-background/865623/"
+      "title_ko": "만화 말풍선은 어떻게 '시간'과 '호흡'을 조절할까?",
+      "hook_ko": "어젯밤 무무 말풍선을 4종으로 변주하고 쪼갤지 고민하셨죠. 말풍선을 둘로 나누면 속도가 느려지고 여운이 살아나는 원리를 그림 예시처럼 쉽게 풀었어요.",
+      "tag": "만화·말풍선",
+      "url": "https://benargon.com/speech-bubbles-in-comics/"
     },
     {
-      "title_ko": "디자인 엔지니어는 무슨 일을 하고, 포트폴리오엔 뭘 넣어야 할까?",
-      "hook_ko": "어제 보신 AI+디자인 글과 이어지는 실전 가이드예요. 정적인 화면 캡처 대신 직접 움직이는 작은 작업물 하나로 증명하는 법을 알려 줘요.",
-      "tag": "디자인·포트폴리오",
-      "url": "https://thecrit.co/resources/what-is-a-design-engineer"
+      "title_ko": "피그마 Auto Layout: Hug · Fill · Fixed 언제 뭘 쓸까?",
+      "hook_ko": "어젯밤 피그마 말풍선 크기 자동 맞춤(Hug contents) 얘기하셨잖아요. 태그·배지·박스가 글자 길이에 따라 깨지지 않게 잡는 법을 짧게 정리한 실전 글이에요.",
+      "tag": "피그마·레이아웃",
+      "url": "https://wpdean.com/how-to-use-auto-layout-in-figma/"
     },
     {
-      "title_ko": "채용 담당자가 알려 주는 로컬라이제이션 QA(LQA) 시작 팁",
-      "hook_ko": "싱가포르·일본어(N2)+영어 조합을 살릴 때 궁금하실 LQA 직무예요. 단순 번역이 아니라 문화적 뉘앙스와 사용자 경험을 챙기는 일을 짧게 풀었어요.",
-      "tag": "해외·언어QA",
-      "url": "https://www.keywordsstudios.com/en/about-us/news-events/news/tips-on-a-career-in-localization-qa/"
+      "title_ko": "신입이 원격 IT 일을 잡을 때 실제로 통하는 8주 증거 만들기",
+      "hook_ko": "어제 정리하신 최우선 목표('한국 기반 원격+자율성')와 바로 이어지는 글이에요. 경력 대신 작은 배포물·글쓰기로 '혼자서도 일하는 사람'임을 증명하는 순서를 담았어요.",
+      "tag": "커리어·원격",
+      "url": "https://careerhawk.info/blog/remote-developer-job-with-no-experience"
     },
     {
-      "title_ko": "종이·박스·아크릴로 LED 빛을 부드럽게 번지게 만드는 13가지 아이디어",
-      "hook_ko": "어제 할레이션을 '나중에 하드웨어랑 엮어 보고 싶다'고 하셔서 골랐어요. 거창한 장비 없이 프린터 용지·그림자 액자로 빛을 퍼뜨리는 실전 팁이에요.",
-      "tag": "하드웨어·빛",
-      "url": "https://beckystern.com/2018/07/21/13-ideas-led-diffusion/"
+      "title_ko": "처음 투자한다면 딱 이 순서대로: 비상금 → 절세계좌 → 자동이체",
+      "hook_ko": "어젯밤 신한 중개형 서민형 ISA 보유 확인하셨죠! 개별 종목 찍기 전에 절세 계좌·저비용 인덱스 ETF·월급날 자동이체로 굴리는 제일 쉬운 시작법이에요.",
+      "tag": "돈·첫투자",
+      "url": "https://wealthinplainenglish.com/answers/new-to-investing-where-to-start/"
     },
     {
-      "title_ko": "감정적인 형용사만 빼도 보이는 편향 없는 뉴스 읽기 3단계",
-      "hook_ko": "어제 점심에 양쪽 말 다 듣고 내 생각 만들고 싶다고 하셨죠. '충격·격노' 같은 단어를 중립 표현으로 바꾸고 3곳 기사를 나란히 보는 법이에요.",
-      "tag": "생각·미디어",
-      "url": "https://getripplenews.com/blog/how-to-read-news-without-bias"
+      "title_ko": "퇴사 전에 2~4주 미니 프로젝트로 다음 직무 검증하는 법",
+      "hook_ko": "이번 주말 고르실 A/B/C 4주 미니 실험 설계에 그대로 쓰기 좋아요. 가설 1줄·주 2~5시간 제한·그만두는 기준(Stop rule)까지 똑 떨어지게 알려 줘요.",
+      "tag": "진로·실험",
+      "url": "https://careerory.com/how-to-test-a-career-before-you-quit/"
     }
   ]
 }
