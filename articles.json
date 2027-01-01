@@ -1,36 +1,36 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "title": "오늘의 추천 아티클 5선",
   "items": [
     {
-      "title_ko": "만화 말풍선은 어떻게 '시간'과 '호흡'을 조절할까?",
-      "hook_ko": "어젯밤 무무 말풍선을 4종으로 변주하고 쪼갤지 고민하셨죠. 말풍선을 둘로 나누면 속도가 느려지고 여운이 살아나는 원리를 그림 예시처럼 쉽게 풀었어요.",
-      "tag": "만화·말풍선",
-      "url": "https://benargon.com/speech-bubbles-in-comics/"
+      "title_ko": "어그로·과장 없이 시선 끄는 첫 줄 후킹 쓰는 법",
+      "hook_ko": "어제 매력적인 글쓰기·후킹 늘리고 싶다고 하셨죠. 낚시성 문장 대신 '진짜 어긋남'과 구체 디테일 하나로 끝까지 읽히게 여는 기본기예요.",
+      "tag": "글쓰기·후킹",
+      "url": "https://home.social/articles/how-to-write-strong-hooks-without-using-clickbait"
     },
     {
-      "title_ko": "피그마 Auto Layout: Hug · Fill · Fixed 언제 뭘 쓸까?",
-      "hook_ko": "어젯밤 피그마 말풍선 크기 자동 맞춤(Hug contents) 얘기하셨잖아요. 태그·배지·박스가 글자 길이에 따라 깨지지 않게 잡는 법을 짧게 정리한 실전 글이에요.",
-      "tag": "피그마·레이아웃",
-      "url": "https://wpdean.com/how-to-use-auto-layout-in-figma/"
+      "title_ko": "인스타 일상 만화·캐러셀, 스와이프와 공유 부르는 장 구성",
+      "hook_ko": "무무의 작은 도전을 100명 경험 목표로 굴리기 시작한 타이밍에 딱이에요. 4:5 슬라이드별 역할, 첫 장 훅, 친구한테 보내고 싶은 마무리 컷 설계를 쉽게 풀었어요.",
+      "tag": "인스타·만화",
+      "url": "https://dotshin.com/blog/how-to-make-a-comic-for-instagram"
     },
     {
-      "title_ko": "신입이 원격 IT 일을 잡을 때 실제로 통하는 8주 증거 만들기",
-      "hook_ko": "어제 정리하신 최우선 목표('한국 기반 원격+자율성')와 바로 이어지는 글이에요. 경력 대신 작은 배포물·글쓰기로 '혼자서도 일하는 사람'임을 증명하는 순서를 담았어요.",
-      "tag": "커리어·원격",
-      "url": "https://careerhawk.info/blog/remote-developer-job-with-no-experience"
+      "title_ko": "본문이 카드에 다 있을 때, 인스타 캡션 짧게 쓰는 법",
+      "hook_ko": "어젯밤 '맨날 캡션 뭐 적어야 함?' 고민하신 거 바로 해결해 줘요. 카드 내용 또 적지 말고 앞 125자에서 더하기·질문 하나로 끝내는 깔끔한 틀이에요.",
+      "tag": "인스타·캡션",
+      "url": "https://swipeswipe.app/en/blog/instagram-carousel-caption"
     },
     {
-      "title_ko": "처음 투자한다면 딱 이 순서대로: 비상금 → 절세계좌 → 자동이체",
-      "hook_ko": "어젯밤 신한 중개형 서민형 ISA 보유 확인하셨죠! 개별 종목 찍기 전에 절세 계좌·저비용 인덱스 ETF·월급날 자동이체로 굴리는 제일 쉬운 시작법이에요.",
-      "tag": "돈·첫투자",
-      "url": "https://wealthinplainenglish.com/answers/new-to-investing-where-to-start/"
+      "title_ko": "웹 버튼 하나로 ESP32 LED 켜기 — 작은 만들기 입문 프로젝트",
+      "hook_ko": "어제 영어로 웹·아두이노 만들기 구경하고 싶다고 하신 취향에 맞췄어요. 거창한 프레임워크 없이 HTML 버튼 하나랑 보드를 잇는 15분짜리 가벼운 쇼케이스 글이에요.",
+      "tag": "만들기·웹×보드",
+      "url": "https://blog.sameerkamran.com/2025/10/control-an-esp32-s3-led-from-a-web-page-tiny-web-server-fetch-api"
     },
     {
-      "title_ko": "퇴사 전에 2~4주 미니 프로젝트로 다음 직무 검증하는 법",
-      "hook_ko": "이번 주말 고르실 A/B/C 4주 미니 실험 설계에 그대로 쓰기 좋아요. 가설 1줄·주 2~5시간 제한·그만두는 기준(Stop rule)까지 똑 떨어지게 알려 줘요.",
-      "tag": "진로·실험",
-      "url": "https://careerory.com/how-to-test-a-career-before-you-quit/"
+      "title_ko": "번아웃 없이 계속 찍어내는 최소 콘텐츠 시스템(템플릿 우선)",
+      "hook_ko": "방금 무무 고정 제작 틀(TEMPLATE.md) 잡으신 흐름이랑 딱 겹쳐요. 플랫폼 늘리지 말고 핵심 포맷 하나·짧은 템플릿으로 버티는 현실 순서예요.",
+      "tag": "콘텐츠·시스템",
+      "url": "https://avahart.ai/blog/2026-02-13-minimum-viable-content-system"
     }
   ]
 }
